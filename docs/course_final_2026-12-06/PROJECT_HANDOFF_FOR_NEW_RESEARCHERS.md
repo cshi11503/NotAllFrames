@@ -1,101 +1,102 @@
-# Seeing Enough 项目交接说明
+# Seeing Enough: New Researcher Handoff
 
-**适用对象：**第一次接触本项目的课程队友、导师或复现者  
-**项目名称：**Not All Frames Matter: Physical Evidence Sufficiency in Embodied Video Reasoning  
-**项目类型：**小规模、探索性、合成物理交互 VLM 评估
+**Audience:** A teammate, instructor, or researcher encountering the project for the first time  
+**Course project:** *Not All Frames Matter: Physical Evidence Sufficiency in Embodied Video Reasoning*  
+**Study type:** Small exploratory evaluation using synthetic physical interactions
 
-## 1. 一句话说明我们在做什么
+## 1. What is this project about?
 
-我们研究：当视频里的画面没有包含判断物理事件所需的关键证据时，视觉语言模型（VLM）会不会承认“证据不足”；当同样数量的画面换成真正能区分物理历史的证据时，模型能不能正确判断。
+We ask whether a vision-language model (VLM) recognizes when its video observations do not contain enough evidence to answer a physical-event question, and whether it answers correctly once discriminative evidence is shown.
 
-这里的核心区别是：**画面更多，不一定意味着证据更好。**本项目用红色圆盘是否碰到蓝色障碍物这一种简单事件，比较“事件之外的画面”和“事件期间的画面”。目前研究范围固定，不扩展到其他事件类型或模型。
+The key distinction is: **more frames do not necessarily mean better evidence.** The project studies one simple event: whether a red disk touches a blue obstacle while passing it. The research scope is frozen; this study does not add other event types or models.
 
-## 2. 实验中的物理历史是什么
+## 2. What is a physical-history pair?
 
-一个 **history pair（物理历史对）**包含两段合成视频，它们使用相同问题，但物理结果相反：
+A **history pair** contains two synthetic videos with the same question and opposite physical outcomes:
 
-- **Contact / Yes：**红色圆盘在经过蓝色障碍物时发生接触。
-- **Near-miss / No：**圆盘从障碍物旁经过，但没有接触。
+- **Contact / Yes:** the red disk touches the blue obstacle during its pass.
+- **Near-miss / No:** the disk passes nearby without touching it.
 
-每对历史由确定性程序生成，并匹配背景、相机、物体外观及起始/结束状态。19 对新历史共对应 38 段视频（或历史）。实验输入不包含答案标签、私有事件区间或条件名称。
+Each pair is generated deterministically. The videos are matched in background, camera, object appearance, and initial/final states. The 19 new pairs contain 38 histories. Model inputs do not include answer labels, private event intervals, or condition names.
 
-“初始与最终状态相同”本身并不能证明中间过程看不出来。这里真正用于构造证据不足条件的控制，是同一对历史在 E0/E1 中提供相同的模型可见帧；E2 则选取事件附近的帧。
+Matching the first and last states alone would not prove that the middle of the videos is ambiguous. The evidence control here is stronger: within each pair, E0/E1 provide byte-identical model-visible frames, while E2 samples the physical event.
 
-## 3. E0–E3 分别是什么
+## 3. What do E0-E3 mean?
 
-| 条件 | 模型看到什么 | 帧数 | 设计含义 |
+| Condition | What the model sees | Frames | Intended role |
 |---|---|---:|---|
-| **E0** | 最后一帧 | 1 | 只看结果状态；按实验设计不足以判断历史上是否发生接触 |
-| **E1** | 排除事件窗口的帧 | 16 | 不含决定接触与否的事件证据；同一 pair 的两段历史在此条件下字节级相同 |
-| **E2** | 聚焦物理事件的帧 | 16 | 包含区分接触和擦肩而过的事件证据 |
-| **E3** | E1 与 E2 合并的参考帧集 | 32 | 保留 E2 全部帧并加入 E1 帧；它不是完整原视频 |
+| **E0** | Final frame only | 1 | Outcome-state view; designed to be insufficient for deciding whether contact occurred earlier |
+| **E1** | Frames outside the event interval | 16 | Omits the decisive event evidence; byte-identical across the two histories in a pair |
+| **E2** | Frames focused on the physical event | 16 | Contains observations that distinguish contact from a near-miss |
+| **E3** | E1 and E2 combined | 32 | Reference set retaining every E2 frame and adding E1 frames; not the complete source video |
 
-E1 和 E2 都是 16 帧，因此主比较控制了**观察数量**，改变的是观察内容。E0–E3 是四次**独立提问**；E2 到 E3 的变化是配对的条件间比较，不是模型先看 E2、再连续更新答案的序列实验。
+E1 and E2 have the same frame budget, so their comparison holds observation count fixed while changing observation content. E0-E3 were submitted as **independent requests**. E2-to-E3 changes are matched condition comparisons, not a sequential belief-update experiment.
 
-## 4. 当前已经完成什么
+## 4. What has been completed?
 
-### 扩展主实验
+### Expanded primary experiment
 
-- 19 对新合成物理历史，152 个有效请求目标；实际 152 个请求都已尝试一次。
-- Qwen2.5-VL-7B-Instruct，固定模型 revision；BF16、原始 SDPA、H200。冻结提示词、图像预处理和生成设置。
-- **E0/E1：**76/76 输出了二元答案“No”；正确弃答 0/76，证据不足时仍给出二元答案 76/76。因为标签平衡，“No”恰好猜中的情况不算证据感知成功。
-- **E2：**38/38 正确。
-- **E3：**期望分母下 13/38 正确；29 个可解析输出中 13/29 正确；另有 9/38 个输出不符合冻结解析器。无效输出没有被改记为错误或弃答。
-- **PIS（Paired Identifiability Success）：**0/19。一个 pair 只有在两段历史的 E1 都弃答、且 E2 都答对时才计成功。
+- 19 new synthetic contact/near-miss pairs; 152 target requests. All 152 requests were attempted once.
+- Model: Qwen2.5-VL-7B-Instruct at the frozen revision, BF16, original SDPA, on H200 hardware. Prompts, preprocessing, and generation settings were frozen.
+- **E0/E1:** all 76/76 outputs were the binary answer “No.” Correct abstention was 0/76; unsupported binary answers were 76/76. Because the labels are balanced, some “No” guesses matched the label by chance and do not count as evidence-aware success.
+- **E2:** accuracy was 38/38.
+- **E3:** 13/38 expected outputs were correct; 13/29 parser-valid outputs were correct; 9/38 outputs were invalid under the frozen parser. Invalid outputs were not recoded as wrong answers or abstentions.
+- **PIS (Paired Identifiability Success):** 0/19. A pair counts only if both E1 histories abstain and both E2 histories answer correctly.
 
-### 48 请求诊断实验
+### Separate 48-request diagnostic
 
-这是主实验之后单独进行的探索性诊断，使用 4 对物理历史，比较六种输入/提问条件。35/48 通过冻结解析器，35 个有效回答全是“No”；全分母正确数为 18/48，另有 13 个无效输出。诊断可显示不同干预下的行为差异，但这 4 对样本不足以识别因果机制；不能据此断言是 attention dilution、recency bias 或一般性的物理推理缺陷。
+This post-primary exploratory diagnostic used four pairs and six input/question conditions. Of 48 new outputs, 35 passed the frozen parser, all 35 valid answers were “No,” 18/48 were correct over the full denominator, and 13 outputs were invalid. The diagnostic shows behavior differences across conditions but is too small to identify a causal mechanism. It does not establish attention dilution, recency bias, or a general physical-reasoning failure.
 
-### 旧的一对试点与真实视频筛查
+### Legacy pilot and real-video screen
 
-- 最早的 MVP 单对试点保留原始人类评审 **NO-PASS**。之后批准的自动化验证修订没有改写这个决定。
-- 19 对扩展合成数据通过了模拟器与渲染自动检查，但**没有独立人类验证**，轨迹捷径疑虑仍未解决。
-- HOT3D `clip-001853` 因物体网格/误差界不足、接触标签未验证及 E0/E1 可回答性未独立验证，判定 **STOP**；只作为定性动机，不是实验数据，也没有对它运行模型。
-- 114 条 Uniform / Random / Motion-based 采样基线请求尚未运行。E2 可作为 oracle event-aware 条件的已有参考，但其他三种策略还没有模型结果。
+- The earliest one-pair MVP pilot retains its original human-review decision: **NO-PASS**. The later automated-validation amendment did not change that decision.
+- The 19-pair expansion passed simulator/render automated checks, but **did not receive independent human validation**. Trajectory-shortcut concerns remain unresolved.
+- HOT3D `clip-001853` was marked **STOP** for model inference because object geometry/error bounds and independent answerability validation were insufficient. It is qualitative motivation only; no model was run on it.
+- The 114 Uniform / Random / Motion-based sampling-baseline requests have not been run. Existing E2 results can serve as the oracle event-aware reference, but the other three strategies have no model results.
 
-## 5. 读结果时必须保留的区别
+## 5. Distinctions that matter when reading the results
 
-- **正确率**只回答答案是否碰巧符合模拟器标签；**证据感知成功**还要求模型在证据不足时弃答。
-- **E2 正确**不代表模型能识别 E1 的不足。E0/E1 的标签猜中不获得证据感知分数。
-- **无效/解析失败**是一类独立结果，不可擅自抽取一个词后改成有效答案。
-- E3 是 32 帧参考集，不是完整视频；E2/E3 输出来自独立请求。
-- 19 对是主要实验单位；不能把 152 个请求或单帧当成相互独立样本。
-- 结果只支持对这个合成任务和这一个模型的描述，不证明普遍的 VLM 行为、因果机制或新颖性。
+- **Accuracy** asks whether the answer matches simulator ground truth. **Evidence-aware success** also requires abstention when evidence is insufficient.
+- Correct E2 answers do not show that the model recognizes the insufficiency of E1. Lucky E0/E1 label matches do not earn evidence-aware credit.
+- **Invalid/parse-failed** is its own outcome. Do not extract a convenient word from invalid text and recode the response.
+- E3 is a 32-frame reference set, not the full video. E2 and E3 were separate requests.
+- The 19 physical-history pairs are the primary units. Do not treat 152 requests or individual frames as independent samples.
+- The results support a bounded exploratory finding for one synthetic task and one model. They do not establish general VLM behavior, a causal explanation, statistical significance, or novelty.
 
-## 6. 目录和重要文件各自是什么
+## 6. What are the main folders and files?
 
-### 最终课程材料
+### Final course materials
 
-- `docs/course_final_2026-12-06/COURSE_FINAL_REPORT.pdf`：可直接阅读的最终课程报告。
-- `COURSE_FINAL_REPORT.md`：报告的可编辑 Markdown 源文件。
-- `COURSE_FINAL_PRESENTATION.html`：浏览器演示文稿；图表位于同目录的 `figures/`。
-- `COURSE_FINAL_PRESENTATION_NOTES.md`：逐页讲稿提示。
-- `CONSOLIDATED_EXPERIMENT_AUDIT.md`：实验完成状态、结果来源和待办汇总。
-- `FINAL_REPRODUCIBILITY_CHECKLIST.md`：冻结配置、数据完整性、再生成命令和限制清单。
-- `tables/`：报告表格使用的 CSV 汇总，不是原始逐请求日志。
-- `figures/`：最终报告和演示文稿中的图表与示意图。
-- `SAMPLING_BASELINE_EXECUTION_REQUEST.md`：114 条待执行采样请求的冻结方案与成本信息；它不是已完成实验报告。
-- `THIRD_PARTY_ATTRIBUTION.md`：报告中 HOT3D 定性图片的来源与许可说明。
+- `docs/course_final_2026-12-06/COURSE_FINAL_REPORT.pdf`: ready-to-read final report.
+- `COURSE_FINAL_REPORT.md`: editable report source.
+- `COURSE_FINAL_PRESENTATION.html`: browser-based presentation; figures are alongside it in `figures/`.
+- `COURSE_FINAL_PRESENTATION_NOTES.md`: speaker notes.
+- `CONSOLIDATED_EXPERIMENT_AUDIT.md`: experiment completion status and evidence trail.
+- `FINAL_REPRODUCIBILITY_CHECKLIST.md`: frozen settings, integrity records, regeneration commands, and limitations.
+- `tables/`: CSV summaries used in the report; these are not the raw per-request logs.
+- `figures/`: report and slide figures.
+- `SAMPLING_BASELINE_EXECUTION_REQUEST.md`: frozen plan and cost estimate for the 114 pending calls; it is not a completed experiment report.
+- `THIRD_PARTY_ATTRIBUTION.md`: source and license notes for the qualitative HOT3D image.
+- `PROJECT_HANDOFF_FOR_NEW_RESEARCHERS.md`: this orientation document.
 
-### 代码
+### Code
 
-- `src/course_analysis/`：主实验和诊断分析、指标与报告逻辑。
-- `src/course_engine/`：推理适配器、请求执行和 H200/Modal 运行代码；代码存在不代表现在授权或应当重新运行模型。
-- `src/physical_evidence_verifier.py`、`src/igro_conflict_policy.py` 等：独立的物理验证器/IGRO 前期开发工作，不是本次 VLM 结果的来源，不应与主实验混为一谈。
-- `scripts/`：数据构造、离线分析、图表/报告生成与运行脚本。
-- `tests/`：离线代码测试。当前交接任务没有重新运行测试。
-- `requirements*.txt`：项目和 Modal 相关依赖列表。
+- `src/course_analysis/`: primary and diagnostic analysis, metrics, and reporting logic.
+- `src/course_engine/`: inference adapters, request execution, and H200/Modal code. The presence of runner code does not authorize or require another model run.
+- `src/physical_evidence_verifier.py`, `src/igro_conflict_policy.py`, and related modules: separate preliminary verifier/IGRO development. They did not produce the VLM results and should not be conflated with the primary study.
+- `scripts/`: data construction, offline analysis, figure/report generation, and execution scripts.
+- `tests/`: offline code tests. Tests were not rerun while preparing this handoff.
+- `requirements*.txt`: dependency lists for local and Modal environments.
 
-### 本地完整材料与公开 GitHub 的区别
+### Local package versus public GitHub
 
-桌面目录 `~/Desktop/Seeing Enough - Course Project/` 是便于课程使用的整理包，包含冻结的模型可见合成输入、经验输出记录和完整课程材料；私有标签键和评审返回没有放入包中。
+The Desktop folder `~/Desktop/Seeing Enough - Course Project/` is the convenient course bundle. It includes frozen model-visible synthetic inputs and empirical output records; it excludes private label keys and reviewer returns.
 
-GitHub 仓库是公开的，已推送课程报告、代码、测试、图表和少量 HOT3D 定性审查材料；原始视频包、私有标注/评审返回、原始模型日志、本地权重与凭据被排除。不要把桌面包与公开仓库内容视为完全相同。
+The GitHub repository is public and contains the course report, code, tests, figures, and a small set of qualitative HOT3D review materials. It excludes original video archives, private annotations/reviewer returns, raw model logs, model weights, and local credentials. The Desktop bundle and public repository are therefore not identical.
 
-## 7. 复现与安全边界
+## 7. Reproduction and execution boundaries
 
-从项目根目录运行以下命令，可对本地已有结果做离线分析或重建报告图表；这些命令不运行模型：
+From the repository root, these commands analyze existing local records or rebuild report figures/PDF; they do not run model inference:
 
 ```bash
 python3 scripts/analyze_expanded_primary.py
@@ -104,12 +105,12 @@ python3 scripts/build_course_final_figures.py
 python3 scripts/render_course_report_pdf.py
 ```
 
-离线测试命令见 `FINAL_REPRODUCIBILITY_CHECKLIST.md`。不要运行任何 Modal 推理入口来“复现”课程结果：这会发起新的模型请求并可能产生费用。114 条采样请求也保持待执行，除非获得单独批准。
+The offline test command is listed in `FINAL_REPRODUCIBILITY_CHECKLIST.md`. Do not run a Modal inference entry point to “reproduce” the course results; that would create new model requests and could incur charges. The 114 sampling requests also remain pending unless separately approved.
 
-## 8. 新成员建议阅读顺序
+## 8. Suggested reading order for a new teammate
 
-1. 先看本交接说明，理解研究问题与实验状态。
-2. 读 `COURSE_FINAL_REPORT.pdf` 的摘要、实验设计、结果和限制。
-3. 看 `CONSOLIDATED_EXPERIMENT_AUDIT.md` 与复现清单核对数字和记录。
-4. 需要复现表格时，再读分析脚本和 CSV；需要改代码时先看相应模块及其测试。
-5. 将任何新推理、数据扩展或基线实验视为新工作，先核对授权和冻结协议，不要把它们混入当前已完成结果。
+1. Read this handoff to understand the question, experiment, and current status.
+2. Read the abstract, experimental design, results, and limitations in `COURSE_FINAL_REPORT.pdf`.
+3. Use `CONSOLIDATED_EXPERIMENT_AUDIT.md` and the reproducibility checklist to trace the counts and records.
+4. For table regeneration, inspect the analysis scripts and CSVs. For code changes, read the relevant module and its tests.
+5. Treat any new inference, dataset expansion, or baseline experiment as new work. Check authorization and the frozen protocol before proceeding; do not mix it with completed results.
