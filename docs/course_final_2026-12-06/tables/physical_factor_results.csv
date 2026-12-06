@@ -1,0 +1,13 @@
+factor,factor_value,pair_n,expected_history_n,valid_E2_E3_matched_history_n,E3_correct_n_among_valid,E3_accuracy_among_valid_histories,pair_macro_E3_accuracy,improvement_wrong_to_correct_n,regression_correct_to_wrong_n,persistent_correct_n,persistent_incorrect_n,exploratory_only
+contact_dwell_s,0.48,6,12,11,5,0.45454545454545453,0.4166666666666667,0,6,5,0,True
+contact_dwell_s,0.72,7,14,9,4,0.4444444444444444,0.4,0,5,4,0,True
+contact_dwell_s,0.96,6,12,9,4,0.4444444444444444,0.4,0,5,4,0,True
+near_miss_clearance_scene_units,22.0,6,12,10,5,0.5,0.5,0,5,5,0,True
+near_miss_clearance_scene_units,32.0,7,14,7,2,0.2857142857142857,0.2,0,5,2,0,True
+near_miss_clearance_scene_units,42.0,6,12,12,6,0.5,0.5,0,6,6,0,True
+approach_distance_scene_units,100.0,6,12,11,5,0.45454545454545453,0.4166666666666667,0,6,5,0,True
+approach_distance_scene_units,110.0,7,14,11,5,0.45454545454545453,0.4166666666666667,0,6,5,0,True
+approach_distance_scene_units,120.0,6,12,7,3,0.42857142857142855,0.375,0,4,3,0,True
+event_start_s,2.2,6,12,9,4,0.4444444444444444,0.4,0,5,4,0,True
+event_start_s,2.4,7,14,11,5,0.45454545454545453,0.4166666666666667,0,6,5,0,True
+event_start_s,2.6,6,12,9,4,0.4444444444444444,0.4,0,5,4,0,True

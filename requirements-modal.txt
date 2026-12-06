@@ -1,0 +1,3 @@
+# Local control-plane dependency only; installing it does not authenticate,
+# provision compute, fetch weights, or invoke a remote function.
+modal==1.7.0

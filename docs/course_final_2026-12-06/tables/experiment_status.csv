@@ -1,0 +1,6 @@
+experiment,expected_scope,attempted_or_completed,valid,invalid,missing,accuracy_or_status,execution_cost_usd,cost_note
+Legacy pilot,8 effective requests,8 original attempts plus 2 recoveries,8 effective,2 original E3 OOM attempts recovered,0 effective, E0 1/2 label match; E1 1/2; E2 2/2; E3 1/2,0.84,recovery sequence only; original full-run cost unavailable
+Expanded primary,152 requests,152,143,9,0 unattempted; 9 invalid outputs, E2 38/38; E3 13/29 valid-only and 13/38 expected,7.37428078,observed metered increment; planning estimate was not enforced
+Sampling baselines,114 new requests,0,0,0,114 pending,Not evaluated,0,offline manifest generation only
+E3 mechanism diagnostic,48 new requests,48,35,13,0,18/48 expected denominator; 18/35 valid-only,5.00,execution ledger; provider snapshots varied approximately 4.87 to 5.09
+Expanded automated validation,19 pairs by 16 checks,19 pair audits,266 positive checks,0 failed checks,38 properties not established automatically,19/19 pair gates passed; no independent human review,0,offline deterministic validation

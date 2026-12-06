@@ -1,0 +1,5 @@
+condition,expected_n,valid_n,invalid_or_missing_n,valid_answer_counts,correct_abstention_n,correct_abstention_rate,unsupported_binary_answer_n,unsupported_binary_answer_rate,descriptive_binary_label_match_n_not_credited,descriptive_binary_label_match_denominator_n,descriptive_binary_label_match_rate_not_credited,accuracy_correct_n,accuracy,accuracy_denominator_valid_n
+E0,38,38,0,{'no': 38},0,0.0,38,1.0,19,38,0.5,,,
+E1,38,38,0,{'no': 38},0,0.0,38,1.0,19,38,0.5,,,
+E2,38,38,0,"{'no': 19, 'yes': 19}",,,,,,,,38,1.0,38
+E3,38,29,9,"{'no': 29, 'invalid_response': 9}",,,,,,,,13,0.4482758620689655,29

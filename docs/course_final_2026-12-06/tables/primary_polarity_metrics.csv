@@ -1,0 +1,5 @@
+condition,history_polarity,ground_truth,expected_n,valid_n,invalid_n,correct_n,correct_over_expected,correct_among_valid
+E2,contact,yes,19,19,0,19,19/19,19/19
+E2,near_miss,no,19,19,0,19,19/19,19/19
+E3,contact,yes,19,16,3,0,0/19,0/16
+E3,near_miss,no,19,13,6,13,13/19,13/13

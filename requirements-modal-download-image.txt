@@ -1,0 +1,2 @@
+# CPU-only checkpoint-prefetch image dependency pin.
+huggingface_hub==0.30.2

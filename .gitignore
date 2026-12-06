@@ -1,0 +1,29 @@
+# Local environments, caches, and generated temporary files
+.venv-modal/
+.venv/
+__pycache__/
+*.py[cod]
+tmp/
+output/
+
+# Do not publish raw videos, private annotations, reviewer returns, or raw outputs
+data/
+outputs/
+*.tar
+*.mp4
+*.mov
+*.pt
+*.pth
+*.safetensors
+.env
+.env.*
+**/private/
+**/review_returns*/
+**/reviewer_packets*/
+**/*stage1_review_report*.csv
+**/*stage2_review_report*.csv
+**/response_sheet_completed.csv
+
+# Configuration files can contain private joins or execution gates. Add only
+# deliberately reviewed, non-secret configs to version control.
+configs/*

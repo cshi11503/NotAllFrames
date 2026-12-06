@@ -1,0 +1,5 @@
+strategy,histories,frames_per_history,mean_event_window_frames,any_event_histories,any_event_rate,min_event_frames,max_event_frames,model_evaluation_status
+Uniform,38,16,3.368421,38/38,100.0%,2,5,Not run
+Seeded random,38,16,3.105263,36/38,94.7%,0,7,Not run
+Motion-based,38,16,16.000000,38/38,100.0%,16,16,Not run
+Oracle event-aware (reuse E2),38,16,15.526316,38/38,100.0%,15,16,Reuse primary E2; no additional calls
