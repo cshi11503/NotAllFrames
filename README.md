@@ -10,7 +10,7 @@ Course project on physical evidence sufficiency in embodied video reasoning. The
 - **Sampling baselines:** 114 uniform, random, and motion-based requests remain pending and were not run. Offline event-coverage audits are not VLM results.
 - **HOT3D:** clip-001853 was stopped as an inference candidate and is retained only as qualitative motivation. No original HOT3D archives are included in this repository.
 
-See the [final course report PDF](docs/course_final_2026-12-06/COURSE_FINAL_REPORT.pdf), [report source](docs/course_final_2026-12-06/COURSE_FINAL_REPORT.md), [presentation](docs/course_final_2026-12-06/COURSE_FINAL_PRESENTATION.html), [speaker notes](docs/course_final_2026-12-06/COURSE_FINAL_PRESENTATION_NOTES.md), and [reproducibility checklist](docs/course_final_2026-12-06/FINAL_REPRODUCIBILITY_CHECKLIST.md).
+New to the project? Start with the [researcher handoff](docs/course_final_2026-12-06/PROJECT_HANDOFF_FOR_NEW_RESEARCHERS.md). Also see the [final course report PDF](docs/course_final_2026-12-06/COURSE_FINAL_REPORT.pdf), [report source](docs/course_final_2026-12-06/COURSE_FINAL_REPORT.md), [presentation](docs/course_final_2026-12-06/COURSE_FINAL_PRESENTATION.html), [speaker notes](docs/course_final_2026-12-06/COURSE_FINAL_PRESENTATION_NOTES.md), and [reproducibility checklist](docs/course_final_2026-12-06/FINAL_REPRODUCIBILITY_CHECKLIST.md).
 
 ## Code and offline reproduction
 
