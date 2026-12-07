@@ -252,7 +252,7 @@ def main():
     ax.set_title("Offline frame-selection coverage only (38 histories per strategy)")
     for i,(v,p) in enumerate(zip(avg,any_cov)):
         ax.text(i,v+.3,f"{v:.2f}; any-event {p:.0f}%",ha="center",fontsize=8)
-    ax.text(.01,-.22,"No model calls: accuracy, validity, and runtime by strategy are pending approval.",transform=ax.transAxes,fontsize=9)
+    ax.text(.01,-.22,"114 sampling requests completed; Oracle E2 outputs reused.",transform=ax.transAxes,fontsize=9)
     savefig(fig, "11_sampling_event_coverage_offline")
 
     # Summary tables.

@@ -28,8 +28,10 @@
 
 ## Build and visual checks
 
-- The LaTeX source compiled successfully with local Tectonic to a seven-page PDF.
-- All seven PDF pages were rendered at 1.25x and inspected as a montage and at full page scale. The new tables and plots are readable; the identifiability audit table fits the two-column width. Minor underfull-box notices remain; no overfull-box or undefined-citation warning remained on the final build.
+- The LaTeX source compiled successfully with local Tectonic to a seven-page PDF after the requested editorial revisions.
+- The abstract now foregrounds the research question and three main findings without listing secondary-study counts. The discussion states three contributions; the conclusion emphasizes the observed findings and scope limits.
+- Sampling results are split into separate accuracy/response and post-hoc coverage tables. The stale pending-approval annotation in Figure 6 was replaced with the completed-request status. Dollar amounts are escaped as text, the minimum-statistic statement says non-increase, and the disclosure refers to the three named authors.
+- All seven PDF pages were rendered at 1.25x and inspected as a montage, with revised tables and final pages checked at full page scale. References are reduced to scriptsize to keep the final reference on page seven; tables and plots remain readable, and the identifiability audit table fits the two-column width. Minor underfull-box notices remain; no overfull-box, undefined-control, or unresolved-citation error remained on the successful final build.
 - Geometry and identifiability plots are vector PDF with PNG versions.
 - The 14-slide HTML deck has valid slide structure and its referenced local image/document assets exist. A live browser preview could not be run because the computer-use browser host was unavailable in this session; static paths and slide numbering were checked. The user can open the self-contained HTML deck in a browser to confirm local rendering.
 - One-page proposal and nine-page original proposal presentation are included in `proposal_materials/`; their early sampling focus and original team attribution are disclosed.
