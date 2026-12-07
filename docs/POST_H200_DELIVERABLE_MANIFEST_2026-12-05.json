@@ -1,0 +1,48 @@
+{
+  "status": "post-recovery version; originals and pre-recovery snapshots retained",
+  "recovery_output": "/Users/nancywu/seeing-enough/outputs/course_qwen_modal_e3_recovery_h200_sdpa_20261205_run4_serialized",
+  "deliverables": [
+    {
+      "path": "/Users/nancywu/seeing-enough/docs/COURSE_FINAL_REPORT_2026-12-05_POST_H200.md",
+      "sha256": "f07775fef6430d174ac4f74c706d8fa438efee48bb035729a913244a834f4a40"
+    },
+    {
+      "path": "/Users/nancywu/seeing-enough/docs/COURSE_FINAL_PRESENTATION_2026-12-05_POST_H200.html",
+      "sha256": "9deceb2f58222ce788462ad32b073d1c0e56874036f2702b40e0316a841b410f"
+    },
+    {
+      "path": "/Users/nancywu/seeing-enough/docs/COURSE_FINAL_PRESENTATION_NOTES_2026-12-05_POST_H200.md",
+      "sha256": "ab1cd1fe2aae54d0cb98992acba43b8720eeadf4aea3eccba77e54d928911ac0"
+    },
+    {
+      "path": "/Users/nancywu/seeing-enough/docs/FINAL_EXPERIMENT_SUMMARY_2026-12-05_POST_H200.md",
+      "sha256": "da62ea5b3b27902d660bc1b907b80d00fb82a462e8efdd327d0a393bab64a97d"
+    },
+    {
+      "path": "/Users/nancywu/seeing-enough/docs/FINAL_REPRODUCIBILITY_CHECKLIST_2026-12-05_POST_H200.md",
+      "sha256": "969d4b6749adcb052b152e44243d29acd9e2b77cf6159c549d1288089ceedb08"
+    }
+  ],
+  "merged_outputs": [
+    {
+      "path": "/Users/nancywu/seeing-enough/outputs/course_qwen_modal_exploratory_auto_20261205_post_h200/condition_metrics.csv",
+      "sha256": "42b32882562b028a27bac5e816814222fc4f8a30208b5a7feaa2780a26f85c53"
+    },
+    {
+      "path": "/Users/nancywu/seeing-enough/outputs/course_qwen_modal_exploratory_auto_20261205_post_h200/merged_analysis_rows.jsonl",
+      "sha256": "f8faadbbaf93578d7b78d8794ab5f4a61d4ec2b0a15345146a250fd890b5e498"
+    },
+    {
+      "path": "/Users/nancywu/seeing-enough/outputs/course_qwen_modal_exploratory_auto_20261205_post_h200/merged_predictions.jsonl",
+      "sha256": "480662f1baacce545157d6a3f43483ded28e73b604771593e77bd2578bea565b"
+    },
+    {
+      "path": "/Users/nancywu/seeing-enough/outputs/course_qwen_modal_exploratory_auto_20261205_post_h200/merged_raw_outputs.jsonl",
+      "sha256": "aef736ffea41314f093518b282a021e3d96407b49a23f361e206747318d541b6"
+    },
+    {
+      "path": "/Users/nancywu/seeing-enough/outputs/course_qwen_modal_exploratory_auto_20261205_post_h200/metrics.json",
+      "sha256": "c0d23cba31c89c359ef259945489b4856d3bea0793e342a8bebd56d80644d23c"
+    }
+  ]
+}

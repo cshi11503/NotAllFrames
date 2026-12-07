@@ -1,0 +1,86 @@
+[
+  {
+    "path": "docs/expanded_study_v1/figures/fig1_identifiability_motivation.pdf",
+    "sha256": "0c740e367ac43c368685079a0308722256d455f158921eef837c42ab9133acd2",
+    "bytes": 47426,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig1_identifiability_motivation.svg",
+    "sha256": "b07d7ccc7e2f8cd83941ddcacc82c6edfe76c7f4681556d8d048fa8efb18d53d",
+    "bytes": 50909,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig2_controlled_histories_P003.pdf",
+    "sha256": "b77e36d2a47f0c5887a67a7d79d2470a3a59e1418b3d67c92dc1eb7058582ea3",
+    "bytes": 53460,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig2_controlled_histories_P003.svg",
+    "sha256": "13db1d5a3df15416c6b4193b5a616b12f46e892490a282518f469e70bfc56732",
+    "bytes": 58987,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig3_evidence_sampling.pdf",
+    "sha256": "5e72bf971c2291fb542af6611bceeb44dc9be546eca95eecadf5da594116a031",
+    "bytes": 16153,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig3_evidence_sampling.svg",
+    "sha256": "63d46cf66ff81479ba6f5fa39c6f0a8b9e19491c38242353dd0399939805ac70",
+    "bytes": 20614,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig4_parameter_coverage.pdf",
+    "sha256": "e94f511281aa49fa36dfbc90497825a35dd11b25f28029cb1a1dfda1c876a75b",
+    "bytes": 23347,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig4_parameter_coverage.svg",
+    "sha256": "8694b9b6baee0def03bec22be5d960dc0f931e1fc63bb201e97ffcfc955587cf",
+    "bytes": 27612,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig5_legacy_pilot_results.pdf",
+    "sha256": "4081c92fd794a6f984108e10e8b0d4ea1c160c6ebc9ce3489ad9b44928cae081",
+    "bytes": 18299,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig5_legacy_pilot_results.svg",
+    "sha256": "a243470740bc082ebce1a359acc6605ec0082f5c0b489e9b38a248a8a20c69d5",
+    "bytes": 10308,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig6_legacy_E2_E3_pairs.pdf",
+    "sha256": "a830a180e81f72ebf3e57f914a60204cbdbb17e8432f241b078090ba5e2adb71",
+    "bytes": 15480,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig6_legacy_E2_E3_pairs.svg",
+    "sha256": "a00b4924b710182e182d94e7880e1d29195917c3486a6d413257a40b9781b21a",
+    "bytes": 6224,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig8_legacy_failure_contact_E3.pdf",
+    "sha256": "6115d705787af047294ea326528256be67670bd6abcf069286ff27475298468d",
+    "bytes": 35024,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  },
+  {
+    "path": "docs/expanded_study_v1/figures/fig8_legacy_failure_contact_E3.svg",
+    "sha256": "dfd2ad7e391b35c09468c17ffefbb213dc87a857db962538e0ab44688ffdc20d",
+    "bytes": 22209,
+    "source": "actual synthetic renderer frames / frozen pilot metrics or frozen design"
+  }
+]

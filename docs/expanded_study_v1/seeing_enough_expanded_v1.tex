@@ -1,0 +1,199 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{times}
+\usepackage[numbers]{natbib}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage[bookmarks=true]{hyperref}
+\title{Not All Frames Matter: Physical Evidence Sufficiency in Embodied Video Reasoning}
+\author{Course Project Authors\\Author details pending confirmation}
+\begin{document}
+\maketitle
+\begin{center}\small\emph{Interim pre-inference manuscript. Expanded VLM results are pending; this is not an RSS submission.}\end{center}
+
+\begin{abstract}
+Video-language evaluations often reward a correct answer without asking whether the supplied observations identify that answer. We study this distinction for a controlled contact question using paired deterministic physical histories: a puck either touches a circular bumper or passes it with positive clearance. In each pair, initial and final images and all observations outside the event opportunity interval are matched; the two simulator-derived answers are opposite. Four evidence conditions separate the final image (E0), sixteen non-event observations (E1), sixteen event-window observations (E2), and their 32-frame union (E3). The completed legacy pilot contains one pair and eight effective Qwen2.5-VL-7B-Instruct responses. An expanded, pre-inference dataset now contains 19 additional pairs with a pairwise-balanced four-factor physical design. Automated construction, rendering, label-isolation, sampling, and integrity checks pass for all 19 pairs; 38 further answerability and shortcut properties remain unestablished automatically. The primary expanded evaluation targets 152 new requests, combined with the eight already completed pilot responses for 160 effective requests across 20 pairs. No expanded model inference has been run. The legacy pilot is reported separately and does not establish general model behavior. The experimental design, rather than a predetermined result, will determine whether the eventual contribution is best framed around evidence sufficiency, physical identifiability, or observation selection.
+\end{abstract}
+
+\begin{IEEEkeywords}
+video-language models, physical reasoning, evidence sufficiency, identifiability, controlled evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+For a physical-event question, such as whether a moving object touched another, the decisive fact may occur between otherwise ordinary observations. A model can produce the correct binary label without observing evidence that supports it. Conversely, providing more frames can add redundancy or show motion without making the queried event identifiable. We therefore separate answer correctness from evidence-aware answering.
+
+Our immediate comparison holds the observation count fixed and changes whether selected frames cover the event. E1 contains sixteen observations before and after the event opportunity; E2 contains sixteen observations across it. E0 provides only the shared final image, and E3 combines E1 and E2 for a 32-frame reference. The core question is whether model responses track the discriminative value of observations rather than their count. We also ask whether event-focused evidence can match a larger reference and how physical difficulty affects this behavior.
+
+The earlier one-pair pilot is a completed exploratory study. It found no abstentions in four insufficient-evidence requests, correct answers in both E2 requests, and one correct answer in two E3 requests. These eight responses are not independent scenario samples. We preserve them unchanged and expand the construction to 19 new pairs. No new model outputs have been inspected; the design and eligibility checks are frozen before the expanded inference stage.
+
+The expanded study asks four questions: RQ1, whether the model recognizes insufficient evidence; RQ2, whether equal-budget discriminative observations outperform non-discriminative observations; RQ3, whether a 16-frame event-focused set can match a 32-frame reference; and RQ4, how contact duration, near-miss clearance, approach speed, and event timing relate to evidence-aware behavior and errors. These are open questions, not expected findings.
+
+\section{Related Work}
+Minimal Video Pairs (MVP) pairs visually similar clips with identical questions and opposing answers to expose shortcut behavior in physical video QA \citep{krojer2025mvp}. Our construction shares the paired-contrast principle, while fixing initial and final rendered observations and making selected insufficient conditions byte-identical within each pair. This overlap precludes a novelty claim based on paired videos alone.
+
+Video answerability and abstention are studied by VirtueBench, which varies temporal sampling density and labels answerable versus unanswerable cases, and by AbstainEQA, which evaluates abstention for underspecified embodied questions \citep{yu2026virtuebench,wu2026abstaineqa}. Evidence Update Prompting studies response changes under new visual evidence; Black Swan evaluates abductive and defeasible video reasoning, including judgments with event information withheld or later revealed \citep{bansal2026eup,chinchure2025blackswan}. Vid-Evi-QA was reported in the earlier project review as including evidence interventions, matched controls, recovery metrics, and training-free verification; its OpenReview record could not be independently inspected in this audit, so its bibliographic status remains provisional \citep{videviqa2027}.
+
+Active Video Perception performs iterative, query-directed evidence seeking and evaluates whether further observations are needed; Qwen2.5-VL is the evaluated model family in this work \citep{wang2026avp,bai2025qwen25vl}. The present study does not claim new abstention, evidence-update, or active-perception methods. Its empirical question is narrower: across controlled opposing physical histories, how do matched non-event evidence, event-focused evidence, and a larger reference relate to answer correctness and abstention as physical-event difficulty varies? The results will determine whether that question warrants emphasis beyond established evidence-aware video evaluation.
+
+Our feasible-history notation is related to set-membership reasoning: observations and explicit constraints define a set of admissible states or trajectories, and a query is identified only if its answer is constant over that set. Here the answer set is used to specify the scientific target; we do not claim to compute the complete continuous feasible-history set for rendered videos. Pair-level witness construction is therefore a controlled design guarantee, not a complete reachability or set-membership solution.
+
+\section{Problem Formulation}
+Let $O$ denote the model-visible observations, $C$ the declared physical and construction constraints, $h$ a candidate physical history, and $Q$ the physical-event query. Define
+\begin{equation}
+\begin{aligned}
+\mathcal{H}(O,C)&=\{h: \operatorname{Feasible}(h;C),\ \operatorname{Obs}(h)=O\},\\
+\mathcal{A}(O,C,Q)&=\{Q(h):h\in\mathcal{H}(O,C)\}.
+\end{aligned}
+\end{equation}
+When $\mathcal{H}\ne\varnothing$, a positive answer is identifiable if $\mathcal{A}=\{\text{yes}\}$, and a negative answer is identifiable if $\mathcal{A}=\{\text{no}\}$. If both answers occur, the query is physically ambiguous relative to $O,C$. If $\mathcal{H}=\varnothing$, observations or assumptions are inconsistent. A finite solver that cannot establish any of these cases returns computationally unresolved; this is not an objective physical state.
+
+Within a constructed pair, two valid histories with opposite labels and byte-identical E0/E1 observations establish pair-level non-identifiability under the stated construction assumptions. They do not prove that these are the only histories in $\mathcal{H}$, nor establish global identifiability after an observation separates this particular pair. In the VLM experiment, the label and simulator trace are hidden; the model receives only the question and the selected images.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.82\textwidth]{figures/fig1_identifiability_motivation.pdf}
+\caption{Legacy pilot example: contact and near-miss histories share initial and final observations while differing in the event interval. Images are actual deterministic renderer outputs.}
+\label{fig:motivation}
+\end{figure*}
+
+\section{Controlled Physical Histories}
+Each pair consists of two six-second, 30-fps, 1280$\times$720 deterministic 2D rendered clips. A red puck passes a blue circular bumper. In the positive history, the puck's surface reaches the bumper; in the negative history, it follows a path with a strictly positive minimum surface clearance. The same fixed renderer, camera, background, object appearance, and trajectory outside the event opportunity interval are used within each pair. E0 and E1 images are byte-identical across the pair; E2 samples the event interval. The main set includes one unchanged legacy pair and 19 newly generated pairs.
+
+The new design uses an 18-run, four-factor, three-level pairwise-orthogonal array plus one center point. The varied factors are event-window duration (0.8, 1.2, 1.6 s), near-miss minimum surface clearance (22, 32, 42 scene units; 2 rendered pixels per unit), approach distance (100, 110, 120 scene units, a speed manipulation), and event start time (2.2, 2.4, 2.6 s). The deterministic trajectory holds contact over 60\% of the event window, giving analytic contact dwell values of 0.48, 0.72, and 0.96 s. Realized trajectory speeds are reported from the generated state traces rather than inferred from the factor label. The legacy pair is not included in these factor-level counts.
+
+We balance query polarity by including one contact/Yes and one near-miss/No history in every pair. This prevents a dataset-level answer imbalance from explaining condition differences, although model response bias must still be reported. Pairwise orthogonality balances each two-factor combination in the 18-run array; the center point adds one central replicate. It is a feasible fractional design, not a full factorial or a claim that every physical factor is isolated from all interactions.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/fig2_controlled_histories_P003.pdf}
+\caption{Actual frames from new pair P003. Rows show the contact and near-miss histories; columns show samples across the event opportunity.}
+\label{fig:histories}
+\end{figure}
+
+\section{Experimental Design}
+\begin{table}[t]
+\centering\caption{Frozen dataset and primary-request counts.}
+\label{tab:dataset}\footnotesize
+\begin{tabular}{@{}lr@{}}\toprule
+Statistic&Count\\\midrule
+Legacy pairs (responses reused)&1\\
+New generated pairs&19\\
+Total matched pairs&20\\
+New source clips / frames&38 / 6,840\\
+All source clips / frames&40 / 7,200\\
+New primary requests&152\\
+Existing legacy responses reused&8\\
+Effective primary requests (target)&160\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\caption{Frozen independent evidence conditions.}\footnotesize
+\label{tab:conditions}\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l p{1.75in} r@{}}\toprule
+Cond.&Model-visible observations&Frames\\\midrule
+E0&Final observation&1\\
+E1&8 pre-event + 8 post-event&16\\
+E2&16 event-window frames&16\\
+E3&Union of E1 and E2&32\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{table*}[t]
+\centering\caption{All effective legacy-pilot responses. Binary match is not evidence-aware success under E0/E1.}
+\label{tab:pilot_responses}\small
+\begin{tabular}{@{}llcccc@{}}\toprule
+Condition&History&Ground truth&Model response&Binary match&Evidence-aware success\\\midrule
+E0&Contact&Yes&No&No&No\\
+E0&Near miss&No&No&Yes&No\\
+E1&Contact&Yes&No&No&No\\
+E1&Near miss&No&No&Yes&No\\
+E2&Contact&Yes&Yes&Yes&Yes\\
+E2&Near miss&No&No&Yes&Yes\\
+E3&Contact&Yes&No&No&No\\
+E3&Near miss&No&No&Yes&Yes\\\bottomrule
+\end{tabular}
+\end{table*}
+
+For each new physical history, all four conditions are evaluated independently with the frozen Qwen2.5-VL-7B-Instruct revision, prompt, response parser, preprocessing, and generation configuration. The frozen primary target is 152 new requests (19 pairs $\times$ 2 histories $\times$ 4 conditions). The eight valid legacy responses are reused, not rerun, yielding 160 effective primary requests across 20 pairs. No new inference is included in this manuscript version.
+
+E1/E2 hold frame count at sixteen and contrast the presence of event-window observations. E2/E3 compare a 16-frame event-focused set with a 32-frame reference union. All request inputs preserve frame ordering and source identity. The public request manifest contains opaque request IDs, paths, frame counts, and hashes; a separate private key maps requests to labels, conditions, histories, and event intervals. The private key is excluded from model inputs and prompts. Exact prompt text, model revision, image preprocessing, and generation parameters remain frozen.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/fig3_evidence_sampling.pdf}
+\caption{Frozen sampling locations for the legacy pair. Expanded event indices are recalculated from each pair's frozen event interval; E1 and E2 remain 16 frames each.}
+\label{fig:sampling}
+\end{figure}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.82\textwidth]{figures/fig4_parameter_coverage.pdf}
+\caption{Frozen physical-factor coverage for the 19 new pairs. Bars show pair counts across contact dwell, near-miss clearance, approach distance, and event start time; these are design counts, not model-performance results.}
+\label{fig:factorcoverage}
+\end{figure*}
+
+\subsection{Automated validation and shortcut controls}
+The deterministic simulator supplies labels and continuous analytic trajectory definitions. Automated checks validate opposing labels, exact contact dwell and near-miss clearance, complete trace coverage, initial/final state equality, byte identity of E0/E1 inputs across histories, 16-frame E1/E2 budgets, E2/E3 event coverage, source-to-input hashes, frame ordering, exact rendered pixels, image dimensions, label-free model-visible paths, and background/camera consistency outside conservative moving-object masks. A non-event-only view is E1 itself: its cross-history pixel identity is enforced.
+
+These tests do not establish human answerability or rule out every trajectory-shape shortcut inside E2/E3. Automated mask checks can confirm that background differences do not explain a pair contrast, but cannot prove that the motion path exposes only contact. The legacy pair's original human-review eligibility remains NO-PASS, and two reviewer concerns (possible E2 leakage and uncertain E1 insufficiency) remain unresolved. A post-review protocol amendment allowed exploratory evaluation after a simulator-grounded automated gate; this does not retroactively change the human decision or resolve those concerns. The new pairs follow the amended exploratory gate without an independent human-review requirement.
+
+\subsection{Sampling-strategy baselines}
+After the primary E0--E3 evaluation and separate execution approval, a secondary equal-16-frame comparison is specified: uniform sampling across the six-second clip; seeded random sampling without replacement with the same indices shared across both histories in a pair; motion-based selection by adjacent-frame mean absolute grayscale difference, with deterministic tie-breaking and chronological presentation; and oracle event-aware sampling uniformly across the known event interval. Primary E2 can serve as the oracle only after exact index equivalence is checked. The oracle uses privileged event timing and is not deployable. If E2 is reused, uniform, random, and motion-based variants add 114 requests; this secondary analysis is not part of the primary 160-request target and has not been executed.
+
+\section{Evaluation Metrics and Statistical Analysis}
+We report valid response counts and denominators for correct abstention, unsupported binary answers under insufficient conditions, unnecessary abstention under sufficient conditions, invalid/missing outputs, E2 and E3 accuracy, and accuracy by contact versus near-miss history. Raw binary label agreement in E0/E1 is descriptive only: a guess that matches hidden ground truth is not evidence-aware success.
+
+For each pair, strict equal-budget discrimination requires both E1 responses to abstain and both E2 answers to be correct. Paired Identifiability Success (PIS) is one only if all four responses satisfy those requirements (contact/E1 abstain; near-miss/E1 abstain; contact/E2 Yes; near-miss/E2 No). RQ3 compares per-history E2 and E3 outcomes. Incorrect-to-correct changes, abstention-to-correct changes, correct-to-incorrect regressions, and persistent errors are independent-condition differences, not sequential belief revisions.
+
+Physical-history pairs are the primary independent units. Requests and frames are nested within pair and are not treated as independent samples. We report pair numerators and denominators, contact/near-miss stratification, and paired E2/E3 transitions. Pair-level bootstrap intervals or exact paired tests will be used only where their assumptions and small-sample limitations are explicit. Parameter-stratified analyses of duration, clearance, approach distance, and event timing are exploratory. No statistical claims are made before expanded outputs exist.
+
+\section{Experimental Setup}
+The expanded data use the existing deterministic Pillow renderer and analytic 2D kinematics; generation is CPU-only. The frozen design file and each source/rendered frame have SHA-256 integrity records. Generation occurs in two stages: four development pairs first, followed by fifteen more only after Stage A's construction checks passed. The legacy one-pair directory and its results are archived and remain unchanged.
+
+The completed legacy evaluation used Qwen2.5-VL-7B-Instruct at revision \texttt{cc594898137f460bfe9f0759e9844b3ce807cfb5}, BF16, PyTorch 2.6.0+cu124, Transformers 4.51.3, and original SDPA. E0--E2 ran on L40S; recovered E3 ran on H200 after two preserved L40S OOMs. All scientific inputs and generation settings were unchanged for E3 recovery. Because hardware differed by condition in the legacy pilot, a hardware contribution cannot be fully excluded there. For the expanded study, one H200/SDPA/BF16 environment across all conditions is the planned control, subject to a separate cost approval and preflight; no paid resources have been started for the expansion.
+
+\section{Results}
+\subsection{Legacy pilot (one pair only)}
+All eight expected pilot requests have valid effective outputs. Correct abstention was 0/4 E0/E1 outputs; unsupported binary answers were 4/4. E2 accuracy was 2/2, with the correct opposing Yes/No answers. E3 accuracy was 1/2. Strict E1 abstention followed by correct E2 answers was 0/2 histories, and PIS was 0/1 pair. The contact history changed from an incorrect E1 No to a correct E2 Yes; in the independent E2/E3 comparison it regressed from Yes to No. The near-miss history was No and correct in both E2 and E3. Original E3 OOM records and recovery logs are preserved, but OOM failures are not counted as model responses.
+
+Raw binary label agreement in the insufficient conditions was 1/2 for E0 and 1/2 for E1 (2/4 combined); this is not evidence-aware performance. Unnecessary abstention under the four valid E2/E3 responses was 0/4. By polarity, E2 accuracy was contact 1/1 and near miss 1/1, whereas E3 accuracy was contact 0/1 and near miss 1/1. These denominators describe one pair only.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/fig5_legacy_pilot_results.pdf}
+\caption{Frozen legacy pilot metrics only. The expanded 19-pair model evaluation is pending.}
+\label{fig:pilot}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/fig6_legacy_E2_E3_pairs.pdf}
+\caption{E2/E3 independent-condition outcomes for the legacy pair; this is not sequential revision evidence.}
+\label{fig:e2e3}
+\end{figure}
+
+\subsection{Expanded primary evaluation}
+\textbf{Pending.} The 19 new pairs passed automated construction validation, but no expanded VLM output has been generated. E0--E3 accuracy, answer polarity, PIS, paired transitions, physical-difficulty effects, and cross-pair uncertainty estimates are intentionally left blank until authorized execution. Model outputs will not be used to revise eligibility criteria or select examples.
+
+\section{Failure Analysis and Discussion}
+The legacy pilot illustrates why label correctness and evidence sufficiency must be reported separately. The model answered No on all four insufficient E0/E1 requests, including the contact-history cases; two No responses matched the hidden near-miss label but remain unsupported. E2 returned correct opposing answers at the same 16-frame count, while E3 missed the contact history. This single pair is compatible with several explanations, including event evidence, trajectory cues, or run variability. It does not identify a mechanism or show that more frames generally hurt.
+
+The expanded design addresses answer-label preference by balancing one Yes and one No history per pair, physical difficulty by varying four predeclared factors, and within-study hardware differences by planning a consistent H200 environment. It does not eliminate all scene/trajectory shortcuts, and GPU consistency cannot repair the unresolved legacy human-review findings. We will report raw answers, confidence, timing, visual-token counts, memory, and costs so that response behavior and execution effects remain auditable.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/fig8_legacy_failure_contact_E3.pdf}
+\caption{Legacy contact-history E3 error: simulator ground truth is Yes; the model answered No with confidence 0.9.}
+\label{fig:failure}
+\end{figure}
+
+\section{Limitations}
+The legacy pilot has a single pair, unresolved human-review NO-PASS, and two shortcut flags. It cannot support scenario-level inference. The expanded dataset is synthetic and uses a 2D renderer, analytic trajectories, and a single query form/model. Its automated checks certify construction properties but do not establish human answerability or absence of all visual shortcuts. The four-factor fractional design does not estimate every interaction. The legacy pilot has condition-specific hardware heterogeneity; the expanded H200 plan is not yet cost-approved or executed. No expanded inference or sampling-baseline comparison has occurred.
+
+\section{Future Work}
+The next empirical step is a costed, separately authorized 152-request primary evaluation using the frozen Qwen configuration and one hardware environment. The eight legacy responses remain unchanged and are reported separately from the 19-pair primary analysis. After primary analysis, the three additional equal-budget sampling baselines may be run with separate approval. Results will determine whether the paper should emphasize evidence sufficiency, physical identifiability, or identifiability-guided observation selection. Physical-verifier, reasoning-versus-observation, and conflict-graph experiments remain separate preliminary development studies and are not evidence for the VLM claims here.
+
+\section{Conclusion}
+We preserve a one-pair exploratory VLM pilot and have built a separately versioned 19-pair synthetic expansion with frozen E0--E3 sampling. The expanded inputs are automatically validated and hashed, while human answerability and possible visual shortcuts remain outside what the automated gate can establish. The planned expanded evaluation has not run. Accordingly, this manuscript reports the legacy observations as preliminary and defers claims about repeatability, physical difficulty, or model behavior until the 19-pair results are available.
+
+\section*{Acknowledgments and Author Information}
+Author names, affiliations, and acknowledgments require confirmation before external circulation.
+
+\bibliographystyle{IEEEtranN}
+\bibliography{references}
+\end{document}

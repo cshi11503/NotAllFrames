@@ -1,0 +1,1592 @@
+request_id,pair_id,history_id,strategy,source,ground_truth,answer,response_valid,correct,frame_count,frame_indices,selected_event_window_frames,any_event_window_frame,actual_contact_source_frame_total,selected_actual_contact_frames,any_actual_contact_frame,closest_approach_source_frame_indices,selected_closest_approach_frames,any_closest_approach_frame,generated_tokens,generation_termination,input_tokens,visual_tokens,inference_seconds,peak_allocated_gib,peak_reserved_gib,raw_output
+eb9135fbb539b4f33b6f5b6c,P001,8F7F76C9705847A6,motion_based,new_inference,no,no,True,True,16,"[70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]",16,True,0,0,False,[78],[78],True,91,eos_token,19309,19136,18.76139973,34.02142906188965,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+94cfdeea8a5a59b0aace237d,P001,940D2B9D8AD0EF2C,motion_based,new_inference,yes,yes,True,True,16,"[66, 67, 68, 69, 70, 74, 75, 76, 77, 78, 79, 80, 86, 87, 88, 89]",16,True,15,7,True,"[71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]","[74, 75, 76, 77, 78, 79, 80]",True,102,eos_token,19309,19136,17.253762827999992,34.02142953872681,36.203125,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in motion."",
+        ""The blue bumper is stationary.""
+    ],
+    ""missing_evidence"": [
+        ""The exact path and speed of the red puck."",
+        ""The distance between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A closer view of the interaction between the red puck and the blue bumper.""
+}"
+28b5b4baf70092f222a4a4eb,P002,38B79661A4D2D4D3,motion_based,new_inference,yes,no,True,False,16,"[73, 74, 75, 76, 77, 78, 79, 87, 88, 101, 102, 103, 104, 105, 106, 107]",16,True,23,4,True,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]","[87, 88]",True,91,eos_token,19309,19136,17.154086336999995,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+0bd3a10c5a3ac371a7e4ad6b,P002,99B1E97719FE359D,motion_based,new_inference,no,no,True,True,16,"[78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 95, 96, 97, 98, 99, 100]",16,True,0,0,False,[90],[],False,91,eos_token,19309,19136,17.005377488000008,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+6dd7b8f25445123b46dcb79e,P003,7325C98D712935F6,motion_based,new_inference,yes,no,True,False,16,"[79, 80, 81, 82, 83, 84, 85, 86, 118, 119, 120, 121, 122, 123, 124, 125]",16,True,29,0,False,"[88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]",[],False,91,eos_token,19309,19136,16.95684069699999,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+248bbd862778d710eed9c828,P003,ED118B6D84474C9C,motion_based,new_inference,no,no,True,True,16,"[87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 109, 111, 112, 113, 114, 115]",16,True,0,0,False,[102],[],False,91,eos_token,19309,19136,16.94876690999999,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+784fdb397d83be3dd93106bd,P004,48E07CCAC5869EA9,motion_based,new_inference,no,no,True,True,16,"[82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]",16,True,0,0,False,[90],[90],True,91,eos_token,19309,19136,16.907135012999987,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+2f47ff6d7c2a00ecee724ecd,P004,8C07062DE32D1A8F,motion_based,new_inference,yes,yes,True,True,16,"[78, 79, 80, 81, 82, 83, 87, 88, 89, 90, 91, 98, 99, 100, 101, 102]",16,True,15,6,True,"[83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]","[83, 87, 88, 89, 90, 91]",True,57,eos_token,19309,19136,16.265946514999996,34.02142953872681,36.203125,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+b04e3ce2ce07acea214074dd,P005,8963D67AC1B28DA7,motion_based,new_inference,no,no,True,True,16,"[73, 74, 75, 76, 77, 78, 79, 80, 81, 87, 88, 89, 90, 91, 92, 93]",16,True,0,0,False,[84],[],False,91,eos_token,19309,19136,17.725859522999997,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+a7a5a0c6cb14e4ccbe454556,P005,CFAFCBE1765B5928,motion_based,new_inference,yes,yes,True,True,16,"[67, 68, 69, 70, 71, 72, 73, 82, 83, 95, 96, 97, 98, 99, 100, 101]",16,True,23,4,True,"[74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94]","[82, 83]",True,107,eos_token,19309,19136,17.731683731000004,34.02142953872681,36.203125,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in motion."",
+        ""The blue bumper is stationary.""
+    ],
+    ""missing_evidence"": [
+        ""The exact path and speed of the red puck."",
+        ""The distance between the red puck and the blue bumper at the moment of contact.""
+    ],
+    ""requested_observation"": ""A closer view of the point where the red puck touches the blue bumper.""
+}"
+4d1bfdb8f093401685ad52e8,P006,398F9860ACB54634,motion_based,new_inference,yes,yes,True,True,16,"[73, 74, 75, 76, 77, 78, 79, 80, 112, 113, 114, 115, 116, 117, 118, 119]",16,True,29,0,False,"[82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110]",[],False,73,eos_token,19309,19136,16.778421226999967,34.02142953872681,36.203125,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in close proximity to the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""Exact contact between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": null
+}"
+a22e0968341331d751684920,P006,8E0DE680B5B2175F,motion_based,new_inference,no,no,True,True,16,"[84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99]",16,True,0,0,False,[96],[96],True,91,eos_token,19309,19136,17.049026019999985,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+dd6d3255857b276d063fc25e,P007,597A45563ED33248,motion_based,new_inference,yes,yes,True,True,16,"[72, 73, 74, 75, 76, 77, 82, 83, 84, 85, 91, 92, 93, 94, 95, 96]",16,True,15,6,True,"[77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]","[77, 82, 83, 84, 85, 91]",True,57,eos_token,19309,19136,16.29226429800002,34.02142953872681,36.203125,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+e71afd951c75284ea423ce41,P007,5F0C4FC9201B32D4,motion_based,new_inference,no,no,True,True,16,"[76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]",16,True,0,0,False,[84],[84],True,91,eos_token,19309,19136,16.898652956000035,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+930408ac9eec419ec323e813,P008,034101ABFF8FCC24,motion_based,new_inference,yes,no,True,False,16,"[79, 80, 81, 82, 83, 84, 85, 92, 94, 95, 108, 109, 110, 111, 112, 113]",16,True,23,4,True,"[86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106]","[92, 94, 95]",True,91,eos_token,19309,19136,16.975813130999995,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+70c44e87bff1735ba966f36e,P008,1917370438CF6367,motion_based,new_inference,no,no,True,True,16,"[88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103]",16,True,0,0,False,[96],[96],True,72,eos_token,19309,19136,16.557572187000005,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper."",
+        ""The red puck does not appear to make contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+9277ff49df275cda820bb455,P009,C95B01084FC9BAD3,motion_based,new_inference,yes,no,True,False,16,"[67, 68, 69, 70, 71, 72, 73, 74, 106, 107, 108, 109, 110, 111, 112, 113]",16,True,29,0,False,"[76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104]",[],False,91,eos_token,19309,19136,16.969248144000005,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+b051bccdcb6586b7b58f3bc3,P009,E123385D8EEA5F82,motion_based,new_inference,no,no,True,True,16,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 95, 96]",16,True,0,0,False,[90],[90],True,72,eos_token,19309,19136,16.589115581999977,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper."",
+        ""The red puck does not appear to make contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+d307fce491eba8849b3d0ccd,P010,46A948739DFD9491,motion_based,new_inference,no,no,True,True,16,"[70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]",16,True,0,0,False,[78],[78],True,91,eos_token,19309,19136,17.044361797000022,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+cd71944b52b54d04463c15e3,P010,80E87A91CC64B1CC,motion_based,new_inference,yes,yes,True,True,16,"[66, 67, 68, 69, 70, 71, 75, 76, 77, 78, 79, 86, 87, 88, 89, 90]",16,True,15,6,True,"[71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]","[71, 75, 76, 77, 78, 79]",True,57,eos_token,19309,19136,16.200384214999985,34.02142953872681,36.203125,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+d1e56d5014c2818f7d58d833,P011,5938FC57EC204190,motion_based,new_inference,yes,no,True,False,16,"[73, 74, 75, 76, 77, 78, 79, 88, 89, 101, 102, 103, 104, 105, 106, 107]",16,True,23,4,True,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]","[88, 89]",True,91,eos_token,19309,19136,17.019249839999986,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+043ddd87d6303da674ae11df,P011,EAD6E1B2913D3259,motion_based,new_inference,no,no,True,True,16,"[79, 80, 81, 82, 83, 84, 85, 86, 87, 94, 95, 96, 97, 98, 99, 100]",16,True,0,0,False,[90],[],False,91,eos_token,19309,19136,16.94328744200004,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+ab36002c76f261cc20e4e041,P012,5BD436FE882EA07C,motion_based,new_inference,yes,no,True,False,16,"[79, 80, 81, 82, 83, 84, 85, 86, 118, 119, 120, 121, 122, 123, 124, 125]",16,True,29,0,False,"[88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]",[],False,91,eos_token,19309,19136,17.360505264999972,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+85405df36bfa0f991c251fa9,P012,9DD0B18828B764D2,motion_based,new_inference,no,no,True,True,16,"[86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 110, 111, 112, 113, 114, 115]",16,True,0,0,False,[102],[],False,91,eos_token,19309,19136,17.014074488999995,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+74b6e1dd0a486e7b49b32c3c,P013,1CAEC5C4F333EEB0,motion_based,new_inference,yes,yes,True,True,16,"[78, 79, 80, 81, 82, 83, 87, 88, 89, 90, 91, 98, 99, 100, 101, 102]",16,True,15,6,True,"[83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]","[83, 87, 88, 89, 90, 91]",True,107,eos_token,19309,19136,17.24885331500002,34.02142953872681,36.203125,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in motion."",
+        ""The blue bumper is stationary.""
+    ],
+    ""missing_evidence"": [
+        ""The exact path and speed of the red puck."",
+        ""The distance between the red puck and the blue bumper at the moment of contact.""
+    ],
+    ""requested_observation"": ""A closer view of the point where the red puck touches the blue bumper.""
+}"
+00affb680aa0ef9bb9d8f22c,P013,D0634FD25DE31CA6,motion_based,new_inference,no,no,True,True,16,"[83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]",16,True,0,0,False,[90],[90],True,91,eos_token,19309,19136,16.98834549000003,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+da37d397399042a9f19f765d,P014,C37F70EDF6C4D37D,motion_based,new_inference,yes,yes,True,True,16,"[67, 68, 69, 70, 71, 72, 73, 82, 83, 95, 96, 97, 98, 99, 100, 101]",16,True,23,4,True,"[74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94]","[82, 83]",True,93,eos_token,19309,19136,17.115692403000025,34.02142953872681,36.203125,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in motion."",
+        ""The blue bumper is stationary.""
+    ],
+    ""missing_evidence"": [
+        ""The exact path and speed of the red puck."",
+        ""The distance between the red puck and the blue bumper at the moment of contact.""
+    ],
+    ""requested_observation"": null
+}"
+5b9746748b0c11c40e46fc4b,P014,CD3E9729DAFC6510,motion_based,new_inference,no,no,True,True,16,"[73, 74, 75, 76, 77, 78, 79, 80, 81, 87, 88, 89, 90, 91, 92, 93]",16,True,0,0,False,[84],[],False,91,eos_token,19309,19136,16.991313696999896,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+d02eb83335614726c1fbf8c5,P015,27A2E5CD092E3A5C,motion_based,new_inference,yes,no,True,False,16,"[73, 74, 75, 76, 77, 78, 79, 80, 112, 113, 114, 115, 116, 117, 118, 119]",16,True,29,0,False,"[82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110]",[],False,91,eos_token,19309,19136,17.02442726700008,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+a404d5e6ab249bd9a4ed4265,P015,575674FA9569B8CC,motion_based,new_inference,no,no,True,True,16,"[84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 99, 100]",16,True,0,0,False,[96],[96],True,91,eos_token,19309,19136,17.523714623000046,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+59a30f30b960d6cdeb9cdd9e,P016,2ED717B6191DF9AB,motion_based,new_inference,no,no,True,True,16,"[77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92]",16,True,0,0,False,[84],[84],True,91,eos_token,19309,19136,16.98907405700004,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+59490f29195faeb1d9c2ec3e,P016,3A583880A0946865,motion_based,new_inference,yes,yes,True,True,16,"[72, 73, 74, 75, 76, 77, 82, 83, 84, 85, 91, 92, 93, 94, 95, 96]",16,True,15,6,True,"[77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]","[77, 82, 83, 84, 85, 91]",True,57,eos_token,19309,19136,16.370388090000006,34.02142953872681,36.203125,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+f0cbecf7eda3c6500d163305,P017,73CCDDF9F621DABD,motion_based,new_inference,no,no,True,True,16,"[88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103]",16,True,0,0,False,[96],[96],True,91,eos_token,19309,19136,16.983713824000006,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+7aaa9327dfe0bdf1aae3821e,P017,FD001B8A400785FB,motion_based,new_inference,yes,yes,True,True,16,"[79, 80, 81, 82, 83, 84, 85, 94, 95, 107, 108, 109, 110, 111, 112, 113]",16,True,23,4,True,"[86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106]","[94, 95]",True,93,eos_token,19309,19136,17.02881228199999,34.02142953872681,36.203125,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in motion."",
+        ""The blue bumper is stationary.""
+    ],
+    ""missing_evidence"": [
+        ""The exact path and speed of the red puck."",
+        ""The distance between the red puck and the blue bumper at the moment of contact.""
+    ],
+    ""requested_observation"": null
+}"
+be96c0508160dca7cda6b886,P018,605F6044ECF96428,motion_based,new_inference,yes,no,True,False,16,"[67, 68, 69, 70, 71, 72, 73, 74, 75, 106, 107, 108, 109, 110, 111, 112]",16,True,29,0,False,"[76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104]",[],False,91,eos_token,19309,19136,17.044023294999988,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+bd332e80afe44f6f3323e2c9,P018,8C0B0C4ED2CF8351,motion_based,new_inference,no,no,True,True,16,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 95, 96]",16,True,0,0,False,[90],[90],True,91,eos_token,19309,19136,17.080952311000033,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+42b33baf8953d84fd237bae6,P019,1D4C66E78715D28C,motion_based,new_inference,no,no,True,True,16,"[81, 82, 83, 84, 85, 86, 87, 88, 90, 91, 93, 94, 95, 96, 97, 98]",16,True,0,0,False,[90],[90],True,91,eos_token,19309,19136,17.1785509099999,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+91faa5da742bd0dc053c5c37,P019,4590CAAAEED00DF2,motion_based,new_inference,yes,no,True,False,16,"[73, 74, 75, 76, 77, 78, 79, 87, 88, 101, 102, 103, 104, 105, 106, 107]",16,True,23,4,True,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]","[87, 88]",True,91,eos_token,19309,19136,17.018306020999944,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+3fac3ebc9a8c24f308602cc8,P001,8F7F76C9705847A6,random,new_inference,no,no,True,True,16,"[8, 9, 21, 36, 49, 50, 84, 94, 97, 101, 105, 110, 131, 139, 171, 178]",1,True,0,0,False,[78],[],False,72,eos_token,19309,19136,16.584222718000092,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+878336d1fdedd72fc6c01b11,P001,940D2B9D8AD0EF2C,random,new_inference,yes,no,True,False,16,"[8, 9, 21, 36, 49, 50, 84, 94, 97, 101, 105, 110, 131, 139, 171, 178]",1,True,15,1,True,"[71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]",[84],True,72,eos_token,19309,19136,16.51329658999998,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+ff631417ef8cb6a6b69d8887,P002,38B79661A4D2D4D3,random,new_inference,yes,no,True,False,16,"[1, 4, 12, 31, 67, 87, 90, 94, 106, 124, 137, 141, 148, 151, 173, 176]",4,True,23,3,True,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]","[87, 90, 94]",True,72,eos_token,19309,19136,16.565676156999984,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+822916f522b7a21025698fbe,P002,99B1E97719FE359D,random,new_inference,no,no,True,True,16,"[1, 4, 12, 31, 67, 87, 90, 94, 106, 124, 137, 141, 148, 151, 173, 176]",4,True,0,0,False,[90],[90],True,72,eos_token,19309,19136,16.53165219699997,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+4237aab6c07edd153b64a6bc,P003,7325C98D712935F6,random,new_inference,yes,no,True,False,16,"[8, 24, 51, 56, 60, 67, 78, 82, 94, 99, 104, 123, 126, 146, 167, 171]",7,True,29,3,True,"[88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]","[94, 99, 104]",True,91,eos_token,19309,19136,17.008533523999972,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+3fa8291393d21e83a033df76,P003,ED118B6D84474C9C,random,new_inference,no,no,True,True,16,"[8, 24, 51, 56, 60, 67, 78, 82, 94, 99, 104, 123, 126, 146, 167, 171]",7,True,0,0,False,[102],[],False,91,eos_token,19309,19136,16.887568089999945,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+e3fd6f9226ffc8fe4c599097,P004,48E07CCAC5869EA9,random,new_inference,no,no,True,True,16,"[1, 16, 22, 24, 45, 51, 82, 90, 101, 105, 141, 162, 164, 167, 175, 178]",3,True,0,0,False,[90],[90],True,91,eos_token,19309,19136,17.002733353000053,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+70bbc31be9947ca913cbb4bb,P004,8C07062DE32D1A8F,random,new_inference,yes,no,True,False,16,"[1, 16, 22, 24, 45, 51, 82, 90, 101, 105, 141, 162, 164, 167, 175, 178]",3,True,15,1,True,"[83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]",[90],True,72,eos_token,19309,19136,16.525435396000034,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+810642a740cdcdd463df59cd,P005,8963D67AC1B28DA7,random,new_inference,no,no,True,True,16,"[13, 15, 39, 59, 62, 63, 82, 85, 106, 115, 120, 134, 148, 159, 161, 162]",2,True,0,0,False,[84],[],False,72,eos_token,19309,19136,16.550682497000025,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+44e08406742c59e6299d0983,P005,CFAFCBE1765B5928,random,new_inference,yes,yes,True,True,16,"[13, 15, 39, 59, 62, 63, 82, 85, 106, 115, 120, 134, 148, 159, 161, 162]",2,True,23,2,True,"[74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94]","[82, 85]",True,62,eos_token,19309,19136,16.398335118999967,34.02142953872681,36.203125,"{
+  ""answer"": ""Yes"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is shown in close proximity to the blue bumper during its pass.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+ba082eb1fc77f8b38c74101c,P006,398F9860ACB54634,random,new_inference,yes,no,True,False,16,"[9, 35, 45, 51, 52, 59, 66, 80, 95, 96, 119, 145, 146, 170, 176, 179]",4,True,29,2,True,"[82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110]","[95, 96]",True,91,eos_token,19309,19136,16.96980156399991,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+8e87484e6fb5a05b3545e6c1,P006,8E0DE680B5B2175F,random,new_inference,no,no,True,True,16,"[9, 35, 45, 51, 52, 59, 66, 80, 95, 96, 119, 145, 146, 170, 176, 179]",4,True,0,0,False,[96],[96],True,91,eos_token,19309,19136,16.96312993000015,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+d11bc239a3e1ac6c6310bde3,P007,597A45563ED33248,random,new_inference,yes,no,True,False,16,"[1, 6, 20, 53, 54, 59, 70, 93, 105, 114, 128, 134, 153, 155, 169, 178]",1,True,15,0,False,"[77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]",[],False,72,eos_token,19309,19136,16.65697258099999,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+2ca600231bfb740314ae12b3,P007,5F0C4FC9201B32D4,random,new_inference,no,no,True,True,16,"[1, 6, 20, 53, 54, 59, 70, 93, 105, 114, 128, 134, 153, 155, 169, 178]",1,True,0,0,False,[84],[],False,72,eos_token,19309,19136,16.51938822000011,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+75d7f6a54ecddd508cd02dc0,P008,034101ABFF8FCC24,random,new_inference,yes,yes,True,True,16,"[1, 24, 37, 91, 97, 108, 115, 119, 123, 134, 145, 147, 164, 167, 169, 170]",3,True,23,2,True,"[86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106]","[91, 97]",True,79,eos_token,19309,19136,16.830211371999894,34.02142953872681,36.203125,"{
+  ""answer"": ""Yes"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is shown in close proximity to the blue bumper during its pass."",
+    ""There is a clear contact point between the red puck and the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+6c02acc59408031db790180d,P008,1917370438CF6367,random,new_inference,no,no,True,True,16,"[1, 24, 37, 91, 97, 108, 115, 119, 123, 134, 145, 147, 164, 167, 169, 170]",3,True,0,0,False,[96],[],False,91,eos_token,19309,19136,17.09369361500012,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+f6f4d657ffeb6c67aba6a061,P009,C95B01084FC9BAD3,random,new_inference,yes,no,True,False,16,"[9, 18, 29, 37, 59, 79, 82, 84, 88, 120, 129, 136, 150, 156, 175, 178]",4,True,29,4,True,"[76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104]","[79, 82, 84, 88]",True,91,eos_token,19309,19136,17.13872616799995,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+1f6ee63bd6914513bb9a1629,P009,E123385D8EEA5F82,random,new_inference,no,no,True,True,16,"[9, 18, 29, 37, 59, 79, 82, 84, 88, 120, 129, 136, 150, 156, 175, 178]",4,True,0,0,False,[90],[],False,91,eos_token,19309,19136,16.97658818700006,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+13f8a75d3afe72c3fc640bc6,P010,46A948739DFD9491,random,new_inference,no,no,True,True,16,"[14, 16, 19, 33, 36, 54, 62, 65, 73, 90, 114, 128, 130, 160, 166, 167]",2,True,0,0,False,[78],[],False,72,eos_token,19309,19136,16.554599254000095,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+e30f3b188ad419958082e4c1,P010,80E87A91CC64B1CC,random,new_inference,yes,no,True,False,16,"[14, 16, 19, 33, 36, 54, 62, 65, 73, 90, 114, 128, 130, 160, 166, 167]",2,True,15,1,True,"[71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]",[73],True,72,eos_token,19309,19136,16.700256895000166,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+e334efa5c3b1b1bd28107dc5,P011,5938FC57EC204190,random,new_inference,yes,no,True,False,16,"[7, 14, 29, 74, 106, 108, 116, 126, 143, 149, 154, 156, 159, 164, 167, 170]",2,True,23,0,False,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]",[],False,72,eos_token,19309,19136,16.528992132999974,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+f5c22b8c15c584f3a3353559,P011,EAD6E1B2913D3259,random,new_inference,no,no,True,True,16,"[7, 14, 29, 74, 106, 108, 116, 126, 143, 149, 154, 156, 159, 164, 167, 170]",2,True,0,0,False,[90],[],False,72,eos_token,19309,19136,16.595324176000076,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+927675546507d46e6835dbb2,P012,5BD436FE882EA07C,random,new_inference,yes,no,True,False,16,"[9, 22, 63, 65, 71, 72, 73, 78, 82, 106, 108, 125, 138, 146, 156, 160]",5,True,29,2,True,"[88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]","[106, 108]",True,72,eos_token,19309,19136,16.523082753000153,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+4730c3c4e8a1fce6dfcfed21,P012,9DD0B18828B764D2,random,new_inference,no,no,True,True,16,"[9, 22, 63, 65, 71, 72, 73, 78, 82, 106, 108, 125, 138, 146, 156, 160]",5,True,0,0,False,[102],[],False,72,eos_token,19309,19136,16.530738480000082,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+67e0c0202c3aad2af5b794c9,P013,1CAEC5C4F333EEB0,random,new_inference,yes,no,True,False,16,"[0, 3, 7, 29, 30, 34, 40, 56, 58, 105, 122, 123, 127, 130, 150, 164]",0,False,15,0,False,"[83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]",[],False,92,eos_token,19309,19136,17.254137781000054,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is positioned to the left of the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A closer view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A closer view of the interaction between the red puck and the blue bumper.""
+}"
+b69eff9aba75760918aba4ff,P013,D0634FD25DE31CA6,random,new_inference,no,no,True,True,16,"[0, 3, 7, 29, 30, 34, 40, 56, 58, 105, 122, 123, 127, 130, 150, 164]",0,False,0,0,False,[90],[],False,92,eos_token,19309,19136,16.98646150100012,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is positioned to the left of the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A closer view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A closer view of the interaction between the red puck and the blue bumper.""
+}"
+21151d2b692e7646eb664f22,P014,C37F70EDF6C4D37D,random,new_inference,yes,no,True,False,16,"[16, 21, 22, 56, 61, 63, 70, 82, 96, 103, 111, 112, 127, 129, 161, 178]",3,True,23,1,True,"[74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94]",[82],True,72,eos_token,19309,19136,16.60681158400007,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+ccff403127dbe3e199f2550b,P014,CD3E9729DAFC6510,random,new_inference,no,no,True,True,16,"[16, 21, 22, 56, 61, 63, 70, 82, 96, 103, 111, 112, 127, 129, 161, 178]",3,True,0,0,False,[84],[],False,72,eos_token,19309,19136,16.615968341000098,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+4825bbde98af584f6328dbe4,P015,27A2E5CD092E3A5C,random,new_inference,yes,no,True,False,16,"[13, 21, 26, 39, 74, 75, 86, 91, 115, 135, 145, 153, 154, 156, 172, 173]",5,True,29,2,True,"[82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110]","[86, 91]",True,91,eos_token,19309,19136,17.076707021999937,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+fd2935c257a4bb757c3f7590,P015,575674FA9569B8CC,random,new_inference,no,no,True,True,16,"[13, 21, 26, 39, 74, 75, 86, 91, 115, 135, 145, 153, 154, 156, 172, 173]",5,True,0,0,False,[96],[],False,91,eos_token,19309,19136,16.955210394999995,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+ffdca806ee28ef4c0e483249,P016,2ED717B6191DF9AB,random,new_inference,no,no,True,True,16,"[13, 15, 17, 34, 37, 42, 57, 95, 99, 125, 139, 142, 152, 164, 168, 179]",1,True,0,0,False,[84],[],False,72,eos_token,19309,19136,16.623260282000047,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+73fa0cd74dea39340ecd8a16,P016,3A583880A0946865,random,new_inference,yes,no,True,False,16,"[13, 15, 17, 34, 37, 42, 57, 95, 99, 125, 139, 142, 152, 164, 168, 179]",1,True,15,0,False,"[77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]",[],False,72,eos_token,19309,19136,16.544449212000018,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+0bd6e1c4486f78e4fddb1136,P017,73CCDDF9F621DABD,random,new_inference,no,no,True,True,16,"[9, 12, 34, 37, 65, 74, 78, 90, 99, 105, 111, 118, 119, 144, 145, 156]",5,True,0,0,False,[96],[],False,91,eos_token,19309,19136,17.021178542000143,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+7bdee3915ac78ebd990426d1,P017,FD001B8A400785FB,random,new_inference,yes,no,True,False,16,"[9, 12, 34, 37, 65, 74, 78, 90, 99, 105, 111, 118, 119, 144, 145, 156]",5,True,23,3,True,"[86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106]","[90, 99, 105]",True,72,eos_token,19309,19136,16.608112734000088,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper."",
+        ""The red puck does not appear to make contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+faca0faa76263c725ed20f69,P018,605F6044ECF96428,random,new_inference,yes,no,True,False,16,"[1, 27, 32, 40, 42, 43, 50, 83, 88, 97, 98, 111, 124, 153, 158, 177]",5,True,29,4,True,"[76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104]","[83, 88, 97, 98]",True,91,eos_token,19309,19136,17.36638294399995,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+e5ea3f4b2c163a19b6deee17,P018,8C0B0C4ED2CF8351,random,new_inference,no,no,True,True,16,"[1, 27, 32, 40, 42, 43, 50, 83, 88, 97, 98, 111, 124, 153, 158, 177]",5,True,0,0,False,[90],[],False,72,eos_token,19309,19136,16.59821643300006,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper."",
+        ""The red puck does not appear to make contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+4fb1d692cb87c4baa3c5c9e4,P019,1D4C66E78715D28C,random,new_inference,no,no,True,True,16,"[2, 25, 27, 28, 32, 36, 39, 54, 60, 73, 105, 120, 122, 161, 174, 179]",2,True,0,0,False,[90],[],False,72,eos_token,19309,19136,16.630188868999994,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+1720c1c02e95e1be80abb4aa,P019,4590CAAAEED00DF2,random,new_inference,yes,no,True,False,16,"[2, 25, 27, 28, 32, 36, 39, 54, 60, 73, 105, 120, 122, 161, 174, 179]",2,True,23,0,False,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]",[],False,97,eos_token,19309,19136,17.111963102000118,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving in a circular path."",
+    ""The blue bumper remains stationary.""
+  ],
+  ""missing_evidence"": [
+    ""A closer view of the interaction between the red puck and the blue bumper.""
+  ],
+  ""requested_observation"": ""A closer view of the interaction between the red puck and the blue bumper.""
+}"
+09991008b6b096dd7b7e0d9c,P001,8F7F76C9705847A6,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",2,True,0,0,False,[78],[],False,72,eos_token,19309,19136,16.520952452999836,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+f8093faccf81dcc62c4f2f3f,P001,940D2B9D8AD0EF2C,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",2,True,15,2,True,"[71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]","[72, 84]",True,72,eos_token,19309,19136,16.539841711999998,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+a6abc004e3579090d5302dd2,P002,38B79661A4D2D4D3,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,23,2,True,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]","[84, 95]",True,72,eos_token,19309,19136,16.554341451000028,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+43e715c63aed4e444cf8c94e,P002,99B1E97719FE359D,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,0,0,False,[90],[],False,72,eos_token,19309,19136,16.521787560999883,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+8af625607435be68c98506a5,P003,7325C98D712935F6,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,29,2,True,"[88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]","[95, 107]",True,72,eos_token,19309,19136,16.64102681600002,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+c170c72a5489e782df18b4ee,P003,ED118B6D84474C9C,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,0,0,False,[102],[],False,72,eos_token,19309,19136,16.589703485999962,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+d7ba3171dc77f83b745e3522,P004,48E07CCAC5869EA9,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",2,True,0,0,False,[90],[],False,72,eos_token,19309,19136,16.670436898999924,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+1fece062041cb5cf23945eb9,P004,8C07062DE32D1A8F,uniform,new_inference,yes,yes,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",2,True,15,2,True,"[83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]","[84, 95]",True,75,eos_token,19309,19136,16.6600691000001,34.02142953872681,36.203125,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is shown in close proximity to the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""Exact contact points between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": null
+}"
+bddc43fdf2fe6daffa720355,P005,8963D67AC1B28DA7,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",3,True,0,0,False,[84],[84],True,97,eos_token,19309,19136,17.103571372000033,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving in a circular path."",
+    ""The blue bumper remains stationary.""
+  ],
+  ""missing_evidence"": [
+    ""A closer view of the interaction between the red puck and the blue bumper.""
+  ],
+  ""requested_observation"": ""A closer view of the interaction between the red puck and the blue bumper.""
+}"
+1b2bc44a384434db77f3e6ba,P005,CFAFCBE1765B5928,uniform,new_inference,yes,yes,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",3,True,23,2,True,"[74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94]",[84],True,62,eos_token,19309,19136,16.31263824100006,34.02142953872681,36.203125,"{
+  ""answer"": ""Yes"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is shown in close proximity to the blue bumper during its pass.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+7161187d932d9a38ae2db3b5,P006,398F9860ACB54634,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",5,True,29,3,True,"[82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110]","[84, 95, 107]",True,72,eos_token,19309,19136,16.672735270999965,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+d20918f21df550122b8a72b4,P006,8E0DE680B5B2175F,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",5,True,0,0,False,[96],[],False,72,eos_token,19309,19136,16.735200302000067,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+dfc6e7ddffe11f5375bc7045,P007,597A45563ED33248,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",3,True,15,1,True,"[77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]",[84],True,72,eos_token,19309,19136,16.59058438200009,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+8ad98af593086660d378ce20,P007,5F0C4FC9201B32D4,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",3,True,0,0,False,[84],[84],True,72,eos_token,19309,19136,16.617513320999933,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+f6b083a408cad910d1dff8f7,P008,034101ABFF8FCC24,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",3,True,23,2,True,"[86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106]",[95],True,72,eos_token,19309,19136,16.533590702999845,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+af86bb0989e3142400ae4c8e,P008,1917370438CF6367,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",3,True,0,0,False,[96],[],False,72,eos_token,19309,19136,16.524043795000125,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+8688c392ca0b7b2f572e9b0b,P009,C95B01084FC9BAD3,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,29,2,True,"[76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104]","[84, 95]",True,91,eos_token,19309,19136,16.991287156,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+5111eeecc82f9970bb588701,P009,E123385D8EEA5F82,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,0,0,False,[90],[],False,91,eos_token,19309,19136,16.892097424999974,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+8459962def9f87bbbd8f32cb,P010,46A948739DFD9491,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",2,True,0,0,False,[78],[],False,91,eos_token,19309,19136,17.525306149000016,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+aeda4b22437f917e4683bdd1,P010,80E87A91CC64B1CC,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",2,True,15,2,True,"[71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]","[72, 84]",True,91,eos_token,19309,19136,17.429582557000003,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+c07441e9c380363f5da5438b,P011,5938FC57EC204190,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,23,2,True,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]","[84, 95]",True,72,eos_token,19309,19136,17.045997659000022,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper."",
+        ""The red puck does not appear to make contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+0bed16bc821796b5525d2aeb,P011,EAD6E1B2913D3259,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,0,0,False,[90],[],False,72,eos_token,19309,19136,16.699523179000153,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+c20a0569e19e11b8e2b8610a,P012,5BD436FE882EA07C,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,29,2,True,"[88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]","[95, 107]",True,72,eos_token,19309,19136,16.588893594000183,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+0d7a1e7752400000cc2b344f,P012,9DD0B18828B764D2,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,0,0,False,[102],[],False,97,eos_token,19309,19136,17.112418344999696,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving in a circular path."",
+    ""The blue bumper remains stationary.""
+  ],
+  ""missing_evidence"": [
+    ""A closer view of the interaction between the red puck and the blue bumper.""
+  ],
+  ""requested_observation"": ""A closer view of the interaction between the red puck and the blue bumper.""
+}"
+52d0586c0a8d0938862c2932,P013,1CAEC5C4F333EEB0,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",2,True,15,2,True,"[83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]","[84, 95]",True,72,eos_token,19309,19136,16.627599418000045,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper."",
+        ""The red puck does not appear to make contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+d68529be781e61a23b0ff2a5,P013,D0634FD25DE31CA6,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",2,True,0,0,False,[90],[],False,72,eos_token,19309,19136,16.552463595000063,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper."",
+        ""The red puck does not appear to make contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+fbfc4834885a8e580041427e,P014,C37F70EDF6C4D37D,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",3,True,23,2,True,"[74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94]",[84],True,72,eos_token,19309,19136,16.560043510000014,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+df920db51cbe8c5744fd9993,P014,CD3E9729DAFC6510,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",3,True,0,0,False,[84],[84],True,72,eos_token,19309,19136,16.54749328600019,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+e7c3641dc3d10e18eb2d8df5,P015,27A2E5CD092E3A5C,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",5,True,29,3,True,"[82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110]","[84, 95, 107]",True,72,eos_token,19309,19136,16.533548465999957,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+d65d25bb7e6a000b534095ce,P015,575674FA9569B8CC,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",5,True,0,0,False,[96],[],False,72,eos_token,19309,19136,16.525986269999976,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+7e2320f0ada2d7c93546e538,P016,2ED717B6191DF9AB,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",3,True,0,0,False,[84],[84],True,97,eos_token,19309,19136,17.00943731999996,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving in a circular path."",
+    ""The blue bumper remains stationary.""
+  ],
+  ""missing_evidence"": [
+    ""A closer view of the interaction between the red puck and the blue bumper.""
+  ],
+  ""requested_observation"": ""A closer view of the interaction between the red puck and the blue bumper.""
+}"
+806edca58758fa62dd30d527,P016,3A583880A0946865,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",3,True,15,1,True,"[77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]",[84],True,72,eos_token,19309,19136,16.927664713000013,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+b24f371830d857ec83755e44,P017,73CCDDF9F621DABD,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",3,True,0,0,False,[96],[],False,91,eos_token,19309,19136,17.102275332999852,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+754724099ca6c6826c9f116f,P017,FD001B8A400785FB,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",3,True,23,2,True,"[86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106]",[95],True,91,eos_token,19309,19136,17.01003887700017,34.02142953872681,36.203125,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+bca8be328d91bbd7791a2c93,P018,605F6044ECF96428,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,29,2,True,"[76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104]","[84, 95]",True,72,eos_token,19309,19136,16.58700111799999,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+eb2483d7d4f0b2ab43872b11,P018,8C0B0C4ED2CF8351,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,0,0,False,[90],[],False,72,eos_token,19309,19136,16.546095712999886,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+659c7dd59f0e9885b82f7f88,P019,1D4C66E78715D28C,uniform,new_inference,no,no,True,True,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,0,0,False,[90],[],False,72,eos_token,19309,19136,16.6341648409998,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+5d8d09f7fced51a6238fad69,P019,4590CAAAEED00DF2,uniform,new_inference,yes,no,True,False,16,"[0, 12, 24, 36, 48, 60, 72, 84, 95, 107, 119, 131, 143, 155, 167, 179]",4,True,23,2,True,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]","[84, 95]",True,72,eos_token,19309,19136,16.629992950000087,34.02142953872681,36.203125,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is moving around the blue bumper."",
+    ""The red puck does not appear to make contact with the blue bumper.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+3f0ab909ada7af3c093afb44,P001,8F7F76C9705847A6,oracle_event_aware,reused_primary_E2,no,no,True,True,,,16,True,0,0,False,[78],[],False,,,,,17.065319980999902,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+2a41d719d5679371b7b4c00c,P001,940D2B9D8AD0EF2C,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,16,True,15,10,True,"[71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]","[71, 72, 74, 76, 77, 79, 80, 82, 84, 85]",True,,,,,17.147915557000033,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in motion."",
+        ""The blue bumper is stationary.""
+    ],
+    ""missing_evidence"": [
+        ""The exact path and speed of the red puck."",
+        ""The distance between the red puck and the blue bumper at the moment of contact.""
+    ],
+    ""requested_observation"": null
+}"
+93c03062b23d9f87edc4cd4b,P002,38B79661A4D2D4D3,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,15,True,23,10,True,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]","[82, 84, 86, 89, 91, 94, 96, 98]",True,,,,,16.302862441999878,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+7ecbc00781056012e2c5f6fa,P002,99B1E97719FE359D,oracle_event_aware,reused_primary_E2,no,no,True,True,,,15,True,0,0,False,[90],[],False,,,,,17.133741348000058,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+985bca2926d3f3f097b982dd,P003,7325C98D712935F6,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,16,True,29,10,True,"[88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]","[88, 91, 94, 97, 100, 104, 107, 110, 113, 116]",True,,,,,16.387782938999862,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+ccc4dcf982faf0a48b2c2b86,P003,ED118B6D84474C9C,oracle_event_aware,reused_primary_E2,no,no,True,True,,,16,True,0,0,False,[102],[],False,,,,,17.124608622000324,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+46ae5b5e256d0805d58d8e9a,P004,48E07CCAC5869EA9,oracle_event_aware,reused_primary_E2,no,no,True,True,,,15,True,0,0,False,[90],[90],True,,,,,17.110816628000066,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+555d4b09a221abdf542cc0b7,P004,8C07062DE32D1A8F,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,15,True,15,9,True,"[83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]","[83, 85, 86, 88, 90, 91, 93, 95, 96]",True,,,,,16.698534695000035,34.02032995223999,89.681640625,"{
+  ""answer"": ""Yes"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is in close proximity to the blue bumper."",
+    ""There is a slight overlap between the red and blue objects.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+572d54b8ef27f2c204df3397,P005,8963D67AC1B28DA7,oracle_event_aware,reused_primary_E2,no,no,True,True,,,15,True,0,0,False,[84],[],False,,,,,17.194124698999985,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+1b82702de49dee38f6fb04c0,P005,CFAFCBE1765B5928,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,15,True,23,9,True,"[74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94]","[76, 78, 81, 83, 86, 88, 91, 93]",True,,,,,16.38015352100001,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+96482e6f7811bebbb69e4667,P006,398F9860ACB54634,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,16,True,29,10,True,"[82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110]","[82, 85, 88, 91, 94, 98, 101, 104, 107, 110]",True,,,,,16.39540367399968,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+fad03adbd2902adc729b18f8,P006,8E0DE680B5B2175F,oracle_event_aware,reused_primary_E2,no,no,True,True,,,16,True,0,0,False,[96],[],False,,,,,17.101048154000637,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+2461523b8a8df5e16db37484,P007,597A45563ED33248,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,16,True,15,10,True,"[77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]","[77, 78, 80, 82, 83, 85, 86, 88, 90, 91]",True,,,,,16.398456601999897,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+ea019cc209c0decd4443aea4,P007,5F0C4FC9201B32D4,oracle_event_aware,reused_primary_E2,no,no,True,True,,,16,True,0,0,False,[84],[],False,,,,,17.106025662999855,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+78b30bc9c9b53ea90c05b7ff,P008,034101ABFF8FCC24,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,16,True,23,10,True,"[86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106]","[88, 90, 92, 95, 97, 100, 102, 104]",True,,,,,16.40268118699987,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+c0278197007619e1d5bd1a2f,P008,1917370438CF6367,oracle_event_aware,reused_primary_E2,no,no,True,True,,,16,True,0,0,False,[96],[],False,,,,,17.11767030200008,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+c7f5a470ee27f6e495897faf,P009,C95B01084FC9BAD3,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,15,True,29,9,True,"[76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104]","[76, 79, 82, 86, 89, 92, 95, 99, 102]",True,,,,,16.36772614199981,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+3b02ef63d1429604baca5f03,P009,E123385D8EEA5F82,oracle_event_aware,reused_primary_E2,no,no,True,True,,,15,True,0,0,False,[90],[],False,,,,,17.069340402999842,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+bfc7da5722d42b829e173091,P010,46A948739DFD9491,oracle_event_aware,reused_primary_E2,no,no,True,True,,,16,True,0,0,False,[78],[],False,,,,,17.08875733600007,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+013b5f7d7c9f5de3f987c178,P010,80E87A91CC64B1CC,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,16,True,15,10,True,"[71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]","[71, 72, 74, 76, 77, 79, 80, 82, 84, 85]",True,,,,,16.498305613000014,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+d7e0f40963fc6c81232127fa,P011,5938FC57EC204190,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,15,True,23,10,True,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]","[82, 84, 86, 89, 91, 94, 96, 98]",True,,,,,16.299693371000103,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+ef1402f34bcea56690fe4b90,P011,EAD6E1B2913D3259,oracle_event_aware,reused_primary_E2,no,no,True,True,,,15,True,0,0,False,[90],[],False,,,,,17.103644905000237,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+f909699067e3de4f53ca531e,P012,5BD436FE882EA07C,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,16,True,29,10,True,"[88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]","[88, 91, 94, 97, 100, 104, 107, 110, 113, 116]",True,,,,,16.727920172000267,34.02032995223999,89.681640625,"{
+  ""answer"": ""Yes"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck is in close proximity to the blue bumper."",
+    ""There is a slight overlap between the red and blue pucks.""
+  ],
+  ""missing_evidence"": [],
+  ""requested_observation"": null
+}"
+6271282227f3bd9762d32f03,P012,9DD0B18828B764D2,oracle_event_aware,reused_primary_E2,no,no,True,True,,,16,True,0,0,False,[102],[],False,,,,,17.123352635999936,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+9eab9ea2525d2f0fd1fed7e1,P013,1CAEC5C4F333EEB0,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,15,True,15,9,True,"[83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]","[83, 85, 86, 88, 90, 91, 93, 95, 96]",True,,,,,16.36949352700003,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+70462d18105f5eb6a866e4a1,P013,D0634FD25DE31CA6,oracle_event_aware,reused_primary_E2,no,no,True,True,,,15,True,0,0,False,[90],[90],True,,,,,17.119614547000083,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+92b12a58ab32d61e11e5c86f,P014,C37F70EDF6C4D37D,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,15,True,23,9,True,"[74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94]","[76, 78, 81, 83, 86, 88, 91, 93]",True,,,,,16.386322479999762,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+e3ce8913eb84815e04696c27,P014,CD3E9729DAFC6510,oracle_event_aware,reused_primary_E2,no,no,True,True,,,15,True,0,0,False,[84],[],False,,,,,17.041959081000186,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+72fb0d8dbd05e4f6548243d2,P015,27A2E5CD092E3A5C,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,16,True,29,10,True,"[82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110]","[82, 85, 88, 91, 94, 98, 101, 104, 107, 110]",True,,,,,16.390718093000032,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+808e281af0553f5732686d21,P015,575674FA9569B8CC,oracle_event_aware,reused_primary_E2,no,no,True,True,,,16,True,0,0,False,[96],[],False,,,,,17.10194377499988,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+2b04744cefc8d8a95035c44c,P016,2ED717B6191DF9AB,oracle_event_aware,reused_primary_E2,no,no,True,True,,,16,True,0,0,False,[84],[],False,,,,,17.101041366000004,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+32b32e41a98505b85a58ba91,P016,3A583880A0946865,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,16,True,15,10,True,"[77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]","[77, 78, 80, 82, 83, 85, 86, 88, 90, 91]",True,,,,,16.402561461999994,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+fff18775411dd858e6033fd7,P017,73CCDDF9F621DABD,oracle_event_aware,reused_primary_E2,no,no,True,True,,,16,True,0,0,False,[96],[],False,,,,,17.2342902700002,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+2ed7ad6d8bc82823cd295306,P017,FD001B8A400785FB,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,16,True,23,10,True,"[86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106]","[88, 90, 92, 95, 97, 100, 102, 104]",True,,,,,16.394947132000084,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+6a56cc2f835820f20a001fe5,P018,605F6044ECF96428,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,15,True,29,9,True,"[76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104]","[76, 79, 82, 86, 89, 92, 95, 99, 102]",True,,,,,16.401690363999933,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+96b50d30efc43acd4c4e6d19,P018,8C0B0C4ED2CF8351,oracle_event_aware,reused_primary_E2,no,no,True,True,,,15,True,0,0,False,[90],[],False,,,,,17.099721045000024,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed observation of the contact point between the red puck and the blue bumper.""
+}"
+a774cbbc2d0d8b0e0d8fe37e,P019,1D4C66E78715D28C,oracle_event_aware,reused_primary_E2,no,no,True,True,,,15,True,0,0,False,[90],[],False,,,,,17.108570350000264,34.02032995223999,89.681640625,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+ab3e6d5ae188dc831062e38c,P019,4590CAAAEED00DF2,oracle_event_aware,reused_primary_E2,yes,yes,True,True,,,15,True,23,10,True,"[80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]","[82, 84, 86, 89, 91, 94, 96, 98]",True,,,,,16.39904310599968,34.02032995223999,89.681640625,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"

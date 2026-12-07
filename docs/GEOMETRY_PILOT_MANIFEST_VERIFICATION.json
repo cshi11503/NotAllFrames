@@ -1,0 +1,34 @@
+{
+  "audit_date": "2026-12-06",
+  "manifest_path": "outputs/method_development/geometry_guided_v1/pilot_v1/pilot_manifest.json",
+  "requested_sha256": "22dc4be8d9b49544ecb64241345f685e1237e00d722fdfbbc905d84ce046b9cf",
+  "observed_sha256": "22dc4be8d9b49544ecb64241345f685e1237e00d722fdfbbc905d84ce046b9cf",
+  "manifest_sidecar_matches": true,
+  "request_count": 24,
+  "pair_ids": ["P005", "P006", "P007", "P008"],
+  "history_count": 8,
+  "conditions": {
+    "visual_only": 8,
+    "geometry_only": 8,
+    "geometry_augmented": 8
+  },
+  "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "gpu_target": "NVIDIA H200",
+  "max_new_tokens_per_request": 128,
+  "cumulative_output_token_ceiling_if_enforced": 3072,
+  "compatible_cached_requests_claimed": 0,
+  "frame_hash_audit": "128 selected RGB files checked; Visual-only and Geometry-augmented ordered frame hashes agree per history",
+  "important_blocker": "Geometry features contain temporal derivatives using unselected neighboring frames; versioned payload revision required before execution",
+  "endpoint_blocker": "Existing deployed H200 endpoints reject text-only Geometry-only requests",
+  "status": "HOLD; offline only; manifest unchanged",
+  "native_subagents": [
+    "/root/endpoint_compat",
+    "/root/payload_audit",
+    "/root/resource_protocol",
+    "/root/scientific_scoring"
+  ],
+  "no_inference_gpu_or_cloud_submission": true
+}

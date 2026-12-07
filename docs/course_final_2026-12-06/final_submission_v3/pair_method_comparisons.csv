@@ -1,0 +1,4 @@
+comparison,pair_mean_accuracy_difference,pair_bootstrap_95_ci_low,pair_bootstrap_95_ci_high,pairs_better,pairs_tied,pairs_worse,same_prediction_histories,same_selected_frame_histories,mean_selected_frame_jaccard
+Seeded random minus Uniform,0.0,-0.07894736842105263,0.07894736842105263,1,17,1,36,0,0.0532560544854907
+Motion-based minus Uniform,0.21052631578947367,0.10526315789473684,0.3157894736842105,8,11,0,30,0,0.04908377729641122
+Motion-based minus Seeded random,0.21052631578947367,0.07894736842105263,0.34210526315789475,9,9,1,28,0,0.04127978455593935

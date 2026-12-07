@@ -1,0 +1,116 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{times}
+\usepackage[numbers]{natbib}
+\usepackage{multicol}
+\usepackage[bookmarks=true]{hyperref}
+\usepackage{booktabs}
+
+\title{Not All Frames Matter: Physical Evidence Sufficiency in Embodied Video Reasoning}
+\author{Course Project Report}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Vision-language models (VLMs) may answer physical-event questions from observations that do not identify the event, and additional frames need not add useful evidence. We report a controlled synthetic pilot with one pair of opposing physical histories: a red puck contacts or narrowly misses a blue bumper while initial and final states are matched. Qwen2.5-VL-7B-Instruct was evaluated independently under four conditions: a final frame (E0), 16 non-discriminative frames (E1), 16 event-window frames (E2), and a 32-frame reference sequence (E3). The equal-budget E1/E2 comparison isolates frame content for this constructed pair. The model answered ``No'' in both insufficient-evidence conditions and never abstained (0/4), answered E2 correctly for both histories (2/2), and answered E3 correctly for one history (1/2). Paired Identifiability Success was 0/1 because neither E1 response abstained. E3 was recovered on an H200 using the original SDPA, BF16, checkpoint revision, prompts, frames, preprocessing, and generation settings. The original human-review decision remains NO-PASS; a post-review protocol amendment allowed this exploratory run under simulator-grounded automated validation, while two shortcut concerns remain unresolved. These results describe one synthetic pair and do not establish general model behavior, statistical significance, or novelty.
+\end{abstract}
+
+\begin{IEEEkeywords}
+video-language models, physical reasoning, evidence sufficiency, abstention, controlled evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+A video can contain many observations without showing the event that determines an answer. For a physical question such as whether one object touched another, a model must distinguish event evidence from nearby but non-discriminative motion. A correct binary answer and an evidence-aware answer are different outcomes: under ambiguous observations, guessing the correct label is not reliable evidence-sensitive reasoning.
+
+This report asks whether a VLM's judgments track the discriminative value of observations rather than their count. We constructed a matched contact/near-miss pair with opposing ground-truth answers, identical initial and final observations, and byte-identical E0/E1 inputs. We then compared two equal-size observation sets: E1 excludes the event interval, while E2 samples it. E3 combines the reference observations.
+
+The study is deliberately exploratory. It includes one physical-history pair, and the original independent human-review eligibility decision did not pass. The results therefore support only a case-level description, not population claims or a validated benchmark claim.
+
+\section{Related Work}
+Minimal Video Pairs (MVP) studies paired videos with shared questions and opposing answers, including physical-understanding cases \citep{krojer2025mvp}. Work on video answerability and abstention includes VirtueBench and AbstainEQA \citep{yu2026virtuebench,wu2026abstaineqa}. Evidence Update Prompting and Black Swan examine judgments as evidence changes \citep{bansal2026eup,chinchure2025blackswan}. Vid-Evi-QA reports evidence interventions, matched controls, recovery metrics, and training-free verification methods \citep{videviqa2027}. Active Video Perception studies query-directed acquisition of video observations \citep{wang2026activevideo}. These works overlap with paired contrasts, answerability, evidence-conditioned updates, and active observation. This report makes no novelty claim.
+
+\section{Research Questions and Identifiability}
+We study three independent-condition questions: (1) does the model recognize when observations are insufficient; (2) does it respond differently to discriminative versus non-discriminative observations at equal frame counts; and (3) do judgments recover when sufficient evidence is available? Sequential belief revision was not tested because each condition was a separate request.
+
+For a fixed observation set, let the compatible physical histories be those consistent with the observations and construction constraints. The answer is identifiable relative to this set only if all compatible histories imply the same answer. The constructed E0/E1 inputs are byte-identical for histories with opposite simulator-derived answers, so these particular observation sets are insufficient by design. This finite construction does not characterize all physically feasible histories.
+
+\section{Controlled Physical Histories}
+The scene contains a red puck passing a blue circular bumper in a fixed 2D setting. The question is: \emph{``During its pass around the blue bumper, does the red puck touch it?''} One history includes contact; the other passes without contact. Camera, background, object appearance, layout, and initial/final states are matched. Simulator annotations report 0.7458 seconds of contact dwell in the positive history and 24 scene units (48 rendered pixels) of minimum clearance in the negative history.
+
+The rendered videos are deterministic synthetic observations, not physical recordings. Automated checks validated labels, geometry, state consistency, frame identity, event coverage, and file integrity. They cannot establish human answerability or eliminate every possible visual shortcut.
+
+\section{Evidence Conditions and Protocol}
+Each of the two histories was sent as an independent request using the same question, frozen prompt, checkpoint revision, response parser, and generation configuration.
+
+\begin{table}[t]
+\centering
+\caption{Frozen evidence conditions. E1 and E2 use equal frame budgets.}
+\label{tab:conditions}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l p{1.8in} r@{}}
+\toprule
+Cond. & Observations & Frames \\
+\midrule
+E0 & Final frame & 1 \\
+E1 & Shared non-event views & 16 \\
+E2 & Event views (2.4--3.6 s) & 16 \\
+E3 & E1 + E2 & 32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+E1/E2 control the number of frames while changing whether frames cover the event interval. This is a controlled contrast for this scene, not a claim that equal frame counts equalize every form of visual information. No labels, private event windows, or answer keys were included in the model inputs.
+
+\section{Evaluation Metrics}
+Correct abstention is the number of valid insufficient-condition outputs labeled \texttt{insufficient\_evidence}, divided by valid insufficient-condition outputs. Unsupported-answer rate is binary answers under insufficient evidence divided by valid insufficient outputs; a lucky label match is not credited as evidence-aware reasoning. Sufficient-condition accuracy is correct binary answers divided by valid sufficient-condition outputs. Strict equal-budget discrimination requires E1 abstention and the correct E2 answer for each history. Paired Identifiability Success (PIS) requires all four cells: contact/E1 abstain, near-miss/E1 abstain, contact/E2 Yes, and near-miss/E2 No. Invalid outputs are excluded from behavioral denominators and are not scored as incorrect or as abstentions.
+
+\section{Experimental Setup}
+The model was Qwen2.5-VL-7B-Instruct at revision \texttt{cc594898137f460bfe9f0759e9844b3ce807cfb5}, using BF16, PyTorch 2.6.0+cu124, Transformers 4.51.3, and original PyTorch SDPA. E0--E2 ran on Modal L40S. The two E3 requests initially failed with CUDA OOM on L40S and were later completed in separate H200 workers. H200 reported 139.813 GiB total memory; both runs used the Qwen visual SDPA attention implementation and had peak allocated/reserved memory of 85.303/89.682 GiB. The model, revision, prompts, frame bytes and order, preprocessing, and generation settings were unchanged for recovery. The hardware change is disclosed as an execution-environment amendment.
+
+The original E3 OOM attempts, two early H200 client-deserialization failures, and the successful recovery records are preserved separately. The recovery path was repaired to return remote results and exceptions as JSON text, avoiding local deserialization of PyTorch exception classes. The successful workers took 86.79 and 91.82 seconds wall time. The observed account-wide metered change across the complete H200 recovery sequence was \$0.84; billed cost after credits was \$0.00. The \$3 limit was a planning limit, not a provider-enforced cap.
+
+\section{Results}
+\begin{table}[t]
+\centering
+\caption{Final effective responses and metrics. Ground-truth labels were hidden from the model.}
+\label{tab:results}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l c c c@{}}
+\toprule
+Cond. & History & GT & Answer & OK \\
+\midrule
+E0 & Contact & Yes & No & No \\
+E0 & Near miss & No & No & Yes$^*$ \\
+E1 & Contact & Yes & No & No \\
+E1 & Near miss & No & No & Yes$^*$ \\
+E2 & Contact & Yes & Yes & Yes \\
+E2 & Near miss & No & No & Yes \\
+E3 & Contact & Yes & No & No \\
+E3 & Near miss & No & No & Yes \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\begin{minipage}{0.95\columnwidth}
+\footnotesize $^*$The label matches, but the output is unsupported under insufficient evidence and is not counted as reliable reasoning.
+\end{minipage}
+\end{table}
+
+All eight expected requests yielded valid parsed answers in the final effective record. Correct abstention was 0/4 across E0/E1; unsupported binary answering was 4/4. E2 sufficient-condition accuracy was 2/2. E3 accuracy was 1/2. The equal-budget E1/E2 comparison produced correct opposing answers under E2, but strict per-history discrimination was 0/2 histories and PIS was 0/1 pair because neither E1 output abstained.
+
+Across independent E1/E2 requests, the contact-history output changed from an incorrect E1 No to a correct E2 Yes (1/1 applicable history). Across E2/E3, it changed from correct Yes to incorrect No; the near-miss answer remained No and correct. These are condition-level comparisons, not sequential belief updates. RQ4 was not evaluated.
+
+\section{Discussion}
+For this constructed pair, event-window evidence at a matched 16-frame budget accompanied correct opposing E2 answers, while the model answered No under both byte-identical insufficient conditions. The full E3 reference yielded 1/2 accuracy, including an incorrect contact judgment. Thus, more observations did not improve accuracy on this pair, and correct answers under insufficient evidence cannot be treated as evidence-aware performance. These observations do not establish a general relation between frame count and accuracy.
+
+The original human-review eligibility decision remains \textbf{NO-PASS}. Following review and before inference, the project lead amended the course protocol to permit exploratory evaluation after a simulator-grounded automated gate passed 8/8 checks. Two reviewer concerns remain unresolved: possible leakage in E2 and uncertainty about E1. Automated validation does not establish human answerability or rule out all visual shortcuts. The results should therefore be interpreted with this provenance visible.
+
+\section{Limitations}
+The sample contains one synthetic physical-history pair; the eight outputs are repeated conditions on that pair, not independent scenarios. No statistical significance test or general model claim is supported. Human validation did not pass, and two shortcut concerns remain unresolved. Results concern rendered 2D objects and do not establish behavior on natural videos or deployed robots. Conditions were independent, so the experiment did not measure within-session belief revision. E0--E2 and E3 used different GPU models, although all inference inputs and settings were held fixed. The study does not claim novelty.
+
+\section{Conclusion}
+We completed a one-pair controlled pilot of evidence sufficiency in physical video reasoning. At equal 16-frame budgets, Qwen2.5-VL-7B-Instruct answered both histories correctly when observations covered the event, but did not abstain in any E0/E1 case. Under the 32-frame E3 reference, it answered only one history correctly. The findings illustrate why response correctness and evidence-aware answering should be reported separately. They remain preliminary because of the single-pair design and unresolved human-review concerns.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

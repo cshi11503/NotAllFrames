@@ -1,0 +1,95 @@
+{
+  "status": "E3 recovery unsuccessful; no usable model outputs",
+  "created_utc": "2026-12-05T08:37:41.319129+00:00",
+  "recovery_scope": "exactly two original E3 request IDs, one worker attempt each",
+  "gpu": "NVIDIA H200",
+  "attention": "original PyTorch SDPA; no FlashAttention 2",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "dtype": "bfloat16",
+  "dependencies": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.51.3"
+  },
+  "attempts": [
+    {
+      "request_id": "2c3b9b8915502748d15b081e",
+      "output_directory": "/Users/nancywu/seeing-enough/outputs/course_qwen_modal_e3_recovery_h200_sdpa_20261205_run2",
+      "attempt_count": 1,
+      "frame_count": 32,
+      "frame_order_and_bytes_verified": true,
+      "model_shards_loaded_from_existing_volume": true,
+      "runtime_preflight_diagnostics_captured": false,
+      "response_valid": false,
+      "raw_output": "",
+      "client_error": {
+        "error_type": "modal.exception.DeserializationError",
+        "message": "Deserialization failed because the 'torch' module is not available in the local environment."
+      },
+      "remote_logs": "Checkpoint shards loaded; the client reported DeserializationError because local torch is unavailable. No remote traceback/runtime diagnostic line was captured."
+    },
+    {
+      "request_id": "4da6c50435273a33bcff68dc",
+      "output_directory": "/Users/nancywu/seeing-enough/outputs/course_qwen_modal_e3_recovery_h200_sdpa_20261205_run3",
+      "attempt_count": 1,
+      "frame_count": 32,
+      "frame_order_and_bytes_verified": true,
+      "runtime_preflight_diagnostics_captured": true,
+      "runtime_diagnostics_file": "/Users/nancywu/seeing-enough/outputs/course_qwen_modal_e3_recovery_h200_sdpa_20261205_run3/h200_runtime_preflight.json",
+      "response_valid": false,
+      "raw_output": "",
+      "client_error": {
+        "error_type": "modal.exception.DeserializationError",
+        "message": "Deserialization failed because the 'torch' module is not available in the local environment."
+      },
+      "remote_logs": "Runtime checks passed and were emitted; no raw model text or remote inference traceback was returned before the client deserialization error."
+    }
+  ],
+  "cost": {
+    "metered_cost_before": 6.98640586,
+    "metered_cost_after": 7.16640586,
+    "observed_incremental_metered_delta": 0.18,
+    "billed_cost_after": "0E-8",
+    "planning_limit_usd": 3.0,
+    "hard_provider_cap": false
+  },
+  "original_benchmark_records_unchanged": {
+    "raw_outputs_sha256": "aac6094590c1f00b8323c75c48b7713c0fd23bc5c9072bbb471068e2c239b2d3",
+    "predictions_sha256": "49e4b4a42e19217e443c121d721512eeed7119e8074c75dec78c160b1d612dc9",
+    "analysis_rows_sha256": "602cf4d93be87e405944ae965b7df190231cbf81ad5f419a2b02d3b320c24cb5",
+    "human_decision_sha256": "680f780bb92cd7eba7d20e83948c40dd733be7f53ce09b355a9ad23a1fe82f1f"
+  },
+  "original_deliverables_preserved": [
+    {
+      "path": "/Users/nancywu/seeing-enough/docs/COURSE_FINAL_REPORT_2026-12-05.md",
+      "sha256": "b5670ebaa440bb4041e0508b60a25d7b6e888080fc5e528b0a17098a6d7da831",
+      "pre_recovery_copy": "/Users/nancywu/seeing-enough/docs/pre_recovery_2026-12-05/COURSE_FINAL_REPORT_2026-12-05.md",
+      "pre_recovery_sha256": "b5670ebaa440bb4041e0508b60a25d7b6e888080fc5e528b0a17098a6d7da831"
+    },
+    {
+      "path": "/Users/nancywu/seeing-enough/docs/COURSE_FINAL_PRESENTATION_2026-12-05.html",
+      "sha256": "d863b7497f412424b66a95c160bda4a25b0040e0d44c26c240c54da1d4a881d4",
+      "pre_recovery_copy": "/Users/nancywu/seeing-enough/docs/pre_recovery_2026-12-05/COURSE_FINAL_PRESENTATION_2026-12-05.html",
+      "pre_recovery_sha256": "d863b7497f412424b66a95c160bda4a25b0040e0d44c26c240c54da1d4a881d4"
+    },
+    {
+      "path": "/Users/nancywu/seeing-enough/docs/COURSE_FINAL_PRESENTATION_NOTES_2026-12-05.md",
+      "sha256": "01819dde32836f27cc686e2b25fd2c8eaa980d057b0cc0c9f8c453b30bb8929b",
+      "pre_recovery_copy": "/Users/nancywu/seeing-enough/docs/pre_recovery_2026-12-05/COURSE_FINAL_PRESENTATION_NOTES_2026-12-05.md",
+      "pre_recovery_sha256": "01819dde32836f27cc686e2b25fd2c8eaa980d057b0cc0c9f8c453b30bb8929b"
+    },
+    {
+      "path": "/Users/nancywu/seeing-enough/docs/FINAL_EXPERIMENT_SUMMARY_2026-12-05.md",
+      "sha256": "5c24131ebf683d11c0817e4d2d09ccffe390ffb447466b036d0af2c572d1419f",
+      "pre_recovery_copy": "/Users/nancywu/seeing-enough/docs/pre_recovery_2026-12-05/FINAL_EXPERIMENT_SUMMARY_2026-12-05.md",
+      "pre_recovery_sha256": "5c24131ebf683d11c0817e4d2d09ccffe390ffb447466b036d0af2c572d1419f"
+    },
+    {
+      "path": "/Users/nancywu/seeing-enough/docs/FINAL_REPRODUCIBILITY_CHECKLIST_2026-12-05.md",
+      "sha256": "b9832efa9e5390c3b032dc82f49314cf6daf2adc865a966516fa5a93658af988",
+      "pre_recovery_copy": "/Users/nancywu/seeing-enough/docs/pre_recovery_2026-12-05/FINAL_REPRODUCIBILITY_CHECKLIST_2026-12-05.md",
+      "pre_recovery_sha256": "b9832efa9e5390c3b032dc82f49314cf6daf2adc865a966516fa5a93658af988"
+    }
+  ],
+  "no_more_gpu_jobs_launched": true,
+  "interpretation": "E3 remains missing. The remote exception cannot be classified as a model answer, incorrect answer, abstention, or proven OOM from the returned evidence."
+}

@@ -1,0 +1,32 @@
+{
+  "recovery_status": {
+    "status": "COMPLETE",
+    "expected_new_requests": 114,
+    "completed_new_requests": 114,
+    "newly_completed_this_invocation": 114,
+    "attempts_this_invocation": 114,
+    "oracle_reused": 38,
+    "raw_output_path": "/Users/nancywu/seeing-enough/outputs/sampling_baselines_h200_20261206/recovery_01/raw_outputs.jsonl",
+    "evaluation_path": "/Users/nancywu/seeing-enough/outputs/sampling_baselines_h200_20261206/recovery_01/evaluation_rows.jsonl",
+    "journal_path": "/Users/nancywu/seeing-enough/outputs/sampling_baselines_h200_20261206/recovery_01/execution_records.jsonl",
+    "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "total_elapsed_seconds": 2422.072038832819,
+    "provider_enforced_per_run_hard_cap": false,
+    "cost_guard_usd": 9.21
+  },
+  "new_effective_generation_requests": 114,
+  "pre_generation_failure_attempts_preserved_separately": 1,
+  "oracle_e2_rows_reused": 38,
+  "raw_output_sha256": "2455f7e21065cbb6f4636daf3196bafa12c349fa5fdaa3be70ded548ba18f4bf",
+  "evaluation_rows_sha256": "26c1e2611119adb83fe787d6062fbeb4e03fdfe4662de081a83731bca78f0de8",
+  "manifest_sha256": "303712e781e9b21256cc66f2e4290af535a684c3abca97810698fb98975487cd",
+  "allowlist_sha256": "dcb69df6d20f1938f17e461ce0e19fa4c1adc801acafc65fcdc839e88044da76",
+  "workspace_metered_before_first_attempt": 19.44361144,
+  "workspace_metered_final_snapshot": 23.76361144,
+  "observed_workspace_metered_delta_usd": 4.319999999999997,
+  "final_snapshot_billed_cost_usd": "0E-8",
+  "recovery_elapsed_seconds": 2422.072038832819,
+  "inference_attempt_records": 114,
+  "billing_snapshot_count": 14,
+  "provider_enforced_per_run_hard_cap": false
+}

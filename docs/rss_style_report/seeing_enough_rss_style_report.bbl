@@ -1,0 +1,61 @@
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bansal and Gangwani(2026)]{bansal2026eup}
+A.~Bansal and A.~Gangwani.
+\newblock Evidence update prompting for non-monotonic visual reasoning, 2026.
+\newblock URL
+  \url{https://openreview.net/pdf/5ee7918625bfd1f9f46c9f961ed034b460ed10cd.pdf}.
+\newblock CogVL Workshop at CVPR.
+
+\bibitem[Chinchure et~al.(2025)]{chinchure2025blackswan}
+A.~Chinchure et~al.
+\newblock Black swan: Abductive and defeasible video reasoning in unpredictable
+  events.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, 2025.
+\newblock URL
+  \url{https://openaccess.thecvf.com/content/CVPR2025/html/Chinchure_Black_Swan_Abductive_and_Defeasible_Video_Reasoning_in_Unpredictable_Events_CVPR_2025_paper.html}.
+
+\bibitem[Krojer et~al.(2025)]{krojer2025mvp}
+B.~Krojer et~al.
+\newblock Mvp: A shortcut-aware video-qa benchmark for physical understanding
+  via minimal video pairs.
+\newblock \emph{Transactions on Machine Learning Research}, 2025.
+\newblock URL
+  \url{https://openreview.net/pdf/f01dd06430bcd7b2aba068243d47011dcc96be6e.pdf}.
+
+\bibitem[{Vid-Evi-QA}(2027)]{videviqa2027}
+{Vid-Evi-QA}.
+\newblock A controlled benchmark for evidence-adaptive video reasoning, 2027.
+\newblock URL \url{https://openreview.net/forum?id=1D3R9Y6Ckc}.
+\newblock ICLR submission under review.
+
+\bibitem[Wang et~al.(2026)]{wang2026activevideo}
+T.~Wang et~al.
+\newblock Active video perception, 2026.
+\newblock URL \url{https://arxiv.org/abs/2512.05774}.
+\newblock CVPR 2026 Findings.
+
+\bibitem[Wu et~al.(2026)]{wu2026abstaineqa}
+J.~Wu et~al.
+\newblock When robots should say ``i don't know'': Benchmarking selective
+  question answering in embodied environments.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, 2026.
+\newblock URL \url{https://abstaineqa.github.io/}.
+
+\bibitem[Yu et~al.(2026)]{yu2026virtuebench}
+Y.~Yu et~al.
+\newblock Virtuebench: Evaluating trustworthiness under uncertainty in long
+  video understanding.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, 2026.
+\newblock URL
+  \url{https://openaccess.thecvf.com/content/CVPR2026/papers/Yu_VirtueBench_Evaluating_Trustworthiness_under_Uncertainty_in_Long_Video_Understanding_CVPR_2026_paper.pdf}.
+
+\end{thebibliography}

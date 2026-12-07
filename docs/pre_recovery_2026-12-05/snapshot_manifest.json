@@ -1,0 +1,36 @@
+{
+  "status": "immutable pre-recovery copy",
+  "created_utc": "2026-12-05",
+  "files": [
+    {
+      "source": "/Users/nancywu/seeing-enough/docs/COURSE_FINAL_REPORT_2026-12-05.md",
+      "snapshot": "/Users/nancywu/seeing-enough/docs/pre_recovery_2026-12-05/COURSE_FINAL_REPORT_2026-12-05.md",
+      "sha256": "b5670ebaa440bb4041e0508b60a25d7b6e888080fc5e528b0a17098a6d7da831",
+      "bytes": 18206
+    },
+    {
+      "source": "/Users/nancywu/seeing-enough/docs/COURSE_FINAL_PRESENTATION_2026-12-05.html",
+      "snapshot": "/Users/nancywu/seeing-enough/docs/pre_recovery_2026-12-05/COURSE_FINAL_PRESENTATION_2026-12-05.html",
+      "sha256": "d863b7497f412424b66a95c160bda4a25b0040e0d44c26c240c54da1d4a881d4",
+      "bytes": 46268
+    },
+    {
+      "source": "/Users/nancywu/seeing-enough/docs/COURSE_FINAL_PRESENTATION_NOTES_2026-12-05.md",
+      "snapshot": "/Users/nancywu/seeing-enough/docs/pre_recovery_2026-12-05/COURSE_FINAL_PRESENTATION_NOTES_2026-12-05.md",
+      "sha256": "01819dde32836f27cc686e2b25fd2c8eaa980d057b0cc0c9f8c453b30bb8929b",
+      "bytes": 1673
+    },
+    {
+      "source": "/Users/nancywu/seeing-enough/docs/FINAL_EXPERIMENT_SUMMARY_2026-12-05.md",
+      "snapshot": "/Users/nancywu/seeing-enough/docs/pre_recovery_2026-12-05/FINAL_EXPERIMENT_SUMMARY_2026-12-05.md",
+      "sha256": "5c24131ebf683d11c0817e4d2d09ccffe390ffb447466b036d0af2c572d1419f",
+      "bytes": 3038
+    },
+    {
+      "source": "/Users/nancywu/seeing-enough/docs/FINAL_REPRODUCIBILITY_CHECKLIST_2026-12-05.md",
+      "snapshot": "/Users/nancywu/seeing-enough/docs/pre_recovery_2026-12-05/FINAL_REPRODUCIBILITY_CHECKLIST_2026-12-05.md",
+      "sha256": "b9832efa9e5390c3b032dc82f49314cf6daf2adc865a966516fa5a93658af988",
+      "bytes": 6066
+    }
+  ]
+}

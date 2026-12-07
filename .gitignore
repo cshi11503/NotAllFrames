@@ -27,3 +27,10 @@ outputs/
 # Configuration files can contain private joins or execution gates. Add only
 # deliberately reviewed, non-secret configs to version control.
 configs/*
+
+# TeX build intermediates
+*.aux
+*.blg
+*.log
+*.out
+*.xdv

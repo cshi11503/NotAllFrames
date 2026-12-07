@@ -1,0 +1,43 @@
+{
+  "method_version": "geometry_guided_v1",
+  "dataset": "expanded_contact_study_v1; 19 new pairs; 38 histories",
+  "development_pair_ids": ["P001", "P002", "P003", "P004"],
+  "evaluation_pair_ids": "P005-P019 (pre-existing expansion stage; not blind to earlier VLM outputs or researcher inspection)",
+  "frame_count_per_history": 180,
+  "fps": 30,
+  "resolution": [1280, 720],
+  "selection_budget": 16,
+  "tracker": {
+    "input": "ordered RGB uint8 arrays only",
+    "red_hsv": "H<=10 or H>=170; S>=85; V>=65",
+    "blue_hsv": "95<=H<=135; S>=65; V>=45",
+    "minimum_component_area_px": 250,
+    "minimum_component_side_px": 12,
+    "accepted_aspect_ratio": [0.35, 2.85],
+    "circle_fit_residual_p90_max_px": 5,
+    "normal_center_error_px": 2.5,
+    "partial_silhouette_center_error_px": 5,
+    "normal_radius_error_px": 1.5,
+    "partial_silhouette_radius_error_px": 3
+  },
+  "selectors": {
+    "uniform": "rounded linspace over all 180 frame indices",
+    "seeded_random": "16 without replacement; SHA-256 seed from all 32x18 area-averaged RGB thumbnails",
+    "motion": "largest mean absolute grayscale frame differences; 1-frame NMS; fill by score",
+    "minimum_distance": "16 lowest RGB-estimated surface separations; no diversity constraint",
+    "geometry_guided": "6 proximity minima with radius-3 NMS; 4 closing rates and 4 opening rates with radius-2 NMS; fixed context indices at 20% and 80%; collision fill by alternating proximity/rate rank",
+    "oracle_event_aware": "reuse frozen E2 source-frame indices; privileged evaluator reference only"
+  },
+  "geometry_only_classifier": {
+    "rule": "contact if any selected RGB-estimated surface separation <= 8 px",
+    "interpretation": "tolerance-based proximity baseline; not an exact contact certificate"
+  },
+  "support_audit": {
+    "query_interval_s": [0, 5.9666666667],
+    "relative_speed_bound_px_s": 300,
+    "note": "Assumption fixed before audit; failed post-hoc consistency check against all 38 hidden simulator histories. No sound certificate was produced."
+  },
+  "model_inference": false,
+  "gpu": false,
+  "network_requests": false
+}

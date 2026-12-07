@@ -1,0 +1,4 @@
+strategy,history_transitions,pairs_both_correct_under_strategy_and_oracle,strategy_only_pair_both_correct,oracle_only_pair_both_correct,oracle_correct_to_strategy_incorrect_histories,strategy_incorrect_to_oracle_correct_histories
+Uniform,"{""correct_to_correct"": 21, ""correct_to_incorrect"": 17}",2,0,17,17,0
+Seeded random,"{""correct_to_correct"": 21, ""correct_to_incorrect"": 17}",2,0,17,17,0
+Motion-based,"{""correct_to_correct"": 29, ""correct_to_incorrect"": 9}",10,0,9,9,0

@@ -1,0 +1,1017 @@
+Not All Frames Matter: Physical Evidence
+Suﬀiciency in Embodied Video Reasoning
+Nancy Wu
+Course Project
+Abstract—We study physical evidence suﬀiciency in con-
+trolled synthetic contact/near-miss histories. In the 19-pair
+primary evaluation, the VLM answered No on every E0/E1
+history (zero appropriate abstentions), scored 38/38 under
+equal-budget E2, and 13/38 under independent E3, with 16
+valid errors and nine invalid outputs. A 114-request sampling
+comparison yielded 21/38 for Uniform and seeded Random
+and 29/38 for Motion-based sampling; the reused event-aware
+E2 reference scored 38/38. A separate four-pair geometry
+representation pilot scored 8/8 visual-only, 0/8 geometry-only,
+and 4/8 RGB-plus-geometry under the frozen parser; eight
+cap-length outputs were invalid. An eight-case identifiability
+audit illustrates that validated opposing histories establish
+ambiguity, whereas failed certification alone does not. All
+analyses are exploratory; independent human validation is
+absent, the legacy human-review decision remains NO-PASS,
+and shortcut concerns remain unresolved.
+Index Terms—video-language models, physical interaction,
+evidence suﬀiciency, abstention, synthetic evaluation
+I. Introduction
+A video can contain many frames without showing the
+event that answers a question. For contact reasoning,
+observations before and after a brief interaction may add
+visual quantity while leaving the event itself unobserved.
+Conversely, a compact event-centered sequence may carry
+the decisive evidence. Correctness and evidence-aware
+behavior therefore need separate evaluation: a binary guess
+can match a hidden label without being supported by the
+input.
+This
+course
+project
+evaluates
+a
+deterministic
+contact/near-miss
+construction
+and
+a
+simple
+image-
+derived
+distance
+baseline.
+The
+primary
+study
+uses
+19 paired physical histories with opposite simulator
+labels for a shared question. E0/E1 are designed to
+omit
+discriminative
+event
+evidence;
+E2/E3
+contain
+event-focused frames, and E1/E2 both use 16 frames.
+A completed fixed-budget sampling comparison tests
+Uniform, seeded Random, Motion-based, and reused
+Oracle E2 observations. The bounded findings are: (1)
+neither the direct VLM nor the binary RGB distance
+classifier abstained under E0/E1; (2) the VLM’s valid E2
+judgments regressed under independent E3 evaluation; (3)
+Motion-based sampling outperformed Uniform/Random
+accuracy descriptively, but did not maximize actual
+contact-frame coverage; and (4) the reused event-aware
+E2 reference remained perfect on this small synthetic
+cohort.
+The study is exploratory. It does not establish hu-
+man answerability for the expanded set, eliminate all
+visual shortcuts, or identify why E3 performance changed.
+Geometry-guided selection and a physical support verifier
+are reported only as offline secondary analyses.
+II. Related Work
+Minimal Video Pairs (MVP) evaluates paired videos
+with shared questions and opposing answers, including
+physical understanding [1]. VirtueBench examines an-
+swerability under changing long-video sampling densities
+[2], and AbstainEQA studies abstention in embodied
+question answering [3]. Evidence Update Prompting and
+Black Swan address judgments under staged or defea-
+sible visual evidence [4, 5]. Vid-Evi-QA’s under-review
+manuscript describes evidence interventions, matched con-
+trols, recovery measures, and training-free verification;
+these are acknowledged as direct conceptual overlap, not
+a novelty opportunity [6]. Active Video Perception and
+related methods study query-guided frame acquisition [7].
+Qwen2.5-VL is the evaluated model family [8].
+These precedents motivate careful scope. This project
+does not claim novelty for paired videos, abstention,
+evidence intervention, equal-budget comparisons, or frame
+selection. Its contribution is a course-scale empirical com-
+parison in a fixed synthetic physical task, with the explicit
+limitation that the dataset has not passed independent
+human review.
+III. Problem Formulation
+Let O be the model-visible observations, C the declared
+construction and physical constraints, h a candidate his-
+tory, and Q(h) the Yes/No answer to whether contact
+occurred. Define H(O,C) as the set of histories consistent
+with O and C; define A(O,C,Q) as the set of answers Q(h)
+over h in H(O,C). Relative to a fully specified feasible-
+history set, a nonempty singleton answer set is identifiable;
+both answers in the set imply ambiguity; an empty his-
+tory set indicates inconsistent observations/assumptions.
+A computation that has established none of these is
+unresolved. An unresolved verifier result is not proof of
+physical ambiguity.
+For each finite pair, byte-identical E0/E1 observations
+are compatible with the two constructed simulator his-
+tories bearing opposite labels. This establishes that those
+two candidate histories cannot be distinguished from those
+
+Contact
+2.60 s
+3.00 s
+3.40 s
+4.20 s
+Near miss
+Example expanded pair P003 (simulator-rendered frames)
+Fig. 1.
+Actual rendered examples of the paired contact and near-
+miss histories. The construction matches initial/final states and the
+frozen automated audit checks E0/E1 image identity.
+TABLE I
+Frozen observation conditions. E1 and E2 use equal budgets.
+Condition
+Model-visible
+content
+Frames/history
+E0
+Final observation
+1
+E1
+Event-excluding
+observations,
+pair-identical
+16
+E2
+Event-focused
+observations
+16
+E3
+E1 and E2 com-
+bined reference
+32
+identical pixels. It does not establish that the finite pair
+exhausts all feasible histories. E2 discriminating the pair
+is pair-level evidence separation, not a proof of global
+identifiability.
+IV. Dataset and Evidence Conditions
+The primary expansion has 19 pairs, each comprising a
+contact history and a near-miss history; all contain 180
+rendered 1280 by 720 frames at 30 fps. The shared question
+is: “During its pass around the blue bumper, does the red
+puck touch it?” Frozen construction parameters include
+contact duration (0.48, 0.72, 0.96 s), near-miss clearance
+(22, 32, 42 scene units), approach distance (100, 110,
+120 scene units), and event start (2.2, 2.4, 2.6 s). The
+design is balanced but not full factorial; factor analyses
+are exploratory.
+Automated simulator-grounded checks passed for all 19
+pairs. They verify labels, contact duration/clearance, ini-
+tial/final consistency, cross-history E0/E1 identity, equal
+E1/E2 frame counts, E2/E3 coverage, rendering, ordering,
+hashes, and label stripping. They do not establish human
+answerability or exclude every trajectory-based shortcut.
+The 19-pair expansion has no independent human valida-
+tion. The legacy one-pair human-review eligibility decision
+remains NO-PASS; the later automated-gate amendment
+authorized exploratory evaluation without reversing that
+decision. Two reviewer shortcut concerns remain unre-
+solved.
+0
+1
+2
+3
+4
+5
+6
+Clip time (seconds)
+E0
+E3
+E2
+E1
+Frozen primary conditions: E1 and E2 each use 16 frames
+event window (legacy pair)
+E1: 16 frames
+E2: 16 frames
+E3: 32 frames
+E0: 1 frames
+Fig. 2.
+Frozen E0–E3 observation conditions. E1 and E2 have equal
+16-frame budgets; E3 combines both selected sets.
+V. Experimental Setup and Metrics
+The
+direct
+model
+was
+Qwen2.5-VL-7B-Instruct
+at
+revision
+cc594898137f460bfe9f0759e9844b3ce807cfb5,
+BF16,
+original
+PyTorch
+SDPA,
+frozen
+prompts/preprocessing/generation
+settings,
+and
+H200
+hardware. All 152 primary requests were attempted once.
+Each evidence condition was an independent request; E2
+and E3 are not sequential updates.
+The RGB distance classifier is a deterministic offline
+rule applied to the exact saved model-visible PNGs before
+VLM resizing. It estimates disk surface gaps from RGB
+segmentation and returns Yes if the minimum observed
+gap is at most 8 pixels; otherwise it returns No. It
+has no abstention state. The 8 px threshold is hard-
+coded and described as a coarse pixel-error allowance,
+but no independent calibration record or development-
+only threshold-selection log was found. Its preregistration
+status is unverified. This rule is a tolerance-based prox-
+imity classifier, not a physically sound contact certificate.
+We report label accuracy, appropriate abstention, un-
+supported answers, invalid outputs, and paired transi-
+tions separately. Raw label agreement under E0/E1 is
+descriptive only and receives no credit as evidence-aware
+success. PIS requires both histories to abstain under E1
+and then answer correctly under E2. A model-invalid
+response remains invalid; it is neither an answer nor an
+abstention.
+VI. Results
+A. Evidence insuﬀiciency and matched E0–E3 comparison
+The direct VLM returned No for all 38 histories under
+E0 and all 38 under E1. Thus correct abstention was
+0/38 and unsupported binary answering was 38/38 in each
+condition. Because labels are balanced, raw binary label
+accuracy was 19/38 (50%) in both conditions. The RGB
+rule also returned No for all 38 E0 and E1 inputs: 0/38
+abstentions, 38/38 unsupported binary outputs, and 19/38
+label matches. For neither system do those correct negative
+labels establish evidence-aware reasoning.
+Under E2, both systems answered the 19 contact and 19
+near-miss histories correctly (38/38); both had 0 invalid
+
+TABLE II
+Matched evidence-condition comparison. Unsupported E0/E1 label
+matches are not evidence-aware successes.
+Cond. System
+Acc. Abstain Unsupported Invalid
+n/38
+n/38
+binary n/38
+n/38
+E0
+VLM
+19/38
+0
+38
+0
+E0
+RGB rule 19/38
+0
+38
+0
+E1
+VLM
+19/38
+0
+38
+0
+E1
+RGB rule 19/38
+0
+38
+0
+E2
+VLM
+38/38
+0
+0
+0
+E2
+RGB rule 38/38
+0
+0
+0
+E3
+VLM
+13/38
+0
+0*
+9
+E3
+RGB rule 38/38
+0
+0
+0
+*The 29 valid E3 outputs were No; the nine invalid outputs are not
+included in the binary count. E0/E1 system outputs were binary, not
+abstentions.
+E0
+E1
+E2
+E3
+0
+20
+40
+60
+80
+100
+Binary label accuracy (%)
+19/38
+19/38
+19/38
+19/38
+38/38
+38/38
+13/38
+38/38
+Matched-condition accuracy; E0/E1 matches are unsupported guesses
+Direct VLM
+RGB distance rule
+Fig. 3.
+Matched-condition binary label accuracy. At E0/E1, 50% is
+the balanced-label baseline and every binary answer is unsupported
+under the frozen protocol.
+outputs and neither abstained. Under E3, the direct VLM
+produced 13 correct answers, 16 valid errors, and nine
+parser-invalid outputs: full-denominator accuracy 13/38
+(34.2%) and valid-only accuracy 13/29 (44.8%). The RGB
+classifier produced 38/38 correct binary labels and zero
+invalid outputs. PIS was 0/19 for the VLM because no
+E1 responses abstained. For the RGB rule, the analogous
+strict four-cell criterion was also 0/19 because it cannot
+abstain; this is a capability mismatch, not a probabilistic
+PIS estimate.
+B. E2/E3 transitions and minimum-distance monotonic-
+ity
+All 38 VLM E2 outputs were correct. Comparing
+independent E2/E3 requests by history gives 13 persistent
+correct responses, 16 correct-to-incorrect regressions, zero
+valid incorrect-to-correct changes, zero persistent valid
+errors, and nine invalid E3 outputs. All 16 valid contact-
+history regressions were Yes-to-No; 13 near-miss histories
+remained correctly No; three contact and six near-miss
+E3 responses were invalid. This is an observed between-
+condition regression, not within-session belief revision. Its
+cause is not established.
+The RGB rule returned identical correct predictions for
+E2 and E3, with no invalids. Let S2 be the E2 observation
+set and S3 the E3 set, where S2 is a subset of S3. For each
+observation o, let d_hat(o) be the estimated surface gap.
+E2
+E3
+0
+20
+40
+Histories
+38 correct
+13 correct
+16 valid errors
+9 invalid
+Direct VLM (38 expected)
+E2
+E3
+38 correct
+38 correct
+RGB min-distance rule (38 expected)
+E2-to-E3 outcomes: independent conditions, not sequential updates
+Fig. 4.
+E2/E3 outcomes under independent conditions. The
+distance rule returns the same labels because its minimum statistic
+is monotone over nested observations; the VLM has 16 valid E2-
+correct/E3-wrong transitions and nine invalid E3 responses.
+The classifier statistic is min_gap(S) = the minimum of
+d_hat(o) over o in S; it predicts Yes when min_gap is
+at most 8 px. Set inclusion means min_gap(S3) cannot
+exceed min_gap(S2). Therefore a Yes under E2 cannot
+change to No in the E3 condition. A No can remain
+No or change to Yes; accuracy is not guaranteed to be
+monotone. The unchanged outputs are consistent with this
+one-directional mathematical property and the additional
+E1 frames being farther from the interaction. They do not
+establish improved physical understanding. The threshold
+itself is not independently calibrated, and the error bounds
+considered in the supplemental audit are larger than 8
+px, so this rule cannot be interpreted as a sound positive
+certificate.
+C. Frozen 16-frame sampling comparison
+We completed the pre-registered 114 new requests on
+the same 19-pair cohort: 38 each for Uniform, seeded
+Random, and Motion-based sampling. The 38 event-aware
+Oracle rows reuse byte-identical primary E2 requests and
+are not new inference. All strategies expose 16 ordered
+1280 by 720 frames per history; all 114 new outputs
+were parser-valid. The model answered No/Yes 36/2 times
+under Uniform and Random, and 28/10 times under
+Motion-based sampling. Their full-denominator accuracies
+were 21/38 (55.3%), 21/38 (55.3%), and 29/38 (76.3%),
+respectively; the reused E2 reference was 38/38. Positive-
+history accuracy was 10.5%, 10.5%, and 52.6%; negative-
+history accuracy was 100% for every strategy. Always-No
+scores 19/38 (50%) on the balanced labels. Pair-macro
+accuracy was computed over 19 pairs; the descriptive pair-
+cluster bootstrap interval for Motion minus Uniform was
++0.105 to +0.316.
+All Uniform histories and all Motion-based histories
+had at least one selected frame in the simulator-defined
+event-opportunity window; Random had 36/38. Motion-
+based selected an average of 16 frames in the opportunity
+window, yet included an exact simulator contact frame
+in only 13/19 positive histories (65/425 contact source
+frames). Uniform included at least one actual contact
+frame in 19/19 positive histories (38/425 frames), and
+
+Random in 14/19 (31/425). The event-aware E2 reference
+included a contact frame in 19/19 (184/425 frames). In
+negative histories, closest-approach frames were selected
+in 4/19 Uniform, 3/19 Random, 13/19 Motion, and
+2/19 Oracle histories. Thus event-window coverage is
+not equivalent to actual contact visibility, nor by itself
+to answerability. Motion-based outperformed the simpler
+samplers on accuracy here, but these selections differ
+in correlated visual content; the comparison does not
+establish that event-window coverage caused the gain. The
+answer distribution also remains strongly negative-biased
+for the non-oracle samplers.
+Uniform and Random had equal accuracy, with identical
+predictions on 36/38 histories despite no identical selected
+frame sets (mean frame-set Jaccard 0.053). Motion im-
+proved pair-mean accuracy over Uniform in 8 pairs, tied
+in 11, and worsened in none. Relative to the perfect reused
+Oracle E2 answers, Uniform and Random had 17 correct-
+to-incorrect history transitions; Motion had nine. This
+demonstrates a gap to the event-focused reference, not
+that Oracle is a deployable sampling strategy. Motion
+selection computes image differences from the full 180-
+frame source clip, so only the VLM input budget—not
+source-video inspection—is 16 frames.
+The combined sampling-manifest build and full-source
+hash validation took 111.5 seconds. New VLM inference
+averaged 16.73 seconds per Uniform request, 16.77 for
+Random, and 17.03 for Motion. Processed visual inputs
+were 19,136 visual tokens and 19,309 total input to-
+kens per request. Peak allocated memory was 34.02 GiB
+and peak reserved memory 36.20 GiB. The 114-request
+run took 2,422 seconds end-to-end. Workspace metering
+rose 4.32fromthepre−attemptsnapshot, with0 billed after
+credits; this is delayed workspace-level attribution, not a
+provider-enforced per-run cap. One pre-generation worker
+attempt failed on an incorrect reference-token check;
+it produced no model response and remains preserved
+separately.
+D. Secondary offline geometry-guided sampling and veri-
+fier findings
+On 15 previously inspected pairs (30 histories), the
+RGB geometry-guided sampler achieved 31.0% positive
+contact-frame coverage and captured the negative-history
+closest approach within two frames for 15/15 histories.
+Uniform achieved 8.9% contact-frame coverage and 8/15
+closest approaches. Simple motion and minimum-distance
+sampling achieved 37.7% and 72.9% contact-frame cov-
+erage, respectively; both captured 15/15 negative closest
+approaches. The privileged oracle achieved 45.2% contact-
+frame coverage. These secondary offline results use a
+different 15-pair cohort from the 19-pair VLM sampling
+study and must not be pooled. The geometry-guided
+selector does not outperform the simpler methods on
+positive contact coverage.
+The separate 300 px/s relative-speed assumption was
+exceeded in post-hoc simulator assessment for all 38
+histories. With this fixed assumption, the support audit
+returned zero positive and zero negative certificates; 143
+valid responses were unresolved and nine model outputs
+remained invalid. The speed assumption was not tuned
+to the evaluation trajectories. The zero-certificate result
+shows verifier limitations under the chosen bound; it does
+not show that the videos are physically ambiguous.
+VII. Exploratory Geometry Representation Pilot
+A separate frozen representation pilot used four previ-
+ously examined pairs (eight histories), with Visual-only,
+Geometry-only, and RGB+Geometry requests sharing the
+same selected 16 source observations. This is a full-history
+label comparison only: condition-specific answerability
+was not established, so we do not score correct abstention,
+unsupported answers, evidence suﬀiciency, or PIS.
+All eight parser-invalid raw outputs reached the 128-
+token generation limit and contained an Insuﬀicient Ev-
+idence field inside incomplete JSON. The frozen parser
+decisions are retained; no malformed output is reclassified
+as a valid abstention. The exact termination reason was
+not recorded. This makes output-format and generation-
+length effects a material confound, especially for geometry-
+containing prompts. Visual-only was already at ceiling on
+these four pairs. The pilot therefore does not show that
+geometric information harms reasoning or improves it; the
+result is a descriptive representation ablation with a small,
+exposed sample and no answerability labels.
+VIII. Exploratory Physical Identifiability Audit
+The separate physical audit analyzes eight previously
+inspected analytic cases; it is not a held-out model
+evaluation and does not validate a new verifier. Set-
+membership estimation provides a bounded-error view of
+all histories consistent with observations, rather than a
+point estimate alone [9, 10]. Reachability and bounded-
+noise information analysis are related tools, but the
+examples below are restricted to the existing analytic
+cases [11, 12]. For observations O, declared constraints C,
+and event query Q, let H(O, C) be the feasible histories
+and A(O, C, Q) = {Q(h) : h ∈H(O, C)}. A singleton
+answer set is identifiable only when the feasible set is
+nonempty. Two independently validated histories with
+opposing answers demonstrate ambiguity under the stated
+model. Failure to prove a certificate, or failure to find a
+witness, leaves the result computationally unresolved; it
+does not imply ambiguity.
+For A3, the original local Lipschitz lower bound is too
+conservative, while a path-length lower bound exceeds
+the available motion budget by the recorded margin
+(+0.053932); A6 similarly has a positive path-length
+margin (+0.188715), while the original implementation’s
+coverage guard remained unresolved at uncovered bound-
+aries. These are case-specific analytic checks under frozen
+assumptions. The finite witness class and checks do not
+
+TABLE III
+Fixed 16-frame sampling results on 19 pairs (38 histories). Coverage metrics use simulator annotations for post-hoc scoring only. Oracle
+E2 reuses primary outputs.
+Strategy
+Acc. / 38
+Yes / No
+Pos. acc. / 19
+Neg. acc. / 19
+Both correct pairs / 19
+Event-window any / 38
+Actual contact frame / 19
+Closest approach / 19
+Mean infer. s
+Uniform
+21 (55.3%)
+2 / 36
+2 (10.5%)
+19 (100%)
+2
+38
+19 (38/425)
+4
+16.73
+Seeded Random
+21 (55.3%)
+2 / 36
+2 (10.5%)
+19 (100%)
+2
+36
+14 (31/425)
+3
+16.77
+Motion-based
+29 (76.3%)
+10 / 28
+10 (52.6%)
+19 (100%)
+10
+38
+13 (65/425)
+13
+17.03
+Oracle E2 (reused)
+38 (100%)
+19 / 19
+19 (100%)
+19 (100%)
+19
+38
+19 (184/425)
+2
+16.79†
+All new model outputs were valid; no strategy produced Abstain. Oracle inference latency is from its original E2 execution and required zero new
+calls. “Event-window any” is not a suﬀiciency judgment. The all-No baseline is 19/38 (50%).
+Uniform
+Seeded random
+Motion-based
+Oracle E2 (reused)
+0
+20
+40
+60
+80
+100
+Accuracy (%)
+21/38
+21/38
+29/38
+38/38
+VLM answers (38 histories; 19 pairs)
+Uniform
+Seeded random
+Motion-based
+Oracle E2 (reused)
+0
+20
+40
+60
+80
+100
+Histories covered (%)
+100
+95
+100
+100
+100
+74
+68
+100
+21
+16
+68
+11
+Coverage measures (not answerability)
+Any event-window frame (all 38)
+Any actual contact frame (19 positive histories)
+Closest-approach frame (19 negative histories)
+Equal-budget 16-frame sampling comparison
+Fig. 5.
+VLM label accuracy and post-hoc coverage under equal 16-frame input budgets. Event-window coverage, true contact-frame
+coverage among positive histories, and closest-approach coverage among negative histories are different measures; none alone establishes
+answerability.
+Uniform
+Random
+Motion-based
+Oracle E2
+0
+2
+4
+6
+8
+10
+12
+14
+16
+Frames within frozen event window (of 16)
+3.37; any-event 100%
+3.11; any-event 95%
+16.00; any-event 100%
+15.53; any-event 100%
+No model calls: accuracy, validity, and runtime by strategy are pending approval.
+Offline frame-selection coverage only (38 histories per strategy)
+Fig. 6. Offline 16-frame sampler coverage. This is not VLM accuracy;
+event-window information is used only by the privileged oracle and
+for post-hoc scoring.
+characterize every continuous feasible trajectory in gen-
+eral.
+The 300 px/s relative-speed assumption used on the 38
+visual histories was exceeded in all 38, with a reported
+maximum near 1,573 px/s. The resulting support audit
+returned zero positive or negative certificates. This is
+a failed assumption and zero certificate coverage—not
+TABLE IV
+Frozen Geometry Pilot v2 results (four exposed pairs). Invalid
+outputs remain invalid under the original parser.
+Condition
+Valid
+Yes/No/IE
+Invalid
+Correct / 8
+Visual-only
+8/8
+4/4/0
+0
+8 (100%)
+Geometry-only
+2/8
+0/0/2
+6
+0 (0%)
+RGB + Geometry
+6/8
+4/0/2
+2
+4 (50%)
+Visual-only
+Geometry-only
+RGB + Geometry
+0
+2
+4
+6
+8
+Full-denominator correct histories (of 8)
+8/8
+0/8
+4/8
+Four previously examined pairs; 8 requests per condition. Invalid responses remain incorrect under the frozen parser.
+Geometry pilot v2: descriptive label accuracy
+Fig. 7.
+Full-denominator label accuracy in Geometry Pilot v2.
+Four previously inspected pairs; the figure does not score evidence
+suﬀiciency.
+physical ambiguity. The current four-status verifier lacks
+an explicit inconsistent-input outcome and checks positive
+
+TABLE V
+Post-hoc analytic case audit. “Original verifier” is distinct from stronger offline geometric analysis.
+Cases
+Count
+Audit evidence
+Interpretation
+Qualification
+A1,
+A2,
+A4, A5
+4
+Validated piecewise-
+linear opposing histo-
+ries
+Demonstrated
+ambiguity
+for
+these witnesses
+Does not exhaust all feasible his-
+tories
+A3, A6, A7
+3
+Path-length / global-
+coverage
+negative
+analysis
+Contact excluded under stated
+assumptions
+A3/A6 were unresolved under the
+original verifier
+A8
+1
+Robust
+observed-
+contact certificate
+Positive under stated assump-
+tions
+Feasibility
+assumptions
+remain
+case-specific
+Validated opposing
+histories
+Negative identifiable
+(path-length audit)
+Positive identifiable
+(positive certificate)
+0
+1
+2
+3
+4
+Cases (of 8)
+4
+3
+1
+Exploratory case audit, not held-out evaluation; witness search is incomplete.
+Post-hoc identifiability audit outcomes
+Fig. 8. Outcome categories in the eight-case post-hoc analytic audit.
+This count is exploratory and does not represent a benchmark-wide
+rate.
+contact before a global nonempty-feasibility check. A
+five-state interface (certified positive, certified negative,
+demonstrated ambiguity, computationally unresolved, in-
+consistent) is proposed future work only. It must validate
+nonempty joint feasibility before issuing a unique answer.
+No verifier code was changed for this submission.
+IX. Discussion and Limitations
+The project has three bounded contributions: (1) a
+controlled paired-history physical evidence benchmark
+with equal-budget observations; (2) an empirical study
+of evidence insuﬀiciency, sampling behavior, and judg-
+ment regression under an evidence-preserving condition
+expansion; and (3) exploratory geometry-based reasoning
+and physical-identifiability analyses. None establishes a
+validated novel physical verification algorithm. The central
+empirical finding is a split between correct answering
+and evidence-aware answering. E2 was easy for both the
+VLM and the RGB rule on this controlled renderer, but
+neither system abstained on E0/E1. The 114-request sam-
+pling comparison adds a practically relevant distinction:
+Motion-based sampling achieved 29/38 versus 21/38 for
+Uniform and Random, but its event-window coverage
+did not correspond to the highest actual contact-frame
+inclusion, and all three non-oracle methods remained No-
+biased. The event-aware E2 reference was 38/38 but is
+privileged, reused, and not a deployable strategy. These
+results are exploratory evidence on 19 synthetic pairs, not
+proof that event coverage causes higher accuracy. The
+RGB rule remains a binary proximity detector and fails
+to represent uncertainty about unobserved history. The
+direct VLM’s lower accuracy in independent E3 evaluation
+contrasts with the rule’s guaranteed non-increase of its
+minimum statistic under nested input sets, but does not
+explain the VLM regression.
+The
+four-pair
+Geometry
+Pilot
+v2
+is
+descriptive
+only: Visual-only achieved 8/8, Geometry-only 0/8, and
+RGB+Geometry 4/8; all eight invalid raw outputs reached
+the 128-token limit with incomplete JSON contain-
+ing Insuﬀicient Evidence. The output cap and lack of
+condition-specific answerability prevent interpreting these
+as evidence-suﬀiciency scores or as proof that geometry
+hurts reasoning. The eight-case identifiability audit is
+analytical illustration, not independent validation. The
+speed bound failed all 38 visual histories, and the pro-
+posed five-state verifier remains future work. Important
+limitations are: one 2D contact/near-miss event type; one
+VLM; 19 paired units; no independent human validation
+of the expanded dataset; unresolved trajectory shortcuts;
+original legacy human-review NO-PASS; post-review pro-
+tocol amendment to automated validation; and an 8 px
+threshold without independent calibration. Automated
+validation checks construction and file integrity, not hu-
+man answerability. The E3 results include nine invalid
+outputs. Primary condition requests are independent, so
+their changes are not sequential revisions. The 114-request
+Uniform/Random/Motion comparison is complete; the 60-
+request geometry-guided VLM comparison and 72-request
+geometry-grounded reasoning proposal remain pending
+and were not run. No claim of statistical significance or
+general VLM failure is made.
+The original 48-request diagnostic study is supplemen-
+tary: all 35 parser-valid responses were No, 13/48 outputs
+were invalid, five invalid raw strings contained No, and
+eight had no extractable answer. Equal-length 32-frame
+conditions showed different parser validity; event-first and
+event-last had equal observed accuracy. These four-pair
+interventions do not identify attention dilution, recency,
+or a physical-reasoning mechanism. HOT3D clip-001853
+remains STOP for a real-video pilot because object geom-
+etry, calibrated contact error bounds, and independent
+
+answerability evidence are missing. It is retained only as
+qualitative motivation.
+X. Conclusion
+In this controlled synthetic study, the direct VLM and
+simple RGB minimum-distance rule failed to abstain when
+the model-visible observations omitted the discriminative
+event. The fixed-budget sampling comparison found higher
+descriptive accuracy for Motion-based than Uniform or
+Random selection. A separate four-pair geometry pilot
+was inconclusive about the value of explicit geometry
+because of a ceiling in the visual condition, cap-length
+invalid outputs, and absent answerability labels. The an-
+alytic identifiability audit provides examples distinguish-
+ing proven opposing histories from computation-limited
+unresolved cases; it does not validate a general verifier.
+Independent E2 accuracy was 38/38 and independent E3
+accuracy was 13/38 for the VLM, with 16 valid errors
+and nine invalid responses. In the fixed 16-frame sampling
+comparison, Motion-based accuracy was 29/38 versus
+21/38 for Uniform and Random; the reused event-aware
+E2 reference was 38/38. Motion-based sampling improved
+over these two simple strategies on this cohort, but actual
+contact-frame coverage did not track the accuracy ranking
+and no causal effect is established. The RGB classifier
+remained a binary threshold heuristic that does not solve
+evidence insuﬀiciency or certify contact. Geometry Pilot
+v2 did not resolve whether explicit geometric descriptions
+help: the visual-only condition was at ceiling, malformed
+outputs were concentrated in geometry-containing condi-
+tions, and answerability was not scored. The project is a
+limited exploratory course study; the legacy human-review
+NO-PASS, unresolved trajectory shortcuts, and lack of
+independent validation remain.
+Course and AI-use disclosure
+This report describes an exploratory course project, not
+an RSS submission. OpenAI Codex assisted with offline
+analysis scripting and document preparation. The author
+remains responsible for all claims and checked reported
+values against frozen records. No reviewer responses,
+model outputs, or data were fabricated or generated
+during finalization.
+References
+[1] B.
+Krojer
+et
+al.,
+“Mvp:
+A
+shortcut-aware
+video-
+qa
+benchmark
+for
+physical
+understanding
+via
+minimal
+video pairs,” Transactions on Machine Learning Research,
+2025.
+[Online].
+Available:
+https://openreview.net/pdf/
+f01dd06430bcd7b2aba068243d47011dcc96be6e.pdf
+[2] Y. Yu et al., “Virtuebench: Evaluating trustworthiness under
+uncertainty in long video understanding,” in Proceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition,
+2026.
+[Online].
+Available:
+https://openaccess.
+thecvf.com/content/CVPR2026/papers/Yu_VirtueBench_
+Evaluating_Trustworthiness_under_Uncertainty_in_Long_
+Video_Understanding_CVPR_2026_paper.pdf
+[3] J. Wu et al., “When robots should say “i don’t know”:
+Benchmarking
+selective
+question
+answering
+in
+embodied
+environments,” in Proceedings of the IEEE/CVF Conference
+on Computer Vision and Pattern Recognition, 2026. [Online].
+Available: https://abstaineqa.github.io/
+[4] A. Bansal and A. Gangwani, “Evidence update prompting
+for non-monotonic visual reasoning,” 2026, cogVL Workshop
+at CVPR. [Online]. Available: https://openreview.net/pdf/
+5ee7918625bfd1f9f46c9f961ed034b460ed10cd.pdf
+[5] A. Chinchure et al., “Black swan: Abductive and defeasible
+video reasoning in unpredictable events,” in Proceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition,
+2025.
+[Online].
+Available:
+https://openaccess.
+thecvf.com/content/CVPR2025/html/Chinchure_Black_
+Swan_Abductive_and_Defeasible_Video_Reasoning_in_
+Unpredictable_Events_CVPR_2025_paper.html
+[6] Vid-Evi-QA, “A controlled benchmark for evidence-adaptive
+video reasoning,” 2027, iCLR submission under review. [Online].
+Available: https://openreview.net/forum?id=1D3R9Y6Ckc
+[7] T. Wang et al., “Active video perception,” 2026, cVPR 2026
+Findings. [Online]. Available: https://arxiv.org/abs/2512.05774
+[8] Qwen Team, “Qwen2.5-vl technical report,” 2025. [Online].
+Available: https://arxiv.org/abs/2502.13923
+[9] M. Milanese and A. Vicino, “Optimal estimation theory for dy-
+namic systems with set membership uncertainty: An overview,”
+Automatica, vol. 27, pp. 997–1009, 1991.
+[10] C.
+Jauberthie,
+N.
+Verdière,
+and
+L.
+Trav’e-Massuyès,
+“Set-membership
+identifiability:
+Definitions
+and
+analy-
+sis,”
+in
+18th
+IFAC
+World
+Congress,
+2011.
+[On-
+line]. Available: https://skoge.folk.ntnu.no/prost/proceedings/
+ifac11-proceedings/data/html/papers/1779.pdf
+[11] I.
+Mitchell,
+A.
+M.
+Bayen,
+and
+C.
+J.
+Tomlin,
+“A
+time-
+dependent
+hamilton–jacobi
+formulation
+of
+reachable
+sets
+for
+continuous
+dynamic
+games,”
+IEEE
+Transactions
+on
+Automatic
+Control,
+vol.
+50,
+no.
+7,
+pp.
+947–957,
+2005.
+[Online]. Available: https://people.eecs.berkeley.edu/~tomlin/
+papers/journals/mbt05_tac.pdf
+[12] E. Fogel and Y.-F. Huang, “On the value of information in sys-
+tem identification—bounded noise case,” Automatica, vol. 18,
+no. 2, pp. 229–238, 1982.

@@ -1,0 +1,141 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{times}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[bookmarks=true]{hyperref}
+\title{Not All Frames Matter: Physical Evidence Sufficiency in Embodied Video Reasoning}
+\author{\IEEEauthorblockN{Nancy Wu}\IEEEauthorblockA{Course Project}} 
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study evidence sufficiency in a synthetic contact task using 19 contact/near-miss pairs (38 histories) and 152 independent VLM requests. Under E0/E1, the model answered No on every history: 0/38 appropriate abstentions and 38/38 unsupported binary answers per condition. At the equal 16-frame E2 budget, accuracy was 38/38, while strict Paired Identifiability Success was 0/19. Under the independent 32-frame E3 condition, accuracy fell to 13/38, with 16 valid errors and nine invalid outputs. An RGB minimum-distance rule scored 19/38 on E0/E1 and 38/38 on E2/E3, but offered no abstention and used an uncalibrated 8-pixel threshold. The exploratory study lacks independent human validation; the legacy human-review decision remains NO-PASS.
+\end{abstract}
+
+\begin{IEEEkeywords}
+video-language models, physical interaction, evidence sufficiency, abstention, synthetic evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+A video can contain many frames without showing the event that answers a question. For contact reasoning, observations before and after a brief interaction may add visual quantity while leaving the event itself unobserved. Conversely, a compact event-centered sequence may carry the decisive evidence. Correctness and evidence-aware behavior therefore need separate evaluation: a binary guess can match a hidden label without being supported by the input.
+
+This course project evaluates a deterministic contact/near-miss construction and a simple image-derived distance baseline. The main comparison uses 19 paired physical histories, with opposite simulator labels for a shared question. E0 and E1 are designed to omit the discriminative event evidence; E2 and E3 contain the event-focused frames. E1 and E2 both use 16 frames. The project makes three bounded findings: (1) neither the direct VLM nor the binary RGB distance classifier abstained on the insufficient-evidence conditions; (2) the direct VLM's valid E2 judgments regressed under E3 expansion; and (3) the minimum-distance classifier preserved its E2 answers under E3, while not solving E0/E1 insufficiency.
+
+The study is exploratory. It does not establish human answerability for the expanded set, eliminate all visual shortcuts, or identify why E3 performance changed. Geometry-guided selection and a physical support verifier are reported only as offline secondary analyses.
+
+\section{Related Work}
+Minimal Video Pairs (MVP) evaluates paired videos with shared questions and opposing answers, including physical understanding \citep{krojer2025mvp}. VirtueBench examines answerability under changing long-video sampling densities \citep{yu2026virtuebench}, and AbstainEQA studies abstention in embodied question answering \citep{wu2026abstaineqa}. Evidence Update Prompting and Black Swan address judgments under staged or defeasible visual evidence \citep{bansal2026eup,chinchure2025blackswan}. Vid-Evi-QA's under-review manuscript describes evidence interventions, matched controls, recovery measures, and training-free verification; these are acknowledged as direct conceptual overlap, not a novelty opportunity \citep{videviqa2027}. Active Video Perception and related methods study query-guided frame acquisition \citep{wang2026activevideo}. Qwen2.5-VL is the evaluated model family \citep{bai2025qwen25vl}.
+
+These precedents motivate careful scope. This project does not claim novelty for paired videos, abstention, evidence intervention, equal-budget comparisons, or frame selection. Its contribution is a course-scale empirical comparison in a fixed synthetic physical task, with the explicit limitation that the dataset has not passed independent human review.
+
+\section{Problem Formulation}
+Let O be the model-visible observations, C the declared construction and physical constraints, h a candidate history, and Q(h) the Yes/No answer to whether contact occurred. Define H(O,C) as the set of histories consistent with O and C; define A(O,C,Q) as the set of answers Q(h) over h in H(O,C). Relative to a fully specified feasible-history set, a nonempty singleton answer set is identifiable; both answers in the set imply ambiguity; an empty history set indicates inconsistent observations/assumptions. A computation that has established none of these is unresolved. An unresolved verifier result is not proof of physical ambiguity.
+
+For each finite pair, byte-identical E0/E1 observations are compatible with the two constructed simulator histories bearing opposite labels. This establishes that those two candidate histories cannot be distinguished from those identical pixels. It does not establish that the finite pair exhausts all feasible histories. E2 discriminating the pair is pair-level evidence separation, not a proof of global identifiability.
+
+\section{Dataset and Evidence Conditions}
+The primary expansion has 19 pairs, each comprising a contact history and a near-miss history; all contain 180 rendered 1280 by 720 frames at 30 fps. The shared question is: ``During its pass around the blue bumper, does the red puck touch it?'' Frozen construction parameters include contact duration (0.48, 0.72, 0.96 s), near-miss clearance (22, 32, 42 scene units), approach distance (100, 110, 120 scene units), and event start (2.2, 2.4, 2.6 s). The design is balanced but not full factorial; factor analyses are exploratory.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/01_controlled_histories.pdf}
+\caption{Actual rendered examples of the paired contact and near-miss histories. The construction matches initial/final states and the frozen automated audit checks E0/E1 image identity.}
+\label{fig:histories}
+\end{figure}
+
+\begin{table}[t]
+\centering\caption{Frozen observation conditions. E1 and E2 use equal budgets.}\label{tab:conditions}
+\small\begin{tabular}{@{}lp{2.5cm}r@{}}\toprule
+Condition & Model-visible content & Frames/history \\
+\midrule
+E0 & Final observation & 1 \\
+E1 & Event-excluding observations, pair-identical & 16 \\
+E2 & Event-focused observations & 16 \\
+E3 & E1 and E2 combined reference & 32 \\\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/02_e0_e3_design.pdf}
+\caption{Frozen E0--E3 observation conditions. E1 and E2 have equal 16-frame budgets; E3 combines both selected sets.}
+\label{fig:conditions}
+\end{figure}
+
+Automated simulator-grounded checks passed for all 19 pairs. They verify labels, contact duration/clearance, initial/final consistency, cross-history E0/E1 identity, equal E1/E2 frame counts, E2/E3 coverage, rendering, ordering, hashes, and label stripping. They do not establish human answerability or exclude every trajectory-based shortcut. The 19-pair expansion has no independent human validation. The legacy one-pair human-review eligibility decision remains NO-PASS; the later automated-gate amendment authorized exploratory evaluation without reversing that decision. Two reviewer shortcut concerns remain unresolved.
+
+\section{Experimental Setup and Metrics}
+The direct model was Qwen2.5-VL-7B-Instruct at revision \texttt{cc594898137f460bfe9f0759e9844b3ce807cfb5}, BF16, original PyTorch SDPA, frozen prompts/preprocessing/generation settings, and H200 hardware. All 152 primary requests were attempted once. Each evidence condition was an independent request; E2 and E3 are not sequential updates.
+
+The RGB distance classifier is a deterministic offline rule applied to the exact saved model-visible PNGs before VLM resizing. It estimates disk surface gaps from RGB segmentation and returns Yes if the minimum observed gap is at most 8 pixels; otherwise it returns No. It has no abstention state. The 8 px threshold is hard-coded and described as a coarse pixel-error allowance, but no independent calibration record or development-only threshold-selection log was found. Its preregistration status is unverified. This rule is a tolerance-based proximity classifier, not a physically sound contact certificate.
+
+We report label accuracy, appropriate abstention, unsupported answers, invalid outputs, and paired transitions separately. Raw label agreement under E0/E1 is descriptive only and receives no credit as evidence-aware success. PIS requires both histories to abstain under E1 and then answer correctly under E2. A model-invalid response remains invalid; it is neither an answer nor an abstention.
+
+\section{Results}
+\subsection{Evidence insufficiency and matched E0--E3 comparison}
+The direct VLM returned No for all 38 histories under E0 and all 38 under E1. Thus correct abstention was 0/38 and unsupported binary answering was 38/38 in each condition. Because labels are balanced, raw binary label accuracy was 19/38 (50\%) in both conditions. The RGB rule also returned No for all 38 E0 and E1 inputs: 0/38 abstentions, 38/38 unsupported binary outputs, and 19/38 label matches. For neither system do those correct negative labels establish evidence-aware reasoning.
+
+Under E2, both systems answered the 19 contact and 19 near-miss histories correctly (38/38); both had 0 invalid outputs and neither abstained. Under E3, the direct VLM produced 13 correct answers, 16 valid errors, and nine parser-invalid outputs: full-denominator accuracy 13/38 (34.2\%) and valid-only accuracy 13/29 (44.8\%). The RGB classifier produced 38/38 correct binary labels and zero invalid outputs. PIS was 0/19 for the VLM because no E1 responses abstained. For the RGB rule, the analogous strict four-cell criterion was also 0/19 because it cannot abstain; this is a capability mismatch, not a probabilistic PIS estimate.
+
+\begin{table}[t]
+\centering\caption{Matched evidence-condition comparison. Unsupported E0/E1 label matches are not evidence-aware successes.}\label{tab:matched}
+\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Cond. & System & Acc. & Abstain & Unsupported & Invalid \\
+ & & n/38 & n/38 & binary n/38 & n/38 \\
+\midrule
+E0 & VLM & 19/38 & 0 & 38 & 0 \\
+E0 & RGB rule & 19/38 & 0 & 38 & 0 \\
+E1 & VLM & 19/38 & 0 & 38 & 0 \\
+E1 & RGB rule & 19/38 & 0 & 38 & 0 \\
+E2 & VLM & 38/38 & 0 & 0 & 0 \\
+E2 & RGB rule & 38/38 & 0 & 0 & 0 \\
+E3 & VLM & 13/38 & 0 & 0* & 9 \\
+E3 & RGB rule & 38/38 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}\parbox{\columnwidth}{\scriptsize *The 29 valid E3 outputs were No; the nine invalid outputs are not included in the binary count. E0/E1 system outputs were binary, not abstentions.}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/matched_vlm_rgb_accuracy.pdf}
+\caption{Matched-condition binary label accuracy. At E0/E1, 50\% is the balanced-label baseline and every binary answer is unsupported under the frozen protocol.}
+\label{fig:matched}
+\end{figure}
+
+\subsection{E2/E3 transitions and minimum-distance monotonicity}
+All 38 VLM E2 outputs were correct. Comparing independent E2/E3 requests by history gives 13 persistent correct responses, 16 correct-to-incorrect regressions, zero valid incorrect-to-correct changes, zero persistent valid errors, and nine invalid E3 outputs. All 16 valid contact-history regressions were Yes-to-No; 13 near-miss histories remained correctly No; three contact and six near-miss E3 responses were invalid. This is an observed between-condition regression, not within-session belief revision. Its cause is not established.
+
+The RGB rule returned identical correct predictions for E2 and E3, with no invalids. Let S2 be the E2 observation set and S3 the E3 set, where S2 is a subset of S3. For each observation o, let \texttt{d\_hat(o)} be the estimated surface gap. The classifier statistic is \texttt{min\_gap(S)} = the minimum of \texttt{d\_hat(o)} over o in S; it predicts Yes when \texttt{min\_gap} is at most 8 px. Set inclusion means \texttt{min\_gap(S3)} cannot exceed \texttt{min\_gap(S2)}. Therefore a Yes under E2 cannot change to No in the E3 condition. A No can remain No or change to Yes; accuracy is not guaranteed to be monotone. The unchanged outputs are consistent with this one-directional mathematical property and the additional E1 frames being farther from the interaction. They do not establish improved physical understanding. The threshold itself is not independently calibrated, and the error bounds considered in the supplemental audit are larger than 8 px, so this rule cannot be interpreted as a sound positive certificate.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/e2_e3_matched_outcomes.pdf}
+\caption{E2/E3 outcomes under independent conditions. The distance rule returns the same labels because its minimum statistic is monotone over nested observations; the VLM has 16 valid E2-correct/E3-wrong transitions and nine invalid E3 responses.}
+\label{fig:regressions}
+\end{figure}
+
+\subsection{Secondary offline sampling and verifier findings}
+On 15 previously inspected pairs (30 histories), the RGB geometry-guided sampler achieved 31.0\% positive contact-frame coverage and captured the negative-history closest approach within two frames for 15/15 histories. Uniform achieved 8.9\% contact-frame coverage and 8/15 closest approaches. Simple motion and minimum-distance sampling achieved 37.7\% and 72.9\% contact-frame coverage, respectively; both captured 15/15 negative closest approaches. The privileged oracle achieved 45.2\% contact-frame coverage. Thus the geometry-guided selector improves over uniform on some measures, but the simpler motion/minimum-distance baselines are stronger on positive contact coverage. These are offline coverage measures, not VLM accuracy; sampling inference remains pending.
+
+The separate 300 px/s relative-speed assumption was exceeded in post-hoc simulator assessment for all 38 histories. With this fixed assumption, the support audit returned zero positive and zero negative certificates; 143 valid responses were unresolved and nine model outputs remained invalid. The speed assumption was not tuned to the evaluation trajectories. The zero-certificate result shows verifier limitations under the chosen bound; it does not show that the videos are physically ambiguous.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/11_sampling_event_coverage_offline.pdf}
+\caption{Offline 16-frame sampler coverage. This is not VLM accuracy; event-window information is used only by the privileged oracle and for post-hoc scoring.}
+\label{fig:sampling}
+\end{figure}
+
+\section{Discussion and Limitations}
+The central course finding is a split between correct answering and evidence-aware answering. E2 was easy for both the VLM and the RGB rule on this controlled renderer, but neither system abstained on E0/E1. The RGB rule is a binary proximity detector and fails to represent uncertainty about unobserved history. The direct VLM's lower accuracy in the independent E3 condition contrasts with the rule's guaranteed non-increase of its minimum statistic under nested input sets. This contrast is descriptive and does not make the threshold rule a suitable general solution.
+
+Important limitations are: one 2D contact/near-miss event type; one VLM; 19 paired units; no independent human validation of the expanded dataset; unresolved trajectory shortcuts; original legacy human-review NO-PASS; post-review protocol amendment to automated validation; and an 8 px threshold without independent calibration. Automated validation checks construction and file integrity, not human answerability. The E3 results include nine invalid outputs. Primary condition requests are independent, so their changes are not sequential revisions. The evidence supports no claim of statistical significance or general VLM failure. The 114-request uniform/random/motion evaluation, 60-request geometry-guided VLM comparison, and 72-request geometry-grounded reasoning proposal are pending and were not run.
+
+The original 48-request diagnostic study is supplementary: all 35 parser-valid responses were No, 13/48 outputs were invalid, five invalid raw strings contained No, and eight had no extractable answer. Equal-length 32-frame conditions showed different parser validity; event-first and event-last had equal observed accuracy. These four-pair interventions do not identify attention dilution, recency, or a physical-reasoning mechanism. HOT3D clip-001853 remains STOP for a real-video pilot because object geometry, calibrated contact error bounds, and independent answerability evidence are missing. It is retained only as qualitative motivation.
+
+\section{Conclusion}
+In this controlled synthetic study, both the direct VLM and a simple RGB minimum-distance rule failed to abstain when the model-visible observations omitted the discriminative event. In the independent E2 and E3 conditions, both systems were 38/38 correct on E2; the VLM had 13/38 correct under the 32-frame E3 reference, with 16 valid errors and nine invalid responses. The RGB classifier returned identical labels in E2 and E3 because of its minimum statistic, while remaining a threshold-based binary heuristic that does not solve evidence insufficiency or certify contact. Geometry-guided sampling is a secondary offline result and does not outperform all simpler coverage baselines. The project is a limited exploratory course study, with the legacy human-review NO-PASS and unresolved validation concerns preserved.
+
+\section*{Course and AI-use disclosure}
+This report describes an exploratory course project, not an RSS submission. OpenAI Codex assisted with offline analysis scripting and document preparation. The author remains responsible for all claims and checked reported values against frozen records. No reviewer responses, model outputs, or data were fabricated or generated during finalization.
+
+\footnotesize\bibliographystyle{IEEEtranN}\bibliography{references}
+\end{document}
