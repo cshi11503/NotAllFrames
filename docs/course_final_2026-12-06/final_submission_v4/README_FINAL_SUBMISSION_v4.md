@@ -8,7 +8,8 @@ This is a separately versioned final course package. `final_submission_v3` was p
 - `Seeing_Enough_Final_Report_v4.tex`, `references.bib`, `IEEEtran.cls`, and `figures/` — editable source.
 - `Seeing_Enough_Final_Presentation_v4.html` — local interactive deck; open in a browser and navigate with arrow keys.
 - `Speaker_Notes_v4.md` — speaking script aligned with the 15-slide deck.
-- `FINAL_EXPERIMENT_SUMMARY_v4.md` — results and denominators.
+- `FINAL_EXPERIMENT_SUMMARY_v4.md` — results and denominators, including the Dense32 follow-up.
+- `dense32_request_results.csv` — per-request Dense32 results (answers, raw outputs, contact-frame counts); `figures/15_dense32_contact_frames.png` is the slide 8 frame strip.
 - `INDIVIDUAL_CONTRIBUTION_STATEMENT_v4.md` — contribution and AI-use statement.
 - `FINAL_REPRODUCIBILITY_CHECKLIST_v4.md` — frozen hashes and integrity checks.
 - `SUBMISSION_INSTRUCTIONS_v4.md`, `COURSE_REQUIREMENTS_AUDIT_v4.md`, `REFERENCE_AUDIT_v4.md`, and `FINAL_REVIEW_AUDIT_v4.md`.
@@ -26,4 +27,4 @@ From the repository root:
   docs/course_final_2026-12-06/final_submission_v4/Seeing_Enough_Final_Report_v4.tex
 ```
 
-No inference, dataset generation, or verifier execution is part of document rebuilding. The report records the expanded synthetic study, the Geometry Pilot v2, and the eight-case physical-identifiability audit as separate evidence tiers. It retains the human-review NO-PASS and does not claim a validated novel verifier.
+Any Tectonic install works; the path above is the original author's. No inference, dataset generation, or verifier execution is part of document rebuilding. The report records the expanded synthetic study, the Geometry Pilot v2, and the eight-case physical-identifiability audit as separate evidence tiers. It retains the human-review NO-PASS and does not claim a validated novel verifier.

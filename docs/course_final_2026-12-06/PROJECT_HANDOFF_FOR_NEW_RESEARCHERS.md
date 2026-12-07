@@ -47,7 +47,7 @@ E1 and E2 have the same frame budget, so their comparison holds observation coun
 
 This post-primary exploratory diagnostic used four pairs and six input/question conditions. Of 48 new outputs, 35 passed the frozen parser, all 35 valid answers were “No,” 18/48 were correct over the full denominator, and 13 outputs were invalid. The diagnostic shows behavior differences across conditions but is too small to identify a causal mechanism. It does not establish attention dilution, recency bias, or a general physical-reasoning failure.
 
-### Dense32 follow-up (2026-12-07, after submission)
+### Dense32 follow-up (2026-12-07)
 
 This study replaced E3's 16 off-event frames with 16 extra frames rendered inside the event, keeping all 16 E2 frames (38 new requests). Contact histories were 0/19 correct, the same as E3, even though the inputs contained more contact frames than E2. All valid answers were "No", and 12 of 38 outputs were parser-invalid. Off-event content is therefore not needed for the E2-to-E3 regression. The failure is associated with the larger 32-frame input; whether image count or token length is responsible is unresolved. Details: [`../dense32_followup_2026-12-07/README.md`](../dense32_followup_2026-12-07/README.md).
 

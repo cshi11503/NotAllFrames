@@ -2,7 +2,7 @@
 
 **Study:** *Not All Frames Matter: Physical Evidence Sufficiency in Embodied Video Reasoning*  
 **Scope:** independent Final Course Project; exploratory synthetic contact/near-miss study  
-**Status:** empirical work complete for the approved 114-request sampling comparison. No 60-request or 72-request study was launched.
+**Status:** empirical work complete for the approved 114-request sampling comparison and the 38-request Dense32 follow-up. No 60-request or 72-request study was launched.
 
 ## Completed primary evaluation
 
@@ -18,6 +18,27 @@ The expanded primary study has 19 matched pairs (38 histories) and 152 independe
 Strict Paired Identifiability Success (both E1 histories abstain and both E2 histories answer correctly) is **0/19**. The balanced E0/E1 label matches (19/38) are unsupported guesses, not evidence-aware successes.
 
 Across independent E2/E3 requests matched by history: 13 persistent correct, 16 correct-to-incorrect, zero valid incorrect-to-correct, zero persistent valid error, and nine invalid E3 outputs. This is not sequential belief revision.
+
+## Completed Dense32 follow-up (E3 regression isolation)
+
+E3 adds frames and off-event content at the same time. Dense32 keeps all 16 E2 frames (the same PNG files) and adds 16 frames rendered at the midpoints between consecutive E2 frames. The central gap gets two frames, at 1/3 and 2/3. All 32 ordered frames lie inside the event window.
+
+- **Contact evidence.** By simulator geometry (signed gap ≤ 0), contact inputs show contact in 18–20/32 frames, versus 8–10/16 under E2.
+- **Model and settings.** Unchanged from the primary run: model revision, BF16/SDPA, core prompt and question, frozen parser, `max_new_tokens=128`, and H200. There were 38 requests, one attempt each.
+- **Frame checks.** Re-rendering the 608 stored E2 frames reproduced them pixel-for-pixel. A 4-request E2 reproduction check (P001, P002) matched the original E2 answers 4/4.
+
+| Condition | Frames | Contact / 19 | Near-miss / 19 | Invalid / 38 | Valid answers |
+|---|---:|---:|---:|---:|---|
+| E2 (primary) | 16 | 19 | 19 | 0 | 19 Yes, 19 No |
+| E3 (primary) | 32 | 0 | 13 | 9 | 29 No |
+| Dense32 | 32 | 0 | 15 | 12 | 26 No (all confidence 0.9) |
+
+- **E2 → Dense32 on contact histories.** All 19 went from correct to not correct (11 valid No, 8 invalid). The exact two-sided McNemar p ≈ 4 × 10⁻⁶ with pairs as units.
+- **Invalid outputs.** All 12 begin with an answer of No but break the required JSON: trailing commas or unquoted keys, and in 5 cases a repeated phrase up to the 128-token limit. The frozen parser decisions are retained.
+- **Contradictory output.** In P012 (contact), the model listed contact as observed evidence and answered No.
+- **Interpretation.** Off-event content is not required for the E2-to-E3 regression. Adding frames that strengthen the visible evidence produces the same collapse to No. In this setup the regression is associated with the larger input: 38,477 versus 19,309 input tokens, and 85.3 versus 34.0 GiB peak allocated memory.
+- **Unresolved.** Image count and token length double together here, so which one matters is unresolved. No internal mechanism is identified.
+- **Cost and records.** Mean latency was 64.1 s per request; about 2,500 GPU-seconds (≈ $4.6 at the observed H200 rate) plus startup. Per-request rows, including raw outputs and contact-frame counts, are in `dense32_request_results.csv`.
 
 ## Completed fixed-budget sampling comparison
 
@@ -48,7 +69,8 @@ Event-opportunity inclusion is not the same as exact contact-frame inclusion or 
 
 ## Preserved findings and limitations
 
-- The 48-request diagnostic had 35 parser-valid responses (all No), 13 invalid outputs, and 18/48 full-denominator accuracy. It is exploratory and does not identify the E3 failure mechanism.
+- The 48-request diagnostic had 35 parser-valid responses (all No), 13 invalid outputs, and 18/48 full-denominator accuracy. It is exploratory and does not identify the E3 failure mechanism. Dense32 later showed that off-event content is not required for the regression; image count versus token length remains unresolved.
+- The per-history table `../tables/e2_e3_transitions_by_history.csv` marks `E2_correct` as False for the 9 histories whose E3 output was invalid, although their E2 answers are correct. The reported 38/38 E2 count is correct; Dense32 comparisons recompute correctness from the answer columns.
 - The 8 px RGB minimum-distance classifier has no abstention state, has no independent threshold calibration, and is not a physical contact certificate. Its E2/E3 label preservation follows from the one-directional non-increase of a minimum statistic over nested observation sets.
 - The 300 px/s verifier bound was violated in all 38 histories; it yielded zero certificates. Unresolved does not mean proven physical ambiguity.
 - Expanded-pair checks were automated, not independently human-validated. The legacy human-review NO-PASS and two shortcut concerns remain unchanged.
@@ -57,7 +79,7 @@ Event-opportunity inclusion is not the same as exact contact-frame inclusion or 
 
 ## Conclusion within the evaluated scope
 
-The model's 16-frame answers depended strongly on which sampling strategy supplied the frames in this synthetic cohort: Motion scored higher than Uniform and Random, while the privileged event-aware reference remained perfect. The model still did not abstain under E0/E1, and all non-oracle strategies remained negative-biased. Motion inspected the entire source clip, event-window coverage did not track exact contact-frame inclusion, and the 19-pair sample cannot identify a causal mechanism. The project supports a bounded exploratory course finding, not general claims about VLM physical reasoning.
+The model's 16-frame answers depended strongly on which sampling strategy supplied the frames in this synthetic cohort: Motion scored higher than Uniform and Random, while the privileged event-aware reference remained perfect. At 32 frames, frame choice stopped helping: E3 and the all-event Dense32 input both gave 0/19 contact histories correct. The model still did not abstain under E0/E1, and all non-oracle strategies remained negative-biased. Motion inspected the entire source clip, event-window coverage did not track exact contact-frame inclusion, and the 19-pair sample cannot identify a causal mechanism. The project supports a bounded exploratory course finding, not general claims about VLM physical reasoning.
 
 
 ## Geometry-Grounded Reasoning Pilot v2 (separate exploratory study)
@@ -79,7 +101,7 @@ The audit covers eight previously inspected cases, not a held-out sample. Four (
 ## Consolidated contribution framing
 
 1. **Controlled paired-history benchmark:** matched contact/near-miss histories with frozen E0–E3 observations and explicit separation of label accuracy from evidence-aware behavior.
-2. **Empirical VLM evidence analysis:** 152 primary requests plus 114 new sampling requests (and reused E2 references), documenting unsupported E0/E1 binary outputs, E2/E3 regression, and descriptive fixed-budget sampling differences.
+2. **Empirical VLM evidence analysis:** 152 primary requests plus 114 new sampling requests (and reused E2 references), documenting unsupported E0/E1 binary outputs, E2/E3 regression, and descriptive fixed-budget sampling differences; 38 Dense32 follow-up requests tie the regression to the larger 32-frame input rather than off-event content.
 3. **Exploratory geometry and identifiability analysis:** a four-pair representation ablation and eight analytic cases clarify the limits of binary geometry rules and the distinction between ambiguity and unresolved computation. These do not validate a new physical verification algorithm.
 
 The Geometry Pilot v2 and physical-identifiability audit are separate from the 19-pair primary statistical unit and are not pooled into its denominators. Original human-review NO-PASS, unresolved shortcut flags, and absence of independent human validation remain unchanged.

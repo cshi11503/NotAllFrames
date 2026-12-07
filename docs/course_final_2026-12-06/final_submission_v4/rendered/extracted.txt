@@ -2,22 +2,26 @@ Not All Frames Matter: Physical Evidence
 Suﬀiciency in Embodied Video Reasoning
 Casey Shi, Ariel Li, Nancy Wu
 Embodied AI with Web-Scale Video Data
-Abstract—Can a video-language model distinguish insuﬀi-
-cient observations from evidence that supports a physical in-
-teraction judgment, and do additional frames always help? We
-study these questions with paired synthetic contact/near-miss
-histories and controlled evidence conditions. The model an-
-swered negatively rather than abstaining when discriminative
-event evidence was withheld. Event-focused observations sup-
-ported high accuracy, but accuracy declined when additional
-frames were added while preserving those event frames. Under a
-fixed frame budget, motion-based sampling scored higher than
-uniform and seeded-random sampling in this cohort. These
-exploratory results separate evidence-aware behavior from label
-correctness but do not explain the regression. The study uses
-one model and one synthetic event type; expanded histories lack
-independent human validation, and visual shortcut concerns
-remain unresolved.
+Abstract—Can a video-language model distinguish insuf-
+ficient observations from evidence that supports a physical
+interaction judgment, and do additional frames always help?
+We study these questions with paired synthetic contact/near-
+miss histories and controlled evidence conditions. The model
+answered negatively rather than abstaining when discrimi-
+native event evidence was withheld. Event-focused observa-
+tions supported high accuracy, but accuracy declined when
+additional frames were added while preserving those event
+frames. A follow-up that replaced the added off-event frames
+with additional event frames reproduced the regression, so off-
+event content is not required for it; the failure is associated
+with the larger 32-frame input. Under a fixed frame budget,
+motion-based sampling scored higher than uniform and seeded-
+random sampling in this cohort. These exploratory results
+separate evidence-aware behavior from label correctness but
+do not identify an internal mechanism for the regression.
+The study uses one model and one synthetic event type;
+expanded histories lack independent human validation, and
+visual shortcut concerns remain unresolved.
 Index Terms—video-language models, physical interaction,
 evidence suﬀiciency, abstention, synthetic evaluation
 I. Introduction
@@ -90,10 +94,6 @@ tories bearing opposite labels. This establishes that those
 two candidate histories cannot be distinguished from those
 identical pixels. It does not establish that the finite pair
 exhausts all feasible histories. E2 discriminating the pair
-is pair-level evidence separation, not a proof of global
-identifiability.
-
-
 Contact
 2.60 s
 3.00 s
@@ -127,6 +127,8 @@ E3
 E1 and E2 com-
 bined reference
 32
+is pair-level evidence separation, not a proof of global
+identifiability.
 IV. Dataset and Evidence Conditions
 The primary expansion has 19 pairs, each comprising a
 contact history and a near-miss history; all contain 180
@@ -164,11 +166,6 @@ original
 PyTorch
 SDPA,
 frozen
-prompts/preprocessing/generation
-settings,
-and
-H200
-hardware. All 152 primary requests were attempted once.
 0
 1
 2
@@ -190,6 +187,11 @@ E0: 1 frames
 Fig. 2.
 Frozen E0–E3 observation conditions. E1 and E2 have equal
 16-frame budgets; E3 combines both selected sets.
+prompts/preprocessing/generation
+settings,
+and
+H200
+hardware. All 152 primary requests were attempted once.
 Each evidence condition was an independent request; E2
 and E3 are not sequential updates.
 The RGB distance classifier is a deterministic offline
@@ -228,10 +230,6 @@ outputs and neither abstained. Under E3, the direct VLM
 produced 13 correct answers, 16 valid errors, and nine
 parser-invalid outputs: full-denominator accuracy 13/38
 (34.2%) and valid-only accuracy 13/29 (44.8%). The RGB
-classifier produced 38/38 correct binary labels and zero
-invalid outputs. PIS was 0/19 for the VLM because no
-
-
 TABLE II
 Matched evidence-condition comparison. Unsupported E0/E1 label
 matches are not evidence-aware successes.
@@ -314,6 +312,8 @@ Fig. 3.
 Matched-condition binary label accuracy. At E0/E1, 50% is
 the balanced-label baseline and every binary answer is unsupported
 under the frozen protocol.
+classifier produced 38/38 correct binary labels and zero
+invalid outputs. PIS was 0/19 for the VLM because no
 E1 responses abstained. For the RGB rule, the analogous
 strict four-cell criterion was also 0/19 because it cannot
 abstain; this is a capability mismatch, not a probabilistic
@@ -328,8 +328,9 @@ errors, and nine invalid E3 outputs. All 16 valid contact-
 history regressions were Yes-to-No; 13 near-miss histories
 remained correctly No; three contact and six near-miss
 E3 responses were invalid. This is an observed between-
-condition regression, not within-session belief revision. Its
-cause is not established.
+condition regression, not within-session belief revision;
+Section VI-C tests whether the off-event frames are re-
+sponsible.
 The RGB rule returned identical correct predictions for
 E2 and E3, with no invalids. Let S2 be the E2 observation
 set and S3 the E3 set, where S2 is a subset of S3. For each
@@ -337,9 +338,6 @@ observation o, let d_hat(o) be the estimated surface gap.
 The classifier statistic is min_gap(S) = the minimum of
 d_hat(o) over o in S; it predicts Yes when min_gap is
 at most 8 px. Set inclusion means min_gap(S3) cannot
-exceed min_gap(S2): adding observations guarantees a
-non-increase in the minimum statistic. Therefore a Yes un-
-der E2 cannot change to No in the E3 condition. A No can
 E2
 E3
 0
@@ -362,6 +360,32 @@ E2/E3 outcomes under independent conditions. The
 distance rule returns the same labels because its minimum statistic
 is monotone over nested observations; the VLM has 16 valid E2-
 correct/E3-wrong transitions and nine invalid E3 responses.
+TABLE III
+Dense32 versus E2/E3 (full denominator; invalid counts as not
+correct).
+Condition
+Frames
+Contact / 19
+Near-miss / 19
+Invalid / 38
+E2
+16
+19
+19
+0
+E3
+32
+0
+13
+9
+Dense32
+32
+0
+15
+12
+exceed min_gap(S2): adding observations guarantees a
+non-increase in the minimum statistic. Therefore a Yes un-
+der E2 cannot change to No in the E3 condition. A No can
 remain No or change to Yes; accuracy is not guaranteed
 to be monotone. The unchanged outputs are consistent
 with this one-directional mathematical property and the
@@ -371,7 +395,37 @@ The threshold itself is not independently calibrated, and
 the error bounds considered in the supplemental audit are
 larger than 8 px, so this rule cannot be interpreted as a
 sound positive certificate.
-C. Frozen 16-frame sampling comparison
+C. Evidence-dense 32-frame follow-up (Dense32)
+E3 adds both frames and off-event content. Dense32
+isolates the two: it keeps all 16 E2 frames (the same files)
+and adds 16 frames rendered at the midpoints between
+consecutive E2 frames (the central gap receives two, at
+1/3 and 2/3), so all 32 ordered frames lie inside the
+event window. By simulator geometry, contact inputs
+show contact in 18–20 of 32 frames versus 8–10 of 16 under
+E2. Model, prompt, parser, generation settings, and H200
+hardware were unchanged; 38 requests were attempted
+once. Re-rendering the 608 stored E2 frames with the
+same renderer reproduced them pixel-for-pixel, and a four-
+request E2 reproduction check on two pairs matched the
+original answers.
+Dense32 reproduced the E3 failure (Table III): 0/19
+contact histories were correct, all 19 changing from correct
+under E2 (11 valid No, eight invalid; exact two-sided
+McNemar p ≈4 × 10−6 with pairs as units). All 26
+valid outputs were No with confidence 0.9; all 12 invalid
+outputs began with an answer of No but broke the required
+JSON (five repeated a phrase until the 128-token limit). In
+one contact history the model listed contact as observed
+evidence yet answered No. Off-event content is therefore
+not required for the regression: adding event frames that
+strengthen the visible evidence produces the same collapse.
+Within this setup the regression is associated with the
+larger input (about 38k versus 19k input tokens; 85.3
+versus 34.0 GiB peak memory). Image count and token
+length increase together here, so which of them matters
+remains unresolved.
+D. Frozen 16-frame sampling comparison
 We completed the pre-registered 114 new requests on
 the same 19-pair cohort: 38 each for Uniform, seeded
 Random, and Motion-based sampling. The 38 event-aware
@@ -402,8 +456,6 @@ included a contact frame in 19/19 (184/425 frames). In
 negative histories, closest-approach frames were selected
 in 4/19 Uniform, 3/19 Random, 13/19 Motion, and
 2/19 Oracle histories. Thus event-window coverage is
-
-
 not equivalent to actual contact visibility, nor by itself
 to answerability. Motion-based outperformed the simpler
 samplers on accuracy here, but these selections differ
@@ -436,7 +488,7 @@ this is delayed workspace-level attribution, not a provider-
 enforced per-run cap. One pre-generation worker attempt
 failed on an incorrect reference-token check; it produced
 no model response and remains preserved separately.
-D. Secondary offline geometry-guided sampling and veri-
+E. Secondary offline geometry-guided sampling and veri-
 fier findings
 On 15 previously inspected pairs (30 histories), the
 RGB geometry-guided sampler achieved 31.0% positive
@@ -473,49 +525,7 @@ All eight parser-invalid raw outputs reached the 128-
 token generation limit and contained an Insuﬀicient Ev-
 idence field inside incomplete JSON. The frozen parser
 decisions are retained; no malformed output is reclassified
-as a valid abstention. The exact termination reason was
-not recorded. This makes output-format and generation-
-length effects a material confound, especially for geometry-
-containing prompts. Visual-only was already at ceiling on
-these four pairs. The pilot therefore does not show that
-geometric information harms reasoning or improves it; the
-result is a descriptive representation ablation with a small,
-exposed sample and no answerability labels.
-VIII. Exploratory Physical Identifiability Audit
-The separate physical audit analyzes eight previously
-inspected analytic cases; it is not a held-out model
-evaluation and does not validate a new verifier. Set-
-membership estimation provides a bounded-error view of
-all histories consistent with observations, rather than a
-point estimate alone [8, 9]. Reachability and bounded-
-noise information analysis are related tools, but the
-examples below are restricted to the existing analytic
-cases [10, 11]. For observations O, declared constraints C,
-and event query Q, let H(O, C) be the feasible histories
-and A(O, C, Q) = {Q(h) : h ∈H(O, C)}. A singleton
-answer set is identifiable only when the feasible set is
-nonempty. Two independently validated histories with
-opposing answers demonstrate ambiguity under the stated
-model. Failure to prove a certificate, or failure to find a
-witness, leaves the result computationally unresolved; it
-does not imply ambiguity.
-For A3, the original local Lipschitz lower bound is too
-conservative, while a path-length lower bound exceeds
-the available motion budget by the recorded margin
-(+0.053932); A6 similarly has a positive path-length
-margin (+0.188715), while the original implementation’s
-coverage guard remained unresolved at uncovered bound-
-aries. These are case-specific analytic checks under frozen
-assumptions. The finite witness class and checks do not
-characterize every continuous feasible trajectory in gen-
-eral.
-The 300 px/s relative-speed assumption used on the 38
-visual histories was exceeded in all 38, with a reported
-maximum near 1,573 px/s. The resulting support audit
-returned zero positive or negative certificates. This is
-
-
-TABLE III
+TABLE IV
 Fixed-budget sampling accuracy and responses on 19 pairs (38 histories). The Oracle E2 outputs are reused from the primary study.
 Strategy
 Accuracy / 38
@@ -549,7 +559,7 @@ Oracle E2 (reused)
 19 / 19 / 0 / 0
 All 114 new outputs were valid. Oracle E2 required no new model calls. Always-No obtains 19/38 (50%) on the balanced labels.
 Inference latency is reported in the text.
-TABLE IV
+TABLE V
 Post-hoc observation coverage for the same fixed 16-frame samplers. Coverage annotations are used only for evaluation and do not
 establish answerability.
 Strategy
@@ -627,7 +637,7 @@ Fig. 5.
 VLM label accuracy and post-hoc coverage under equal 16-frame input budgets. Event-window coverage, true contact-frame
 coverage among positive histories, and closest-approach coverage among negative histories are different measures; none alone establishes
 answerability.
-TABLE V
+TABLE VI
 Frozen Geometry Pilot v2 results (four exposed pairs). Invalid
 outputs remain invalid under the original parser.
 Condition
@@ -650,62 +660,20 @@ RGB + Geometry
 4/0/2
 2
 4 (50%)
-a failed assumption and zero certificate coverage—not
-physical ambiguity. The current four-status verifier lacks
-an explicit inconsistent-input outcome and checks positive
-contact before a global nonempty-feasibility check. A
-five-state interface (certified positive, certified negative,
-demonstrated ambiguity, computationally unresolved, in-
-consistent) is proposed future work only. It must validate
-nonempty joint feasibility before issuing a unique answer.
-No verifier code was changed for this submission.
-IX. Discussion and Limitations
-A. Discussion
-Our contributions are threefold. First, we construct
-a controlled paired-history physical evidence evaluation
-
-
-TABLE VI
-Post-hoc analytic case audit. “Original verifier” is distinct from stronger offline geometric analysis.
-Cases
-Count
-Audit evidence
-Interpretation
-Qualification
-A1,
-A2,
-A4, A5
-4
-Validated piecewise-
-linear opposing histo-
-ries
-Demonstrated
-ambiguity
-for
-these witnesses
-Does not exhaust all feasible his-
-tories
-A3, A6, A7
-3
-Path-length / global-
-coverage
-negative
-analysis
-Contact excluded under stated
-assumptions
-A3/A6 were unresolved under the
-original verifier
-A8
-1
-Robust
-observed-
-contact certificate
-Positive under stated assump-
-tions
-Feasibility
-assumptions
-remain
-case-specific
+as a valid abstention. The exact termination reason was
+not recorded. This makes output-format and generation-
+length effects a material confound, especially for geometry-
+containing prompts. Visual-only was already at ceiling on
+these four pairs. The pilot therefore does not show that
+geometric information harms reasoning or improves it; the
+result is a descriptive representation ablation with a small,
+exposed sample and no answerability labels.
+VIII. Exploratory Physical Identifiability Audit
+The separate physical audit analyzes eight previously
+inspected analytic cases; it is not a held-out model
+evaluation and does not validate a new verifier. Set-
+membership estimation provides a bounded-error view of
+all histories consistent with observations, rather than a
 Uniform
 Random
 Motion-based
@@ -747,16 +715,29 @@ Fig. 7.
 Full-denominator label accuracy in Geometry Pilot v2.
 Four previously inspected pairs; the figure does not score evidence
 suﬀiciency.
-with matched contact and near-miss histories, enabling
-comparisons among event-excluding, event-focused, and
-evidence-preserving expanded inputs. Second, we empir-
-ically analyze evidence-aware video reasoning through
-answer correctness, abstention, judgment regression, and
-fixed-budget sampling, revealing discrepancies between
-physical evidence availability and model behavior. Third,
-we conduct exploratory geometry-representation and ana-
-lytic feasible-history analyses to distinguish demonstrated
-physical ambiguity from computationally unresolved veri-
+point estimate alone [8, 9]. Reachability and bounded-
+noise information analysis are related tools, but the
+examples below are restricted to the existing analytic
+cases [10, 11]. For observations O, declared constraints C,
+and event query Q, let H(O, C) be the feasible histories
+and A(O, C, Q) = {Q(h) : h ∈H(O, C)}. A singleton
+answer set is identifiable only when the feasible set is
+nonempty. Two independently validated histories with
+opposing answers demonstrate ambiguity under the stated
+model. Failure to prove a certificate, or failure to find a
+witness, leaves the result computationally unresolved; it
+does not imply ambiguity.
+For A3, the original local Lipschitz lower bound is too
+conservative, while a path-length lower bound exceeds
+the available motion budget by the recorded margin
+(+0.053932); A6 similarly has a positive path-length
+margin (+0.188715), while the original implementation’s
+coverage guard remained unresolved at uncovered bound-
+aries. These are case-specific analytic checks under frozen
+assumptions. The finite witness class and checks do not
+characterize every continuous feasible trajectory in gen-
+eral.
+The 300 px/s relative-speed assumption used on the 38
 Validated opposing
 histories
 Negative identifiable
@@ -777,6 +758,32 @@ Post-hoc identifiability audit outcomes
 Fig. 8. Outcome categories in the eight-case post-hoc analytic audit.
 This count is exploratory and does not represent a benchmark-wide
 rate.
+visual histories was exceeded in all 38, with a reported
+maximum near 1,573 px/s. The resulting support audit
+returned zero positive or negative certificates. This is
+a failed assumption and zero certificate coverage—not
+physical ambiguity. The current four-status verifier lacks
+an explicit inconsistent-input outcome and checks positive
+contact before a global nonempty-feasibility check. A
+five-state interface (certified positive, certified negative,
+demonstrated ambiguity, computationally unresolved, in-
+consistent) is proposed future work only. It must validate
+nonempty joint feasibility before issuing a unique answer.
+No verifier code was changed for this submission.
+IX. Discussion and Limitations
+A. Discussion
+Our contributions are threefold. First, we construct
+a controlled paired-history physical evidence evaluation
+with matched contact and near-miss histories, enabling
+comparisons among event-excluding, event-focused, and
+evidence-preserving expanded inputs. Second, we empir-
+ically analyze evidence-aware video reasoning through
+answer correctness, abstention, judgment regression, and
+fixed-budget sampling, revealing discrepancies between
+physical evidence availability and model behavior. Third,
+we conduct exploratory geometry-representation and ana-
+lytic feasible-history analyses to distinguish demonstrated
+physical ambiguity from computationally unresolved veri-
 fication. These contributions are limited to an exploratory
 course-scale study and do not establish a validated
 general-purpose physical verification algorithm.
@@ -789,9 +796,52 @@ Random, while the privileged Oracle E2 remained perfect.
 These results do not show that event-window coverage
 caused the accuracy difference. E2 and E3 were indepen-
 dent requests; the observed regression is not sequential
-belief revision. Neither the RGB threshold rule nor the
-offline verifier establishes a validated physical reasoning
-method.
+belief revision. Dense32 suggests two distinct requirements
+TABLE VII
+Post-hoc analytic case audit. “Original verifier” is distinct from stronger offline geometric analysis.
+Cases
+Count
+Audit evidence
+Interpretation
+Qualification
+A1,
+A2,
+A4, A5
+4
+Validated piecewise-
+linear opposing histo-
+ries
+Demonstrated
+ambiguity
+for
+these witnesses
+Does not exhaust all feasible his-
+tories
+A3, A6, A7
+3
+Path-length / global-
+coverage
+negative
+analysis
+Contact excluded under stated
+assumptions
+A3/A6 were unresolved under the
+original verifier
+A8
+1
+Robust
+observed-
+contact certificate
+Positive under stated assump-
+tions
+Feasibility
+assumptions
+remain
+case-specific
+in this setting: the right frames within a small budget, and
+a small enough input for the answer to depend on them at
+all. Neither the RGB threshold rule nor the offline verifier
+establishes a validated physical reasoning method.
 B. Limitations
 Evaluation scope. The primary study covers 19 pair-level
 units, one synthetic 2D contact/near-miss event, and one
@@ -803,8 +853,6 @@ exploratory analyses. HOT3D clip-001853 remains STOP
 for inference and is qualitative motivation only.
 Dataset validity. The expanded histories passed auto-
 mated construction and integrity checks, but did not
-
-
 receive independent human validation. The legacy human-
 review decision remains NO-PASS, two shortcut con-
 cerns remain unresolved, and the post-review automated-
@@ -825,16 +873,18 @@ The pilot cannot show that geometric input harms or
 improves reasoning.
 Inference and interpretation. Nine E3 outputs were in-
 valid; valid-output accuracy does not replace the full-
-denominator result. Condition requests were independent,
-and the cause of the E2/E3 regression is unknown. The
-48-request diagnostic does not identify attention dilution,
-recency, or a physical-reasoning mechanism. Sampling
-results are descriptive on 19 pairs; the Motion sampler in-
-spected all 180 source frames, and the Oracle is privileged.
-The 60-request geometry-guided VLM comparison and
-72-request geometry-grounded reasoning study remain
-pending. No statistical significance, causal mechanism, or
-general VLM failure is claimed.
+denominator result. Condition requests were indepen-
+dent. Dense32 rules out off-event content as necessary
+for the E2/E3 regression but does not separate image
+count from token length, and neither it nor the 48-
+request diagnostic identifies attention dilution, recency,
+or a physical-reasoning mechanism. Sampling results are
+descriptive on 19 pairs; the Motion sampler inspected all
+180 source frames, and the Oracle is privileged. The 60-
+request geometry-guided VLM comparison and 72-request
+geometry-grounded reasoning study remain pending. No
+statistical significance, causal mechanism, or general VLM
+failure is claimed.
 X. Conclusion
 This study investigates whether the evaluated video-
 language model can reason reliably about physical events
@@ -845,11 +895,14 @@ ing.
 The model failed to abstain when discriminative event
 evidence was omitted and showed substantial judgment
 regression when additional observations were introduced
-while retaining the original event-focused frames. Fixed-
-budget sampling experiments found higher accuracy for
-motion-based selection than for uniform and random
-selection on this synthetic cohort, while event coverage
-alone did not explain the performance differences.
+while retaining the original event-focused frames. The
+same regression occurred when every added frame showed
+the event, which ties it to input size rather than irrelevant
+content. Fixed-budget sampling experiments found higher
+accuracy for motion-based selection than for uniform
+and random selection on this synthetic cohort, while
+event coverage alone did not explain the performance
+differences.
 Our exploratory geometric analyses underscore the dis-
 tinction between demonstrated physical ambiguity and
 limitations of a computational verifier. The verifica-
@@ -858,22 +911,25 @@ representation experiment did not establish a clear per-
 formance benefit.
 These findings are limited by the controlled synthetic
 setting, small paired dataset, single evaluated model,
-unresolved shortcut concerns, and absence of indepen-
-dent human validation. Future work should investigate
-the mechanisms underlying evidence-preserving judgment
-regression and develop physically grounded methods for
-determining when additional observations are necessary.
-Reliable embodied reasoning requires not only answering
-what happened, but also recognizing when the available
-evidence is insuﬀicient to know.
+unresolved shortcut concerns, and absence of independent
+human validation. Future work should separate image
+count from token length in the 32-frame regression (e.g.,
+downscaled 32-frame inputs), locate the size threshold,
+and develop physically grounded methods for determin-
+ing when additional observations are necessary. Reliable
+embodied reasoning requires not only answering what hap-
+pened, but also recognizing when the available evidence
+is insuﬀicient to know.
 Course and AI-use disclosure
 This report describes an exploratory course project, not
 an RSS submission. OpenAI Codex assisted with offline
-analysis scripting and document preparation. The authors
-remain responsible for all claims and checked reported
-values against frozen records. No reviewer responses,
-model outputs, or data were fabricated or generated
-during finalization.
+analysis scripting and document preparation. Anthropic
+Claude Code assisted with the Dense32 follow-up code,
+run analysis, and its report text. The authors remain
+responsible for all claims and checked reported values
+against frozen records. No reviewer responses, model
+outputs, or data were fabricated or generated during
+finalization.
 References
 [1] B.
 Krojer

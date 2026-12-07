@@ -269,7 +269,7 @@ def main() -> None:
     r.add_argument("--conditions", help="comma-separated, e.g. Dense32 (default: both)")
     sub.add_parser("results")
     e = sub.add_parser("export")
-    e.add_argument("--out", default="docs/dense32_followup_2026-12-07/dense32_request_results.csv")
+    e.add_argument("--out", default="docs/course_final_2026-12-06/final_submission_v4/dense32_request_results.csv")
     args = ap.parse_args()
     if args.cmd == "build":
         build()

@@ -1,7 +1,7 @@
 # Dense32 Follow-up: Is the E3 Regression Caused by Off-Event Frames or by Input Size?
 
 **Date:** 2026-12-07
-**Status:** Exploratory follow-up after the v4 course submission. It is not part of the frozen `final_submission_v4` package, and its results are not pooled with the primary study.
+**Status:** Exploratory follow-up study, included in the course package [`final_submission_v4`](../course_final_2026-12-06/final_submission_v4/): report Section VI-C, slide 8, and the experiment summary. Its results are reported separately from, and not pooled with, the 152-request primary study. This document is the detailed record.
 
 ## Question
 
@@ -53,7 +53,7 @@ Full denominator (unparseable outputs count as not correct):
 - **Self-contradicting output.** In P012 (contact), the model listed `red_puck_touched_blue_bumper` as observed evidence and still answered "No" (this output was unparseable).
 - **Resources.** Dense32 averaged 64.1 s per request with 85.3 GiB peak allocated memory, matching original E3. About 2,500 GPU-seconds were used in total, ≈ $4.6 at the observed H200 rate, plus container startup.
 
-Per-request rows, including raw outputs and per-input contact-frame counts: [`dense32_request_results.csv`](dense32_request_results.csv).
+Per-request rows, including raw outputs and per-input contact-frame counts: [`dense32_request_results.csv`](../course_final_2026-12-06/final_submission_v4/dense32_request_results.csv).
 
 ## Interpretation
 
@@ -82,7 +82,7 @@ python scripts/dense32_experiment.py build       # local, free; renders frames, 
 python scripts/dense32_experiment.py download    # one-time model download into a Modal Volume
 python scripts/dense32_experiment.py run --conditions Dense32
 python scripts/dense32_experiment.py results     # summary + per-history table
-python scripts/dense32_experiment.py export      # regenerates dense32_request_results.csv
+python scripts/dense32_experiment.py export      # regenerates final_submission_v4/dense32_request_results.csv
 ```
 
 Running `run` creates new paid inference requests.

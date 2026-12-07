@@ -33,42 +33,47 @@ In independent requests, VLM E2 was 38/38 correct, while E3 had 13 correct, 16 v
 
 ## Slide 7 — Diagnostic study
 
-The 48-request diagnostic used four parameter-selected pairs and six conditions. All 35 parser-valid responses were No; 13 were parser-invalid. Five invalid raw strings included No, while eight had no extractable answer. Event First and Event Last had equal accuracy but different parser validity. These interventions do not establish attention dilution, recency bias, or a physical-reasoning-specific mechanism.
+The 48-request diagnostic used four parameter-selected pairs and six conditions. All 35 parser-valid responses were No; 13 were parser-invalid. Five invalid raw strings included No, while eight had no extractable answer. Event First and Event Last had equal accuracy but different parser validity. These interventions do not establish attention dilution, recency bias, or a physical-reasoning-specific mechanism. Note that every 32-frame variant got 0/4 contact histories right, which motivated the Dense32 follow-up on the next slide.
 
 
-## Slide 8 — Frozen sampling comparison
+## Slide 8 — Dense32 follow-up
+
+E3 changed two things at once: it doubled the frame count and added off-event frames. Dense32 separates them. It keeps the same 16 E2 frames and adds 16 frames rendered between them, so every frame is inside the event; contact inputs show contact in 18–20 of 32 frames instead of 8–10 of 16. The result matched E3: 0/19 contact histories correct, down from 19/19 under E2. All 26 valid answers were No with the same 0.9 confidence, and all 12 invalid outputs also began with No. In the frame strip, the grey frames alone get Yes; adding the orange frames, which show even more contact, gets No. So off-event content is not what breaks the model; the failure goes with the larger input. We cannot yet say whether image count or token length matters, because both double together, and we make no mechanism claim.
+
+
+## Slide 9 — Frozen sampling comparison
 
 The 114-request comparison is complete: 38 Uniform, 38 seeded Random, and 38 Motion-based outputs; the 38 Oracle E2 outputs were reused from the primary run. All new outputs were valid. Accuracy was 21/38 for Uniform and Random, 29/38 for Motion, and 38/38 for the privileged Oracle reference. All methods used 16 VLM frames, but Motion inspected the full 180-frame source clip to compute image differences. Its event-window coverage was high, but it included fewer positive contact histories with an exact contact frame than Uniform. The results are descriptive on 19 pairs and do not show that event-window coverage caused the accuracy difference. Observed workspace metering rose $4.32, with zero billed after credits; Modal did not enforce a per-run hard cap.
 
 
-## Slide 9 — HOT3D feasibility
+## Slide 10 — HOT3D feasibility
 
 The real-video candidate clip-001853 is STOP for this pilot. We lack the object mesh, calibrated geometry error bounds, verified contact timing, and independent answerability evidence. We did not run VLM inference on this clip. It is qualitative motivation only. The displayed RGB sequence imagery is from HOT3D-Clips clip-001853 and is credited under CC BY-SA 4.0 in the slide and `THIRD_PARTY_ATTRIBUTION_v4.md`.
 
 
-## Slide 10 — Geometry-guided sampling
+## Slide 11 — Geometry-guided sampling
 
 This offline selector uses RGB-derived object tracks and scans all 180 frames before choosing 16. It covered 31.0 percent of contact frames versus 8.9 percent for uniform, and captured near-miss closest approach in 15/15 histories versus 8/15 uniform. The tracker had no misses in this controlled renderer. These measurements do not establish VLM gains or real-world tracking.
 
 
-## Slide 11 — Sampling and verifier comparison
+## Slide 12 — Sampling and verifier comparison
 
 Motion and minimum-distance sampling have higher positive contact-frame coverage than geometry-guided: 37.7 and 72.9 percent, compared with 31.0 percent. The simple proximity classifier is strong on the inspected slice but does not abstain; the 8-pixel threshold is uncalibrated. The fixed 300-pixel-per-second physical verifier bound was exceeded for every history, so it produced zero certificates. Unresolved does not mean ambiguity.
 
 
-## Slide 12 — Geometry Pilot v2
+## Slide 13 — Geometry Pilot v2
 
 This is a separate 24-request representation pilot on four pairs that had already been examined. The full-denominator results are 8/8 visual-only, 0/8 geometry-only, and 4/8 RGB plus geometry. Eight responses were invalid under the frozen parser; each hit the 128-token limit and included Insufficient Evidence in incomplete JSON. The adapter did not record the termination reason. We keep those outputs invalid. Because visual-only was at ceiling and no condition-specific answerability labels exist, this is not evidence that geometry harms reasoning and cannot support evidence-sufficiency metrics.
 
 
-## Slide 13 — Physical Identifiability Audit
+## Slide 14 — Physical Identifiability Audit
 
 The eight analytic cases show the difference between physical ambiguity and an incomplete verifier. Four cases have validated opposing histories, which establish ambiguity for those particular witnesses. Three cases have negative path-length or coverage analyses under frozen assumptions; one has a positive observed-contact certificate. The original verifier remained unresolved on A3 and A6, even though stronger case-specific checks support a negative answer. The separate visual-verifier speed bound of 300 pixels per second failed on all 38 histories, so its zero certificates do not establish ambiguity. The five-state verifier is proposed future work, not an implemented contribution.
 
 
-## Slide 14 — Conclusion (v4)
+## Slide 15 — Conclusion (v4)
 
-The project has three bounded contributions: a paired-history benchmark; empirical analysis of evidence insufficiency, sampling, and independent-condition regression; and exploratory geometry and identifiability analyses. We do not claim a validated novel verifier, independent generalization, or a causal explanation for E3. Reiterate that the original human-review status remains NO-PASS.
+The project has three bounded contributions: a paired-history benchmark; empirical analysis of evidence insufficiency, sampling, and independent-condition regression, including Dense32; and exploratory geometry and identifiability analyses. Dense32 ties the E3 regression to the larger 32-frame input rather than off-event content, but we do not claim a validated novel verifier, independent generalization, or an internal mechanism for the regression. Reiterate that the original human-review status remains NO-PASS.
 
 
 ## Course-scope amendment

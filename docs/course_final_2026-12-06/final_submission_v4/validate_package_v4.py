@@ -9,13 +9,14 @@ required=[
  'INDIVIDUAL_CONTRIBUTION_STATEMENT_v4.md','FINAL_REPRODUCIBILITY_CHECKLIST_v4.md',
  'SUBMISSION_INSTRUCTIONS_v4.md','COURSE_REQUIREMENTS_AUDIT_v4.md','REFERENCE_AUDIT_v4.md',
  'FINAL_REVIEW_AUDIT_v4.md','README_FINAL_SUBMISSION_v4.md','THIRD_PARTY_ATTRIBUTION_v4.md',
- 'proposal_materials/Original_One_Page_Proposal.pdf','proposal_materials/Original_Proposal_Presentation.pdf']
+ 'proposal_materials/Original_One_Page_Proposal.pdf','proposal_materials/Original_Proposal_Presentation.pdf',
+ 'dense32_request_results.csv','figures/15_dense32_contact_frames.png']
 missing=[x for x in required if not (ROOT/x).is_file()]
 assert not missing, f'Missing required package files: {missing}'
 pdf=pymupdf.open(ROOT/'Seeing_Enough_Final_Report_v4.pdf')
-assert len(pdf)==7, f'Expected 7 report pages, found {len(pdf)}'
+assert len(pdf)==8, f'Expected 8 report pages, found {len(pdf)}'
 text='\n'.join(page.get_text() for page in pdf)
-for phrase in ['8/8','0/8','4/8','300 px/s','NO-PASS','non-increase','13/38','38/38','0/19']:
+for phrase in ['8/8','0/8','4/8','300 px/s','NO-PASS','non-increase','13/38','38/38','0/19','Dense32']:
  assert phrase in text, f'Missing report claim: {phrase}'
 assert 'Attention dilution' not in text
 class Deck(HTMLParser):
@@ -28,7 +29,7 @@ class Deck(HTMLParser):
    if v and not v.startswith(('http://','https://','#','data:')): self.refs.append(v)
 deckpath=ROOT/'Seeing_Enough_Final_Presentation_v4.html'
 d=Deck();d.feed(deckpath.read_text())
-assert d.slides==14, f'Expected 14 slides, found {d.slides}'
+assert d.slides==15, f'Expected 15 slides, found {d.slides}'
 missingrefs=[r for r in d.refs if not (ROOT/r).exists()]
 assert not missingrefs, f'Missing local deck resources: {missingrefs}'
 tex=(ROOT/'Seeing_Enough_Final_Report_v4.tex').read_text()
