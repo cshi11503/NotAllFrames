@@ -43,7 +43,7 @@ The 114-request comparison is complete: 38 Uniform, 38 seeded Random, and 38 Mot
 
 ## Slide 9 — HOT3D feasibility
 
-The real-video candidate clip-001853 is STOP for this pilot. We lack the object mesh, calibrated geometry error bounds, verified contact timing, and independent answerability evidence. We did not run VLM inference on this clip. It is qualitative motivation only.
+The real-video candidate clip-001853 is STOP for this pilot. We lack the object mesh, calibrated geometry error bounds, verified contact timing, and independent answerability evidence. We did not run VLM inference on this clip. It is qualitative motivation only. The displayed RGB sequence imagery is from HOT3D-Clips clip-001853 and is credited under CC BY-SA 4.0 in the slide and `THIRD_PARTY_ATTRIBUTION_v4.md`.
 
 
 ## Slide 10 — Geometry-guided sampling

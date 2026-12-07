@@ -13,6 +13,7 @@ This is a separately versioned final course package. `final_submission_v3` was p
 - `FINAL_REPRODUCIBILITY_CHECKLIST_v4.md` — frozen hashes and integrity checks.
 - `SUBMISSION_INSTRUCTIONS_v4.md`, `COURSE_REQUIREMENTS_AUDIT_v4.md`, `REFERENCE_AUDIT_v4.md`, and `FINAL_REVIEW_AUDIT_v4.md`.
 - `proposal_materials/` — preserved one-page proposal and proposal pitch for separately graded proposal components.
+- `THIRD_PARTY_ATTRIBUTION_v4.md` — HOT3D source and CC BY-SA 4.0 attribution for the qualitative frames.
 - `audit/` — source audits and project-scope clarification.
 
 ## Rebuild PDF

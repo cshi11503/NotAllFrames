@@ -8,7 +8,7 @@ required=[
  'Seeing_Enough_Final_Presentation_v4.html','Speaker_Notes_v4.md','FINAL_EXPERIMENT_SUMMARY_v4.md',
  'INDIVIDUAL_CONTRIBUTION_STATEMENT_v4.md','FINAL_REPRODUCIBILITY_CHECKLIST_v4.md',
  'SUBMISSION_INSTRUCTIONS_v4.md','COURSE_REQUIREMENTS_AUDIT_v4.md','REFERENCE_AUDIT_v4.md',
- 'FINAL_REVIEW_AUDIT_v4.md','README_FINAL_SUBMISSION_v4.md',
+ 'FINAL_REVIEW_AUDIT_v4.md','README_FINAL_SUBMISSION_v4.md','THIRD_PARTY_ATTRIBUTION_v4.md',
  'proposal_materials/Original_One_Page_Proposal.pdf','proposal_materials/Original_Proposal_Presentation.pdf']
 missing=[x for x in required if not (ROOT/x).is_file()]
 assert not missing, f'Missing required package files: {missing}'
