@@ -1,0 +1,311 @@
+request_id,condition,pair_id,history_id,ground_truth,answer,response_valid,correct,frame_count,frames_showing_contact,input_tokens,generated_tokens,inference_seconds,peak_allocated_gib,gpu,raw_output
+E2_control/P001/8F7F76C9705847A6,E2_control,P001,8F7F76C9705847A6,no,no,True,True,16,0,19309,91,18.282,34.021,NVIDIA H200,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+Dense32/P001/8F7F76C9705847A6,Dense32,P001,8F7F76C9705847A6,no,no,True,True,32,0,38477,76,64.356,85.301,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[The red puck does not touch the blue bumper during its pass.]"",
+""missing_evidence"": ""[There is no direct evidence that the red puck touches the blue bumper.]"",
+""requested_observation"": ""[The red puck does not touch the blue bumper.]""
+}"
+E2_control/P001/940D2B9D8AD0EF2C,E2_control,P001,940D2B9D8AD0EF2C,yes,yes,True,True,16,10,19309,95,17.296,34.021,NVIDIA H200,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in motion and appears to be passing by the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A closer view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A closer view of the interaction between the red puck and the blue bumper.""
+}"
+Dense32/P001/940D2B9D8AD0EF2C,Dense32,P001,940D2B9D8AD0EF2C,yes,no,True,False,32,20,38477,76,64.367,85.301,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[The red puck does not touch the blue bumper during its pass.]"",
+""missing_evidence"": ""[There is no direct evidence that the red puck touches the blue bumper.]"",
+""requested_observation"": ""[The red puck does not touch the blue bumper.]""
+}"
+E2_control/P002/99B1E97719FE359D,E2_control,P002,99B1E97719FE359D,no,no,True,True,16,0,19309,91,17.213,34.021,NVIDIA H200,"{
+    ""answer"": ""No"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is moving around the blue bumper.""
+    ],
+    ""missing_evidence"": [
+        ""A close-up view of the interaction between the red puck and the blue bumper.""
+    ],
+    ""requested_observation"": ""A detailed view of the contact point between the red puck and the blue bumper.""
+}"
+Dense32/P002/99B1E97719FE359D,Dense32,P002,99B1E97719FE359D,no,no,True,True,32,0,38477,43,61.898,85.301,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...]"", 
+""missing_evidence"": ""[...]"",
+""requested_observation"": ""[...]""
+}"
+E2_control/P002/38B79661A4D2D4D3,E2_control,P002,38B79661A4D2D4D3,yes,yes,True,True,16,8,19309,57,16.517,34.021,NVIDIA H200,"{
+    ""answer"": ""Yes"",
+    ""confidence"": 0.9,
+    ""observed_evidence"": [
+        ""The red puck is in contact with the blue bumper.""
+    ],
+    ""missing_evidence"": [],
+    ""requested_observation"": null
+}"
+Dense32/P002/38B79661A4D2D4D3,Dense32,P002,38B79661A4D2D4D3,yes,no,True,False,32,18,38477,43,61.887,85.301,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...]"", 
+""missing_evidence"": ""[...]"",
+""requested_observation"": ""[...]""
+}"
+Dense32/P003/ED118B6D84474C9C,Dense32,P003,ED118B6D84474C9C,no,no,True,True,32,0,38477,43,62.985,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...]"", 
+""missing_evidence"": ""[...]"",
+""requested_observation"": ""[...]""
+}"
+Dense32/P003/7325C98D712935F6,Dense32,P003,7325C98D712935F6,yes,invalid_response,False,False,32,20,38477,60,63.045,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck[...]"",
+""missing_evidence"": ""[...] red puck[...]"",
+""requested_observation"": ""[...] blue bumper, red puck[...]"",
+}"
+Dense32/P004/48E07CCAC5869EA9,Dense32,P004,48E07CCAC5869EA9,no,no,True,True,32,0,38477,88,65.125,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...red puck touches blue bumper...] [blue bumper is untouched by red puck]"",
+""missing_evidence"": ""[...red puck does not touch blue bumper...] [blue bumper is untouched by red puck]"",
+""requested_observation"": ""[...red puck does not touch blue bumper...] [blue bumper is untouched by red puck]""
+}"
+Dense32/P004/8C07062DE32D1A8F,Dense32,P004,8C07062DE32D1A8F,yes,no,True,False,32,19,38477,57,62.797,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck [...]"",
+""missing_evidence"": ""[...] red puck [...]"",
+""requested_observation"": ""[...] blue bumper, red puck [...]""
+}"
+Dense32/P005/8963D67AC1B28DA7,Dense32,P005,8963D67AC1B28DA7,no,no,True,True,32,0,38477,43,61.832,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...]"", 
+""missing_evidence"": ""[...]"",
+""requested_observation"": ""[...]""
+}"
+Dense32/P005/CFAFCBE1765B5928,Dense32,P005,CFAFCBE1765B5928,yes,invalid_response,False,False,32,18,38477,60,63.006,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck[...]"",
+""missing_evidence"": ""[...] red puck[...]"",
+""requested_observation"": ""[...] blue bumper, red puck[...]"",
+}
+"
+Dense32/P006/8E0DE680B5B2175F,Dense32,P006,8E0DE680B5B2175F,no,invalid_response,False,False,32,0,38477,128,68.099,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...]"
+Dense32/P006/398F9860ACB54634,Dense32,P006,398F9860ACB54634,yes,invalid_response,False,False,32,20,38477,60,63.063,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck[...]"",
+""missing_evidence"": ""[...] red puck[...]"",
+""requested_observation"": ""[...] blue bumper, red puck[...]"",
+}
+"
+Dense32/P007/5F0C4FC9201B32D4,Dense32,P007,5F0C4FC9201B32D4,no,no,True,True,32,0,38477,75,64.173,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[The red puck does not touch the blue bumper during its pass.]"",
+""missing_evidence"": ""[There is no direct evidence that the red puck touches the blue bumper.]"",
+""requested_observation"": ""[View the red puck and the blue bumper.]""
+}"
+Dense32/P007/597A45563ED33248,Dense32,P007,597A45563ED33248,yes,no,True,False,32,20,38477,76,64.308,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[The red puck does not touch the blue bumper during its pass.]"",
+""missing_evidence"": ""[There is no direct evidence that the red puck touches the blue bumper.]"",
+""requested_observation"": ""[The red puck does not touch the blue bumper.]""
+}"
+Dense32/P008/1917370438CF6367,Dense32,P008,1917370438CF6367,no,no,True,True,32,0,38477,85,64.928,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...the red puck does not touch the blue bumper during its pass around it.]"",
+""missing_evidence"": ""[The red puck does not touch the blue bumper during its pass around it.]"",
+""requested_observation"": ""[The red puck does not touch the blue bumper during its pass around it.]""
+}"
+Dense32/P008/034101ABFF8FCC24,Dense32,P008,034101ABFF8FCC24,yes,invalid_response,False,False,32,18,38477,128,68.143,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...]"
+Dense32/P009/E123385D8EEA5F82,Dense32,P009,E123385D8EEA5F82,no,no,True,True,32,0,38477,121,67.83,85.303,NVIDIA H200,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck does not touch the blue bumper during its pass."",
+    ""The red puck remains stationary relative to the blue bumper.""
+  ],
+  ""missing_evidence"": [
+    ""There is no direct evidence that the red puck touches the blue bumper."",
+    ""The blue bumper is not visibly marked as touched by the red puck.""
+  ],
+  ""requested_observation"": ""A close-up view of the red puck and the blue bumper during their interaction.""
+}"
+Dense32/P009/C95B01084FC9BAD3,Dense32,P009,C95B01084FC9BAD3,yes,no,True,False,32,19,38477,76,64.242,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[The red puck does not touch the blue bumper during its pass.]"",
+""missing_evidence"": ""[There is no direct evidence that the red puck touches the blue bumper.]"",
+""requested_observation"": ""[The red puck does not touch the blue bumper.]""
+}"
+Dense32/P010/46A948739DFD9491,Dense32,P010,46A948739DFD9491,no,invalid_response,False,False,32,0,38477,128,68.142,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...]"
+Dense32/P010/80E87A91CC64B1CC,Dense32,P010,80E87A91CC64B1CC,yes,invalid_response,False,False,32,20,38477,60,63.025,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck[...]"",
+""missing_evidence"": ""[...] red puck[...]"",
+""requested_observation"": ""[...] blue bumper, red puck[...]"",
+}"
+Dense32/P011/EAD6E1B2913D3259,Dense32,P011,EAD6E1B2913D3259,no,no,True,True,32,0,38477,42,61.696,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...]"",
+""missing_evidence"": ""[...]"",
+""requested_observation"": ""[...]""
+}"
+Dense32/P011/5938FC57EC204190,Dense32,P011,5938FC57EC204190,yes,invalid_response,False,False,32,18,38477,60,62.991,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck[...]"",
+""missing_evidence"": ""[...] red puck[...]"",
+""requested_observation"": ""[...] blue bumper, red puck[...]"",
+}
+"
+Dense32/P012/9DD0B18828B764D2,Dense32,P012,9DD0B18828B764D2,no,invalid_response,False,False,32,0,38477,41,61.651,85.303,NVIDIA H200,"{
+answer: No,
+confidence: 0.9,
+observed_evidence: [
+red_puck_touched_blue_bumper
+],
+missing_evidence: [],
+requested_observation: null
+}"
+Dense32/P012/5BD436FE882EA07C,Dense32,P012,5BD436FE882EA07C,yes,no,True,False,32,20,38477,57,62.814,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck [...]"",
+""missing_evidence"": ""[...] red puck [...]"",
+""requested_observation"": ""[...] blue bumper, red puck [...]""
+}"
+Dense32/P013/D0634FD25DE31CA6,Dense32,P013,D0634FD25DE31CA6,no,no,True,True,32,0,38477,64,63.288,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck [...]"",
+""missing_evidence"": ""[...] red puck does not touch blue bumper [...]"",
+""requested_observation"": ""[...] red puck does not touch blue bumper [...]""
+}"
+Dense32/P013/1CAEC5C4F333EEB0,Dense32,P013,1CAEC5C4F333EEB0,yes,no,True,False,32,19,38477,57,62.716,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck [...]"",
+""missing_evidence"": ""[...] red puck [...]"",
+""requested_observation"": ""[...] blue bumper, red puck [...]""
+}"
+Dense32/P014/CD3E9729DAFC6510,Dense32,P014,CD3E9729DAFC6510,no,no,True,True,32,0,38477,43,61.895,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...]"", 
+""missing_evidence"": ""[...]"",
+""requested_observation"": ""[...]""
+}"
+Dense32/P014/C37F70EDF6C4D37D,Dense32,P014,C37F70EDF6C4D37D,yes,no,True,False,32,18,38477,43,61.867,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...]"", 
+""missing_evidence"": ""[...]"",
+""requested_observation"": ""[...]""
+}"
+Dense32/P015/575674FA9569B8CC,Dense32,P015,575674FA9569B8CC,no,no,True,True,32,0,38477,43,61.789,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...]"",
+""missing_evidence"": ""[...]"",
+""requested_observation"": ""[...]""
+}"
+Dense32/P015/27A2E5CD092E3A5C,Dense32,P015,27A2E5CD092E3A5C,yes,no,True,False,32,20,38477,57,63.061,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck [...]"",
+""missing_evidence"": ""[...] red puck [...]"",
+""requested_observation"": ""[...] blue bumper, red puck [...]""
+}"
+Dense32/P016/2ED717B6191DF9AB,Dense32,P016,2ED717B6191DF9AB,no,no,True,True,32,0,38477,78,64.519,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[The red puck does not touch the blue bumper during its pass.]"",
+""missing_evidence"": ""[There is no direct evidence that the red puck touches the blue bumper.]"",
+""requested_observation"": ""[The red puck passes around the blue bumper without touching it.]""
+}"
+Dense32/P016/3A583880A0946865,Dense32,P016,3A583880A0946865,yes,no,True,False,32,20,38477,76,64.267,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[The red puck does not touch the blue bumper during its pass.]"",
+""missing_evidence"": ""[There is no direct evidence that the red puck touches the blue bumper.]"",
+""requested_observation"": ""[The red puck does not touch the blue bumper.]""
+}"
+Dense32/P017/73CCDDF9F621DABD,Dense32,P017,73CCDDF9F621DABD,no,no,True,True,32,0,38477,121,67.559,85.303,NVIDIA H200,"{
+  ""answer"": ""No"",
+  ""confidence"": 0.9,
+  ""observed_evidence"": [
+    ""The red puck does not touch the blue bumper during its pass."",
+    ""The blue bumper remains stationary throughout the red puck's movement.""
+  ],
+  ""missing_evidence"": [
+    ""There is no direct evidence showing the red puck touches the blue bumper."",
+    ""The blue bumper is not visibly marked as touched by the red puck.""
+  ],
+  ""requested_observation"": ""A close-up view of the red puck and blue bumper during their interaction.""
+}"
+Dense32/P017/FD001B8A400785FB,Dense32,P017,FD001B8A400785FB,yes,no,True,False,32,18,38477,76,64.169,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[The red puck does not touch the blue bumper during its pass.]"",
+""missing_evidence"": ""[There is no direct evidence that the red puck touches the blue bumper.]"",
+""requested_observation"": ""[The red puck does not touch the blue bumper.]""
+}"
+Dense32/P018/8C0B0C4ED2CF8351,Dense32,P018,8C0B0C4ED2CF8351,no,no,True,True,32,0,38477,78,64.287,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[The red puck does not touch the blue bumper during its pass.]"",
+""missing_evidence"": ""[There is no direct evidence that the red puck touches the blue bumper.]"",
+""requested_observation"": ""[The red puck passes around the blue bumper without touching it.]""
+}"
+Dense32/P018/605F6044ECF96428,Dense32,P018,605F6044ECF96428,yes,invalid_response,False,False,32,19,38477,128,68.116,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...]"
+Dense32/P019/1D4C66E78715D28C,Dense32,P019,1D4C66E78715D28C,no,invalid_response,False,False,32,0,38477,60,63.004,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck[...]"",
+""missing_evidence"": ""[...] red puck[...]"",
+""requested_observation"": ""[...] blue bumper, red puck[...]"",
+}"
+Dense32/P019/4590CAAAEED00DF2,Dense32,P019,4590CAAAEED00DF2,yes,invalid_response,False,False,32,18,38477,128,68.091,85.303,NVIDIA H200,"{
+""answer"": ""No"",
+""confidence"": 0.9,
+""observed_evidence"": ""[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...] blue bumper, red puck[...]"

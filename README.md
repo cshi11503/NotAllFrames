@@ -34,11 +34,20 @@ E1 and E2 have equal frame budgets. E2 and E3 were evaluated as independent requ
 
 - **E0/E1:** The model answered “No” for every history in both conditions. Appropriate abstention was 0/38 in each; unsupported binary answers were 38/38. The 19/38 raw label matches per condition are not evidence-aware successes.
 - **E2:** 38/38 correct under event-focused observations.
-- **E3:** 13/38 correct over the full denominator (13/29 among valid outputs); 9 of 38 outputs were parser-invalid. The cause of the E2-to-E3 regression is unknown.
+- **E3:** 13/38 correct over the full denominator (13/29 among valid outputs); 9 of 38 outputs were parser-invalid. The submitted report leaves the cause of the E2-to-E3 regression open; see the post-submission follow-up below.
 - **Paired Identifiability Success:** 0/19 pairs.
 - **Fixed-budget sampling:** 114 new requests compared Uniform, seeded Random, and Motion-based sampling; the 38 Oracle E2 responses were reused. Accuracy was 21/38 for Uniform, 21/38 for Random, 29/38 for Motion-based, and 38/38 for the privileged Oracle reference. These are descriptive results on the same 19 pairs; they do not show that event coverage caused the accuracy differences.
 
 The 48-request diagnostic, 24-request Geometry-Grounded Reasoning Pilot v2, and eight-case physical-identifiability audit are separate exploratory studies. Their samples and denominators are not pooled with the primary results. Consult the experiment summary for detailed counts, transitions, costs, and limitations.
+
+## Post-submission follow-up: Dense32 (2026-12-07)
+
+[Dense32](docs/dense32_followup_2026-12-07/README.md) tests whether the E3 regression comes from the off-event frames or from the 32-frame input itself. It keeps the 16 E2 frames and adds 16 frames rendered between them, all inside the event window. Contact inputs then show contact in 18–20 of 32 frames, compared with 8–10 of 16 under E2. The model, prompt, and settings are unchanged.
+
+- **Dense32:** 0/19 contact histories correct, the same as E3 and down from 19/19 under E2. Near-miss accuracy was 15/19, and 12 of 38 outputs were parser-invalid. All 26 valid answers were "No" with confidence 0.9. Every invalid output also began with "No".
+- **Interpretation:** off-event content is not needed for the regression. Within this setup, the failure is associated with the larger input: 32 frames, or about 38k tokens instead of 19k. Frame selection matters within a 16-frame budget, but at 32 frames the model's answer no longer depends on the visual evidence. Whether image count or token length is responsible remains unresolved.
+
+This is a separate exploratory study (38 new requests plus a 4-request reproduction check) and is not part of the v4 submission package.
 
 ## Scientific limitations
 
@@ -56,6 +65,7 @@ python3 scripts/analyze_e3_mechanism_diagnostic.py
 python3 scripts/build_course_final_figures.py
 python3 scripts/render_course_report_pdf.py
 python3 -m unittest discover -s tests
+python3 scripts/dense32_experiment.py results   # Dense32 follow-up summary (needs local outputs/dense32_v1)
 ```
 
 See the final package README for rebuilding the v4 LaTeX report. The 60-request geometry-guided VLM comparison and 72-request geometry-grounded reasoning study were not run.
