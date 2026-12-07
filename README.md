@@ -1,22 +1,43 @@
 # Seeing Enough: Not All Frames Matter
 
-Course project on physical evidence sufficiency in embodied video reasoning. The frozen study asks whether a vision-language model distinguishes observations that identify a contact event from equally numerous observations that do not.
+This repository contains the code, frozen records, and final deliverables for an independent graduate Final Course Project on physical evidence sufficiency in embodied video reasoning. The study uses controlled synthetic contact/near-miss histories and one vision-language model. It is an exploratory course study, not a claim of general VLM behavior or a validated physical reasoning method.
 
-## Current empirical status
+## Final submission
 
-- **Expanded synthetic primary:** 19 contact/near-miss history pairs; 152 independent requests. E0/E1 correct abstention was 0/76 and unsupported binary answering was 76/76. E2 accuracy was 38/38. E3 accuracy was 13/38 over the expected denominator (13/29 among valid outputs), with 9 parser-invalid responses. Paired Identifiability Success was 0/19.
-- **Separate diagnostic:** 48 requests across six conditions; 35 passed the frozen parser, all 35 answered No, 18/48 were correct over the full denominator, and 13 were invalid. These four-pair results are exploratory and do not identify a causal mechanism.
-- **Human review:** the legacy pair's original independent-review decision remains NO-PASS. The later automated-validation amendment did not change that record. The expanded 19-pair study did not receive independent human validation; visual shortcut concerns remain.
-- **Sampling baselines:** 114 uniform, random, and motion-based requests remain pending and were not run. Offline event-coverage audits are not VLM results.
-- **HOT3D:** clip-001853 was stopped as an inference candidate and is retained only as qualitative motivation. No original HOT3D archives are included in this repository.
+The versioned final package is [`docs/course_final_2026-12-06/final_submission_v4/`](docs/course_final_2026-12-06/final_submission_v4/).
 
-New to the project? Start with the [researcher handoff](docs/course_final_2026-12-06/PROJECT_HANDOFF_FOR_NEW_RESEARCHERS.md). Also see the [final course report PDF](docs/course_final_2026-12-06/COURSE_FINAL_REPORT.pdf), [report source](docs/course_final_2026-12-06/COURSE_FINAL_REPORT.md), [presentation](docs/course_final_2026-12-06/COURSE_FINAL_PRESENTATION.html), [speaker notes](docs/course_final_2026-12-06/COURSE_FINAL_PRESENTATION_NOTES.md), and [reproducibility checklist](docs/course_final_2026-12-06/FINAL_REPRODUCIBILITY_CHECKLIST.md).
+- [Final report PDF](docs/course_final_2026-12-06/final_submission_v4/Seeing_Enough_Final_Report_v4.pdf)
+- [Editable LaTeX source](docs/course_final_2026-12-06/final_submission_v4/Seeing_Enough_Final_Report_v4.tex) and [bibliography](docs/course_final_2026-12-06/final_submission_v4/references.bib)
+- [Presentation](docs/course_final_2026-12-06/final_submission_v4/Seeing_Enough_Final_Presentation_v4.html) and [speaker notes](docs/course_final_2026-12-06/final_submission_v4/Speaker_Notes_v4.md)
+- [Experiment summary](docs/course_final_2026-12-06/final_submission_v4/FINAL_EXPERIMENT_SUMMARY_v4.md)
+- [Individual contribution statement](docs/course_final_2026-12-06/final_submission_v4/INDIVIDUAL_CONTRIBUTION_STATEMENT_v4.md)
+- [Reproducibility checklist](docs/course_final_2026-12-06/final_submission_v4/FINAL_REPRODUCIBILITY_CHECKLIST_v4.md)
+- [Submission instructions](docs/course_final_2026-12-06/final_submission_v4/SUBMISSION_INSTRUCTIONS_v4.md)
+- [Course requirements audit](docs/course_final_2026-12-06/final_submission_v4/COURSE_REQUIREMENTS_AUDIT_v4.md)
 
-## Code and offline reproduction
+The package also preserves the proposal materials, audit records, figures, source files, and third-party attribution. See its [README](docs/course_final_2026-12-06/final_submission_v4/README_FINAL_SUBMISSION_v4.md). The prior `final_submission_v3` is retained unchanged.
 
-The code is organized under `src/`, with command-line and artifact-building scripts under `scripts/`, tests under `tests/`, and pinned dependency notes in `requirements*.txt`.
+## Main empirical results
 
-From the repository root, the principal offline analysis commands are:
+The primary evaluation covers 19 matched pairs (38 histories) and 152 independent requests, with 38 requests in each evidence condition. E0 uses one frame; E1 and E2 each use 16 frames; E3 uses 32 frames combining E1 and E2 observations.
+
+- **E0 and E1:** 19/38 raw label matches in each condition; all 38 responses per condition were unsupported binary answers, with no appropriate abstentions.
+- **E2:** 38/38 correct.
+- **E3:** 13/38 correct over the full denominator; 13/29 among valid responses, with nine parser-invalid responses.
+- **Strict PIS:** 0/19 pairs.
+- **Fixed-budget sampling:** 114 new requests completed for Uniform, seeded Random, and Motion-based sampling; the 38 Oracle E2 responses were reused. Accuracy was 21/38 for Uniform, 21/38 for Random, 29/38 for Motion, and 38/38 for Oracle E2.
+
+The 48-request diagnostic, 24-request Geometry-Grounded Reasoning Pilot v2, and eight-case physical-identifiability audit are separate exploratory studies; their denominators are not pooled with the 19-pair primary evaluation. Detailed numbers and limitations are in the [experiment summary](docs/course_final_2026-12-06/final_submission_v4/FINAL_EXPERIMENT_SUMMARY_v4.md).
+
+## Research limitations
+
+The legacy independent human-review decision remains **NO-PASS**. The expanded synthetic pairs received automated checks but no independent human validation, and shortcut concerns remain unresolved. Results cover one synthetic event type and one model. E2 and E3 were independent requests, not sequential belief updates. The observed E2/E3 difference does not establish its cause. The RGB 8-pixel rule is an uncalibrated threshold classifier, not a physical contact certificate. The failed 300 px/s verifier assumption yielded zero certificates; unresolved status is not proof of physical ambiguity.
+
+HOT3D clip-001853 was stopped as a candidate for inference and is used only as qualitative motivation. Source-image attribution is documented in [THIRD_PARTY_ATTRIBUTION_v4.md](docs/course_final_2026-12-06/final_submission_v4/THIRD_PARTY_ATTRIBUTION_v4.md).
+
+## Offline reproduction
+
+The main implementation is under `src/`; command-line analysis and artifact scripts are under `scripts/`; tests are under `tests/`. The following commands analyze existing records or build report assets; they do not launch model inference:
 
 ```bash
 python3 scripts/analyze_expanded_primary.py
@@ -25,18 +46,14 @@ python3 scripts/build_course_final_figures.py
 python3 scripts/render_course_report_pdf.py
 ```
 
-These commands analyze existing records or build report artifacts; they do not run model inference. The final reports and plots contain the frozen results. Raw model logs, private label joins, reviewer submissions, source clips, model weights, and local Modal credentials are intentionally excluded from version control.
-
-To run the offline tests, install the dependencies in `requirements.txt` and run:
+Run the offline test suite with:
 
 ```bash
 python3 -m unittest discover -s tests
 ```
 
-## Scientific boundaries
+To rebuild the v4 report PDF, follow the command in the [v4 package README](docs/course_final_2026-12-06/final_submission_v4/README_FINAL_SUBMISSION_v4.md).
 
-This is an exploratory synthetic study with one physical event type, one model, and 19 primary pair-level units. It does not establish general VLM behavior, statistical significance, or a cause for the E2-to-E3 regression. The E0/E1 unsupported answers and E2/E3 results are reported separately; parser-invalid outputs are not silently recoded. The physical verifier and conflict-graph experiments are preliminary development work, not evidence that a verifier improves model performance. No novelty claim is made.
+## Data and privacy
 
-## Data and third-party material
-
-Raw videos, private annotations, reviewer materials, model outputs, and local execution records are excluded by `.gitignore`. The report includes selected HOT3D-derived imagery for qualitative context only; attribution and applicable terms are documented in [`docs/course_final_2026-12-06/THIRD_PARTY_ATTRIBUTION.md`](docs/course_final_2026-12-06/THIRD_PARTY_ATTRIBUTION.md). Do not treat the HOT3D example as a validated contact label or an evaluated real-video result.
+Raw videos, private annotations, reviewer returns, model weights, credentials, and local execution records are excluded from version control. Frozen manifests and public-facing analysis artifacts are retained where appropriate. Do not treat model outputs, automated checks, or qualitative examples as a substitute for the unresolved independent human validation.
