@@ -183,6 +183,17 @@ def render_frame(config: SceneConfig, history: str, frame_index: int) -> Image.I
     config.validate()
     if not 0 <= frame_index < FRAME_COUNT:
         raise IndexError(frame_index)
+    return render_frame_at_time(config, history, frame_index / FPS)
+
+
+def render_frame_at_time(config: SceneConfig, history: str, t: float) -> Image.Image:
+    """Render the scene at any time t (seconds), including between 30 fps frames.
+
+    render_frame(config, history, i) is exactly render_frame_at_time(config, history, i / FPS).
+    """
+    config.validate()
+    if not 0.0 <= t <= DURATION:
+        raise ValueError(f"t={t} outside [0, {DURATION}]")
     s = SCALE
     im = Image.new("RGB", (WIDTH, HEIGHT), (246, 246, 242))
     draw = ImageDraw.Draw(im)
@@ -195,7 +206,7 @@ def render_frame(config: SceneConfig, history: str, frame_index: int) -> Image.I
                  fill=(62, 104, 148), outline=(35, 65, 96), width=4*s)
     draw.ellipse(((cx+round(-13/24*br))*s, (cy+round(-15/24*br))*s,
                   (cx+round(2/24*br))*s, (cy+round(-1/24*br))*s), fill=(111, 148, 184))
-    x, y = state(config, history, frame_index / FPS)
+    x, y = state(config, history, t)
     pr = config.puck_radius
     draw.ellipse(((x-pr)*s, (y-pr)*s, (x+pr)*s, (y+pr)*s),
                  fill=(202, 74, 64), outline=(120, 41, 38), width=4*s)
