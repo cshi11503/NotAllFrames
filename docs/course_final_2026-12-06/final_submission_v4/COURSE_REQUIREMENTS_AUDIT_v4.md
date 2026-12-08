@@ -15,7 +15,7 @@ The proposal files are not rewritten to make the early proposal appear to have c
 
 - Final report/paper: included as PDF and editable LaTeX with bibliography.
 - Final presentation: included as a self-contained local HTML deck with speaker notes.
-- Individual contribution statement: included.
+- Team contribution statement: included (`TEAM_CONTRIBUTION_STATEMENT_v4.md`).
 - Proposal presentation and one-page proposal: preserved in `proposal_materials/`.
 
 ## Scientific status disclosures

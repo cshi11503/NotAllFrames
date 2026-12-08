@@ -1,6 +1,6 @@
 # Seeing Enough: Not All Frames Matter
 
-**Seeing Enough** is an independent graduate Final Course Project studying whether a vision-language model can tell when visual evidence supports a physical-event judgment. The experiments use controlled synthetic histories of contact and near-miss interactions. The project is exploratory: it does not establish general VLM behavior or validate a general-purpose physical reasoning method.
+**Seeing Enough** is a three-person graduate Final Course Project (Casey Shi, Ariel Li, Nancy Wu) studying whether a vision-language model can tell when visual evidence supports a physical-event judgment. The experiments use controlled synthetic histories of contact and near-miss interactions. The project is exploratory: it does not establish general VLM behavior or validate a general-purpose physical reasoning method.
 
 ## Final course submission
 
@@ -10,7 +10,7 @@ The current, versioned submission is [`docs/course_final_2026-12-06/final_submis
 - [Editable LaTeX source](docs/course_final_2026-12-06/final_submission_v4/Seeing_Enough_Final_Report_v4.tex) and [bibliography](docs/course_final_2026-12-06/final_submission_v4/references.bib)
 - [Presentation](docs/course_final_2026-12-06/final_submission_v4/Seeing_Enough_Final_Presentation_v4.html) and [speaker notes](docs/course_final_2026-12-06/final_submission_v4/Speaker_Notes_v4.md)
 - [Experiment summary](docs/course_final_2026-12-06/final_submission_v4/FINAL_EXPERIMENT_SUMMARY_v4.md)
-- [Individual contribution statement](docs/course_final_2026-12-06/final_submission_v4/INDIVIDUAL_CONTRIBUTION_STATEMENT_v4.md)
+- [Team contribution statement](docs/course_final_2026-12-06/final_submission_v4/TEAM_CONTRIBUTION_STATEMENT_v4.md)
 - [Reproducibility checklist](docs/course_final_2026-12-06/final_submission_v4/FINAL_REPRODUCIBILITY_CHECKLIST_v4.md)
 - [Submission instructions](docs/course_final_2026-12-06/final_submission_v4/SUBMISSION_INSTRUCTIONS_v4.md)
 - [Requirements and final review audits](docs/course_final_2026-12-06/final_submission_v4/COURSE_REQUIREMENTS_AUDIT_v4.md)

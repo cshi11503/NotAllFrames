@@ -1,7 +1,7 @@
 # Final Experiment Summary — Seeing Enough (v4)
 
 **Study:** *Not All Frames Matter: Physical Evidence Sufficiency in Embodied Video Reasoning*  
-**Scope:** independent Final Course Project; exploratory synthetic contact/near-miss study  
+**Scope:** team Final Course Project (separate from Assignment 3); exploratory synthetic contact/near-miss study  
 **Status:** empirical work complete for the approved 114-request sampling comparison and the 38-request Dense32 follow-up. No 60-request or 72-request study was launched.
 
 ## Completed primary evaluation

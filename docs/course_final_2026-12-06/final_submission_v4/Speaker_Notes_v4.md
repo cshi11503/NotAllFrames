@@ -78,6 +78,6 @@ The project has three bounded contributions: a paired-history benchmark; empiric
 
 ## Course-scope amendment
 
-The researcher clarified that this is the separate Final Course Project, not A3. The A3 multi-task policy-transfer requirement is not part of this project scope. The legacy human-review decision remains NO-PASS, and the later automated-validation amendment did not reverse it. The 19-pair expansion has no independent human validation, and trajectory shortcuts remain unresolved. The individual contribution statement is included with the final package.
+The researcher clarified that this is the separate Final Course Project, not A3. The A3 multi-task policy-transfer requirement is not part of this project scope. The legacy human-review decision remains NO-PASS, and the later automated-validation amendment did not reverse it. The 19-pair expansion has no independent human validation, and trajectory shortcuts remain unresolved. The team contribution statement is included with the final package.
 
 
