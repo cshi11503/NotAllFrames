@@ -45,6 +45,7 @@ The 48-request diagnostic, 24-request Geometry-Grounded Reasoning Pilot v2, and 
 [Dense32](docs/dense32_followup_2026-12-07/README.md) tests whether the E3 regression comes from the off-event frames or from the 32-frame input itself. It keeps the 16 E2 frames and adds 16 frames rendered between them, all inside the event window. Contact inputs then show contact in 18–20 of 32 frames, compared with 8–10 of 16 under E2. The model, prompt, and settings are unchanged.
 
 - **Dense32:** 0/19 contact histories correct, the same as E3 and down from 19/19 under E2. Near-miss accuracy was 15/19, and 12 of 38 outputs were parser-invalid. All 26 valid answers were "No" with confidence 0.9. Every invalid output also began with "No".
+- **RGB rule on the same inputs:** 38/38 correct, as for E2 and E3, so the frames still contain the evidence the model misses.
 - **Interpretation:** off-event content is not needed for the regression. Within this setup, the failure is associated with the larger input: 32 frames, or about 38k tokens instead of 19k. Frame selection matters within a 16-frame budget, but at 32 frames the model's answer no longer depends on the visual evidence. Whether image count or token length is responsible remains unresolved.
 
 This is a separate exploratory study (38 new requests plus a 4-request reproduction check) whose results are not pooled with the primary study. It is included in the v4 package: report Section VI-C, slide 8, and the experiment summary.

@@ -7,7 +7,7 @@
 
 In the primary study, the model answered all 38 E2 histories correctly (16 event-focused frames). It answered 0/19 contact histories correctly under E3: the same 16 frames plus 16 off-event frames, 32 in total. The report left the cause open. The obvious hypothesis was that the off-event frames distract the model. The 48-request diagnostic hinted otherwise: every 32-frame variant, including E2 repeated twice, got 0/4 contact histories right.
 
-Dense32 separates frame *content* from frame *count*. It has the same frame count as E3, but every added frame lies inside the event.
+Dense32 separates frame *content* from frame *count*. It has the same frame count as E3, but every added frame lies between two E2 frames, inside the event.
 
 ## Design
 
@@ -45,12 +45,13 @@ Full denominator (unparseable outputs count as not correct):
   - Contact and near-miss histories within a pair are not independent.
   - Contact histories come from 19 different pairs, so the contact-only test treats pairs as the unit.
 - **Valid answers.** All 26 parseable Dense32 outputs were "No", each with confidence exactly 0.9.
+- **RGB rule on the same inputs.** The 8 px RGB distance rule, applied unchanged to the exact Dense32 inputs, answered all 38 histories correctly (19/19 contact, 19/19 near-miss, no invalid): contact minimum gaps were at most 0 px and the nearest near-miss gap was 44.2 px. The evidence for every label was in the frames the model failed on. Run with `python scripts/dense32_rgb_rule.py` (offline, free); rows in [`dense32_rgb_rule_results.csv`](../course_final_2026-12-06/final_submission_v4/dense32_rgb_rule_results.csv).
 - **Unparseable outputs.** All 12 begin with an answer of "No" but break the required JSON:
   - trailing commas or unquoted keys;
   - in 5 cases, a repeated phrase (`"blue bumper, red puck[...]"`) until the 128-token limit.
 
   They stay invalid under the frozen parser and were not recoded.
-- **Self-contradicting output.** In P012 (contact), the model listed `red_puck_touched_blue_bumper` as observed evidence and still answered "No" (this output was unparseable).
+- **Self-contradicting output.** In P012 (near-miss), the model listed `red_puck_touched_blue_bumper` as observed evidence and still answered "No" (this output was unparseable).
 - **Resources.** Dense32 averaged 64.1 s per request with 85.3 GiB peak allocated memory, matching original E3. About 2,500 GPU-seconds were used in total, ≈ $4.6 at the observed H200 rate, plus container startup.
 
 Per-request rows, including raw outputs and per-input contact-frame counts: [`dense32_request_results.csv`](../course_final_2026-12-06/final_submission_v4/dense32_request_results.csv).

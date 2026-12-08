@@ -10,7 +10,7 @@ required=[
  'SUBMISSION_INSTRUCTIONS_v4.md','COURSE_REQUIREMENTS_AUDIT_v4.md','REFERENCE_AUDIT_v4.md',
  'FINAL_REVIEW_AUDIT_v4.md','README_FINAL_SUBMISSION_v4.md','THIRD_PARTY_ATTRIBUTION_v4.md',
  'proposal_materials/Original_One_Page_Proposal.pdf','proposal_materials/Original_Proposal_Presentation.pdf',
- 'dense32_request_results.csv','figures/15_dense32_contact_frames.png']
+ 'dense32_request_results.csv','dense32_rgb_rule_results.csv','figures/15_dense32_contact_frames.png']
 missing=[x for x in required if not (ROOT/x).is_file()]
 assert not missing, f'Missing required package files: {missing}'
 pdf=pymupdf.open(ROOT/'Seeing_Enough_Final_Report_v4.pdf')

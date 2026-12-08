@@ -35,7 +35,8 @@ E3 adds frames and off-event content at the same time. Dense32 keeps all 16 E2 f
 
 - **E2 → Dense32 on contact histories.** All 19 went from correct to not correct (11 valid No, 8 invalid). The exact two-sided McNemar p ≈ 4 × 10⁻⁶ with pairs as units.
 - **Invalid outputs.** All 12 begin with an answer of No but break the required JSON: trailing commas or unquoted keys, and in 5 cases a repeated phrase up to the 128-token limit. The frozen parser decisions are retained.
-- **Contradictory output.** In P012 (contact), the model listed contact as observed evidence and answered No.
+- **Contradictory output.** In P012 (near-miss), the model listed `red_puck_touched_blue_bumper` as observed evidence and answered No (a parser-invalid output).
+- **RGB rule on the same inputs.** The 8 px RGB distance rule, applied unchanged to the exact Dense32 inputs, answered all 38 histories correctly (19/19 contact, 19/19 near-miss, no invalid): contact minimum gaps were at most 0 px and the nearest near-miss gap was 44.2 px. The evidence for every label was in the frames the model failed on. Per-request rows: `dense32_rgb_rule_results.csv` (`python scripts/dense32_rgb_rule.py`, offline, no model calls).
 - **Interpretation.** Off-event content is not required for the E2-to-E3 regression. Adding frames that strengthen the visible evidence produces the same collapse to No. In this setup the regression is associated with the larger input: 38,477 versus 19,309 input tokens, and 85.3 versus 34.0 GiB peak allocated memory.
 - **Unresolved.** Image count and token length double together here, so which one matters is unresolved. No internal mechanism is identified.
 - **Cost and records.** Mean latency was 64.1 s per request; about 2,500 GPU-seconds (≈ $4.6 at the observed H200 rate) plus startup. Per-request rows, including raw outputs and contact-frame counts, are in `dense32_request_results.csv`.

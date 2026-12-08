@@ -31,7 +31,7 @@
 - [x] All percentages in the paper and summary have explicit denominators. Pair is the primary unit for the 19-pair work; four- and eight-case supplements are reported separately.
 - [x] E2/E3 are independent-condition requests.
 - [x] Dense32 used the same model revision, BF16/SDPA, prompt, parser and `max_new_tokens=128` on H200 (`src/course_engine/modal_app_dense32.py`). Inputs: the stored E2 PNGs plus 16 frames from `render_frame_at_time()`. Re-rendering all 608 E2 frames matched them pixel-for-pixel. Frames regenerated from code match the frozen package pixel-for-pixel (2,470/2,470 model-input frames); only PNG compression bytes differ.
-- [x] Reproduce Dense32: `python scripts/dense32_experiment.py build`, then `download`, `run --conditions Dense32`, `results`, `export`. `run` creates new paid requests.
+- [x] Reproduce Dense32: `python scripts/dense32_experiment.py build`, then `download`, `run --conditions Dense32`, `results`, `export`. `run` creates new paid requests. The RGB-rule check on the same inputs is offline: `python scripts/dense32_rgb_rule.py` writes `dense32_rgb_rule_results.csv` (Dense32 38/38, E2 control 38/38).
 
 ## Build and package checks
 
