@@ -7,21 +7,22 @@ ficient observations from evidence that supports a physical
 interaction judgment, and do additional frames always help?
 We study these questions with paired synthetic contact/near-
 miss histories and controlled evidence conditions. The model
-answered negatively rather than abstaining when discrimi-
-native event evidence was withheld. Event-focused observa-
-tions supported high accuracy, but accuracy declined when
-additional frames were added while preserving those event
-frames. A follow-up that replaced the added off-event frames
-with additional event frames reproduced the regression, so off-
-event content is not required for it; the failure is associated
-with the larger 32-frame input. Under a fixed frame budget,
-motion-based sampling scored higher than uniform and seeded-
-random sampling in this cohort. These exploratory results
-separate evidence-aware behavior from label correctness but
-do not identify an internal mechanism for the regression.
-The study uses one model and one synthetic event type;
-expanded histories lack independent human validation, and
-visual shortcut concerns remain unresolved.
+answered negatively rather than abstaining when discrimina-
+tive event evidence was withheld. Event-focused observations
+supported high accuracy, but accuracy declined when addi-
+tional frames were added while preserving those event frames.
+A follow-up that replaced the added off-event frames with
+additional event frames reproduced the regression, so off-event
+content is not required for it; the failure is associated with the
+larger 32-frame input. Under a fixed frame budget, motion-
+based sampling scored higher than uniform and seeded-random
+sampling in this cohort. Because adding frames is not a safe
+fallback, which few frames are shown decides the answer. These
+exploratory results separate evidence-aware behavior from label
+correctness but do not identify an internal mechanism for the
+regression. The study uses one model and one synthetic event
+type; expanded histories lack independent human validation,
+and visual shortcut concerns remain unresolved.
 Index Terms—video-language models, physical interaction,
 evidence suﬀiciency, abstention, synthetic evaluation
 I. Introduction
@@ -93,7 +94,6 @@ are compatible with the two constructed simulator his-
 tories bearing opposite labels. This establishes that those
 two candidate histories cannot be distinguished from those
 identical pixels. It does not establish that the finite pair
-exhausts all feasible histories. E2 discriminating the pair
 Contact
 2.60 s
 3.00 s
@@ -127,6 +127,7 @@ E3
 E1 and E2 com-
 bined reference
 32
+exhausts all feasible histories. E2 discriminating the pair
 is pair-level evidence separation, not a proof of global
 identifiability.
 IV. Dataset and Evidence Conditions
@@ -161,11 +162,6 @@ Qwen2.5-VL-7B-Instruct
 at
 revision
 cc594898137f460bfe9f0759e9844b3ce807cfb5,
-BF16,
-original
-PyTorch
-SDPA,
-frozen
 0
 1
 2
@@ -187,6 +183,11 @@ E0: 1 frames
 Fig. 2.
 Frozen E0–E3 observation conditions. E1 and E2 have equal
 16-frame budgets; E3 combines both selected sets.
+BF16,
+original
+PyTorch
+SDPA,
+frozen
 prompts/preprocessing/generation
 settings,
 and
@@ -229,7 +230,6 @@ near-miss histories correctly (38/38); both had 0 invalid
 outputs and neither abstained. Under E3, the direct VLM
 produced 13 correct answers, 16 valid errors, and nine
 parser-invalid outputs: full-denominator accuracy 13/38
-(34.2%) and valid-only accuracy 13/29 (44.8%). The RGB
 TABLE II
 Matched evidence-condition comparison. Unsupported E0/E1 label
 matches are not evidence-aware successes.
@@ -312,6 +312,7 @@ Fig. 3.
 Matched-condition binary label accuracy. At E0/E1, 50% is
 the balanced-label baseline and every binary answer is unsupported
 under the frozen protocol.
+(34.2%) and valid-only accuracy 13/29 (44.8%). The RGB
 classifier produced 38/38 correct binary labels and zero
 invalid outputs. PIS was 0/19 for the VLM because no
 E1 responses abstained. For the RGB rule, the analogous
@@ -337,7 +338,6 @@ set and S3 the E3 set, where S2 is a subset of S3. For each
 observation o, let d_hat(o) be the estimated surface gap.
 The classifier statistic is min_gap(S) = the minimum of
 d_hat(o) over o in S; it predicts Yes when min_gap is
-at most 8 px. Set inclusion means min_gap(S3) cannot
 E2
 E3
 0
@@ -383,6 +383,7 @@ Dense32
 0
 15
 12
+at most 8 px. Set inclusion means min_gap(S3) cannot
 exceed min_gap(S2): adding observations guarantees a
 non-increase in the minimum statistic. Therefore a Yes un-
 der E2 cannot change to No in the E3 condition. A No can
@@ -414,17 +415,25 @@ contact histories were correct, all 19 changing from correct
 under E2 (11 valid No, eight invalid; exact two-sided
 McNemar p ≈4 × 10−6 with pairs as units). All 26
 valid outputs were No with confidence 0.9; all 12 invalid
-outputs began with an answer of No but broke the required
-JSON (five repeated a phrase until the 128-token limit). In
-one contact history the model listed contact as observed
-evidence yet answered No. Off-event content is therefore
-not required for the regression: adding event frames that
-strengthen the visible evidence produces the same collapse.
-Within this setup the regression is associated with the
-larger input (about 38k versus 19k input tokens; 85.3
-versus 34.0 GiB peak memory). Image count and token
-length increase together here, so which of them matters
-remains unresolved.
+outputs began with an answer of No but broke the
+required JSON (five repeated a phrase until the 128-
+token limit). In one contact history the model listed
+contact as observed evidence yet answered No. Off-event
+content is therefore not required for the regression: adding
+event frames that strengthen the visible evidence produces
+the same collapse. Within this setup the regression is
+associated with the larger input (about 38k versus 19k
+input tokens; 85.3 versus 34.0 GiB peak memory). Image
+count and token length increase together here, so which
+of them matters remains unresolved. Compared with E3
+history by history, Dense32 changed no valid answer: every
+readable output in both conditions was No. The 15/38
+versus 13/38 totals differ only in which near-miss outputs
+were parser-invalid (four and two discordant histories).
+Off-event frames therefore added no measurable harm at
+32 frames. Both conditions sit at the all-No floor, however,
+so harm in a setting that is not at floor cannot be ruled
+out.
 D. Frozen 16-frame sampling comparison
 We completed the pre-registered 114 new requests on
 the same 19-pair cohort: 38 each for Uniform, seeded
@@ -516,15 +525,6 @@ not show that the videos are physically ambiguous.
 VII. Exploratory Geometry Representation Pilot
 A separate frozen representation pilot used four previ-
 ously examined pairs (eight histories), with Visual-only,
-Geometry-only, and RGB+Geometry requests sharing the
-same selected 16 source observations. This is a full-history
-label comparison only: condition-specific answerability
-was not established, so we do not score correct abstention,
-unsupported answers, evidence suﬀiciency, or PIS.
-All eight parser-invalid raw outputs reached the 128-
-token generation limit and contained an Insuﬀicient Ev-
-idence field inside incomplete JSON. The frozen parser
-decisions are retained; no malformed output is reclassified
 TABLE IV
 Fixed-budget sampling accuracy and responses on 19 pairs (38 histories). The Oracle E2 outputs are reused from the primary study.
 Strategy
@@ -637,6 +637,17 @@ Fig. 5.
 VLM label accuracy and post-hoc coverage under equal 16-frame input budgets. Event-window coverage, true contact-frame
 coverage among positive histories, and closest-approach coverage among negative histories are different measures; none alone establishes
 answerability.
+Geometry-only, and RGB+Geometry requests sharing the
+same selected 16 source observations. This is a full-history
+label comparison only: condition-specific answerability
+was not established, so we do not score correct abstention,
+unsupported answers, evidence suﬀiciency, or PIS.
+All eight parser-invalid raw outputs reached the 128-
+token generation limit and contained an Insuﬀicient Ev-
+idence field inside incomplete JSON. The frozen parser
+decisions are retained; no malformed output is reclassified
+as a valid abstention. The exact termination reason was
+not recorded. This makes output-format and generation-
 TABLE VI
 Frozen Geometry Pilot v2 results (four exposed pairs). Invalid
 outputs remain invalid under the original parser.
@@ -660,20 +671,9 @@ RGB + Geometry
 4/0/2
 2
 4 (50%)
-as a valid abstention. The exact termination reason was
-not recorded. This makes output-format and generation-
 length effects a material confound, especially for geometry-
 containing prompts. Visual-only was already at ceiling on
 these four pairs. The pilot therefore does not show that
-geometric information harms reasoning or improves it; the
-result is a descriptive representation ablation with a small,
-exposed sample and no answerability labels.
-VIII. Exploratory Physical Identifiability Audit
-The separate physical audit analyzes eight previously
-inspected analytic cases; it is not a held-out model
-evaluation and does not validate a new verifier. Set-
-membership estimation provides a bounded-error view of
-all histories consistent with observations, rather than a
 Uniform
 Random
 Motion-based
@@ -715,6 +715,15 @@ Fig. 7.
 Full-denominator label accuracy in Geometry Pilot v2.
 Four previously inspected pairs; the figure does not score evidence
 suﬀiciency.
+geometric information harms reasoning or improves it; the
+result is a descriptive representation ablation with a small,
+exposed sample and no answerability labels.
+VIII. Exploratory Physical Identifiability Audit
+The separate physical audit analyzes eight previously
+inspected analytic cases; it is not a held-out model
+evaluation and does not validate a new verifier. Set-
+membership estimation provides a bounded-error view of
+all histories consistent with observations, rather than a
 point estimate alone [8, 9]. Reachability and bounded-
 noise information analysis are related tools, but the
 examples below are restricted to the existing analytic
@@ -728,16 +737,6 @@ model. Failure to prove a certificate, or failure to find a
 witness, leaves the result computationally unresolved; it
 does not imply ambiguity.
 For A3, the original local Lipschitz lower bound is too
-conservative, while a path-length lower bound exceeds
-the available motion budget by the recorded margin
-(+0.053932); A6 similarly has a positive path-length
-margin (+0.188715), while the original implementation’s
-coverage guard remained unresolved at uncovered bound-
-aries. These are case-specific analytic checks under frozen
-assumptions. The finite witness class and checks do not
-characterize every continuous feasible trajectory in gen-
-eral.
-The 300 px/s relative-speed assumption used on the 38
 Validated opposing
 histories
 Negative identifiable
@@ -758,6 +757,16 @@ Post-hoc identifiability audit outcomes
 Fig. 8. Outcome categories in the eight-case post-hoc analytic audit.
 This count is exploratory and does not represent a benchmark-wide
 rate.
+conservative, while a path-length lower bound exceeds
+the available motion budget by the recorded margin
+(+0.053932); A6 similarly has a positive path-length
+margin (+0.188715), while the original implementation’s
+coverage guard remained unresolved at uncovered bound-
+aries. These are case-specific analytic checks under frozen
+assumptions. The finite witness class and checks do not
+characterize every continuous feasible trajectory in gen-
+eral.
+The 300 px/s relative-speed assumption used on the 38
 visual histories was exceeded in all 38, with a reported
 maximum near 1,573 px/s. The resulting support audit
 returned zero positive or negative certificates. This is
@@ -787,16 +796,6 @@ physical ambiguity from computationally unresolved veri-
 fication. These contributions are limited to an exploratory
 course-scale study and do not establish a validated
 general-purpose physical verification algorithm.
-The results show why label accuracy and evidence-aware
-behavior should be measured separately: the VLM was
-accurate with event-focused observations, but answered
-No rather than abstaining under E0/E1. Motion-based
-sampling scored higher descriptively than Uniform and
-Random, while the privileged Oracle E2 remained perfect.
-These results do not show that event-window coverage
-caused the accuracy difference. E2 and E3 were indepen-
-dent requests; the observed regression is not sequential
-belief revision. Dense32 suggests two distinct requirements
 TABLE VII
 Post-hoc analytic case audit. “Original verifier” is distinct from stronger offline geometric analysis.
 Cases
@@ -838,10 +837,32 @@ Feasibility
 assumptions
 remain
 case-specific
-in this setting: the right frames within a small budget, and
-a small enough input for the answer to depend on them at
-all. Neither the RGB threshold rule nor the offline verifier
-establishes a validated physical reasoning method.
+The results show why label accuracy and evidence-aware
+behavior should be measured separately: the VLM was
+accurate with event-focused observations, but answered
+No rather than abstaining under E0/E1. Motion-based
+sampling scored higher descriptively than Uniform and
+Random, while the privileged Oracle E2 remained perfect.
+These results do not show that event-window coverage
+caused the accuracy difference. E2 and E3 were indepen-
+dent requests; the observed regression is not sequential
+belief revision. Neither the RGB threshold rule nor the
+offline verifier establishes a validated physical reasoning
+method.
+Taken together, the frame-count and frame-selection
+results form one account. Dense32 shows that adding
+frames, even frames of the event itself, can stop the model’s
+answer from depending on what it sees, so sending more
+observations is not a safe fallback. The input must stay
+small, and within a small budget the choice of frames
+then determines accuracy: with 16 frames, Uniform scored
+21/38, Motion-based 29/38, and event-focused frames
+38/38. Filling budget slots with off-event frames hurt.
+Uniform included at least one contact frame in all 19
+contact histories yet answered only 2 of them correctly,
+although it also contained far fewer contact frames than
+E2 (38 versus 184 of 425). In this setting, reliable answers
+required both the right frames and few enough of them.
 B. Limitations
 Evaluation scope. The primary study covers 19 pair-level
 units, one synthetic 2D contact/near-miss event, and one
@@ -902,7 +923,9 @@ content. Fixed-budget sampling experiments found higher
 accuracy for motion-based selection than for uniform
 and random selection on this synthetic cohort, while
 event coverage alone did not explain the performance
-differences.
+differences. The two results connect: since more frames
+cannot rescue a poor selection, a model in this setting
+needs the right frames and few enough of them.
 Our exploratory geometric analyses underscore the dis-
 tinction between demonstrated physical ambiguity and
 limitations of a computational verifier. The verifica-
