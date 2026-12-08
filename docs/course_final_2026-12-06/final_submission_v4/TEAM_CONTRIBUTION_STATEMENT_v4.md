@@ -27,9 +27,6 @@ This is a three-person team Final Course Project, graded separately from Assignm
 
 ## AI assistance
 
-AI coding assistants were used for implementation support, offline analysis scripts, debugging, and editorial and document preparation:
-
-- OpenAI Codex, for the primary-study work.
-- Anthropic Claude Code, for the Dense32 follow-up code, its analysis, and its report and slide text.
+AI coding assistants were used for implementation support, offline analysis scripts, debugging, and editorial and document preparation.
 
 The team reviewed the resulting artifacts and is responsible for the research decisions, code, and claims. AI assistance did not provide or simulate independent human-review judgments.
