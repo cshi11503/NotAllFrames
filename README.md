@@ -1,6 +1,6 @@
 # Seeing Enough: Not All Frames Matter
 
-**Seeing Enough** is a three-person graduate Final Course Project (Casey Shi, Ariel Li, Nancy Wu) studying whether a vision-language model can tell when visual evidence supports a physical-event judgment. The experiments use controlled synthetic histories of contact and near-miss interactions. The project is exploratory: it does not establish general VLM behavior or validate a general-purpose physical reasoning method.
+**Seeing Enough** is a Final Course Project studying whether a vision-language model can tell when visual evidence supports a physical-event judgment. The experiments use controlled synthetic histories of contact and near-miss interactions. The project is exploratory: it does not establish general VLM behavior or validate a general-purpose physical reasoning method.
 
 ## Final course submission
 
